@@ -78,5 +78,5 @@ Written with only 404, 409 and failures in mind. With sign-in decided ([ADR-012]
 
 ## Built 2026-11-25 (web-frontend 080, #80)
 
-- **Only open weeks are stored:** the current week and an open next week. Past weeks and later ones are read when shown and never kept, offline or not (settled with Jan, 2026-11-23). Offline, Week says "Other weeks need a connection. They'll show once you're back online." and keeps its header and arrows. A copy of another week stored before this is ignored; a stored week from before weeks had a status counts as open.
+- **Only open weeks are stored:** the current week and an open next week. Past weeks and later ones are read when shown and never kept, offline or not (settled with Jan, 2026-11-23). Offline, Week says "Other weeks need a connection. They'll show once you're back online." and keeps its header and arrows. Coming up is read the same way (spec 083): never stored, and offline it says "Coming up needs a connection. It'll show once you're back online." Today's Coming up line needs no read of its own: it comes from the stored current week's `nextUp`. A copy of another week stored before this is ignored; a stored week from before weeks had a status counts as open.
 - The week on show is remembered as part of the open screen, so Week and a day's way back come back to it after an iOS restart.

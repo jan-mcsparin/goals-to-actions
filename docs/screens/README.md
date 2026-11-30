@@ -17,7 +17,7 @@ Low-fidelity sketches from stage 3 (Nov 2, 2026). They settle layout and behavio
 - The header (heading, "1 of 4 done", progress bar, and "‹ Week" on an opened day) stays pinned while the list scrolls. The List / By goal toggle scrolls away.
 - Toggle between **List** (default) and **By goal**. The chosen view is remembered (ADR-004).
 - **Pull from bank** adds extra work. Each task's **⋯** menu offers **Back to bank** (skipping, in flows.md), **Swap** for a bank task, which takes its place in the day, and last **Delete (made by mistake)**. A set item (a task you added, unfinished, on today or a later day) also has **Move to another day** and **Remove (not doing it)** before Delete (spec 082). Done tasks have no menu. Swipe gestures may come later.
-- **Coming up line** (designed Nov 21, not built): at the bottom, "Coming up: Haircut · Wed at 4:30 p.m. ›", the next thing set to a day or due after today; it opens Coming up. Left out when there's nothing. See "Scheduling and other weeks".
+- **Coming up line** (built): at the bottom, "Coming up: Haircut · Wed at 4:30 p.m. ›", the next thing set to a day or due after today ("Wed" within six days, else "Wed, Dec 16"; "due Tue" for a task there by its due date); it opens Coming up. From the stored week, so it shows offline. Left out when there's nothing, or once its day has come. Only on Today, not on an opened day. See "Scheduling and other weeks".
 
 ## Week
 
@@ -86,15 +86,15 @@ Designed Nov 20 from [ADR-012](../adr/0012-sign-in-with-a-passkey.md) and the br
 
 ## Scheduling and other weeks
 
-Designed with Jan on Nov 21. **Add, On a day** (#79), **Week, any week** with its fullness (#80), **Move and Remove** (#82) and **a past day** (#81) are built; Coming up isn't yet. The full behavior, rules and suggested work are in [`../briefs/scheduling-and-other-weeks.md`](../briefs/scheduling-and-other-weeks.md).
+Designed with Jan on Nov 21. **Add, On a day** (#79), **Week, any week** with its fullness (#80), **Move and Remove** (#82), **a past day** (#81) and **Coming up** (#83) are built. The full behavior, rules and suggested work are in [`../briefs/scheduling-and-other-weeks.md`](../briefs/scheduling-and-other-weeks.md).
 
 ![Scheduling and other weeks: this week, a future week, Coming up, Add on a day, a past day](scheduling.png)
 
-- **Week, any week** (built): ‹ › arrows step back to past weeks and forward up to 12 weeks, replacing the This week | Next week toggle (Wrap up this week stays on Next week). Every week shows its counts line and fullness bar, then This week (when not on it). **Coming up ›** comes with Coming up (#83).
+- **Week, any week** (built): ‹ › arrows step back to past weeks and forward up to 12 weeks, replacing the This week | Next week toggle (Wrap up this week stays on Next week). Every week shows its counts line and fullness bar, then This week (when not on it) and **Coming up ›**, right-aligned.
 - **A week that hasn't opened** (built) shows only what's known, under a note: tasks set to a day, fixed-day recurring items, "Check in: Lift" and "Deadline: Lift". "Nothing set yet" on empty days; no Progress, bank or day bars. Its days open with the same note, then the tasks set to that day, each with Move, Remove and Delete, then **Also that day**, read-only: fixed-day items, "Check in: Lift · Milestone 3 of 4" and "Deadline: Lift". No progress bar, check-off, Pull from bank or Swap; "Nothing set yet" when empty.
 - **A past day** (built) can be opened and its unfinished tasks ticked off: "Moved on to the next week · tap if you did it".
 - **Add, On a day** (built): When is **On today · In the bank · On a day**; On a day takes a day and an optional time, and the task stays there. Goal sits below them, though the image leaves it out.
-- **Coming up:** the next 12 weeks, one two-line row each: range, check-in and deadline counts (hollow ring), fullness bar, ▸/▾; then "● 8 for 3 goals · ● 5 upkeep · ● 2 added". The first two weeks open; open weeks list dated things by day, opening their day or goal.
+- **Coming up** (built): the next 12 weeks, one two-line row each: range, check-in and deadline counts (hollow ring), fullness bar, ▸/▾; then "● 8 for 3 goals · ● 5 upkeep · ● 2 added". The first two weeks open; open weeks list dated things by day, opening their day or goal, then See the week ›. Back says "‹ Week" or "‹ Today" by where it was opened; a day or goal opened from it comes back to it. Read online only: offline it says "Coming up needs a connection. It'll show once you're back online."
 - **Fullness:** counts tasks by origin (goal sessions dark blue, upkeep mid blue, added by hand pale blue). Week bars against a typical week of 25; day bars against the intensity cap, so they agree with "Full". Check-ins and deadlines are never counted. The image says "set" for the third count; the label is "added".
 
 ## Core loop
@@ -103,7 +103,7 @@ Designed with Jan on Nov 21. **Add, On a day** (#79), **Week, any week** with it
 
 ## Screen inventory
 
-Nine screens cover the prototype (Coming up designed, not built), plus Sign-in, shown in place of the app while signed out. Prompts like "still matter?" and "not yet" appear as cards on these screens, not as screens of their own.
+Nine screens cover the prototype, plus Sign-in, shown in place of the app while signed out. Prompts like "still matter?" and "not yet" appear as cards on these screens, not as screens of their own.
 
 | Screen | Used | What it does | Flows |
 | --- | --- | --- | --- |
