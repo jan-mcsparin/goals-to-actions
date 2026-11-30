@@ -89,7 +89,7 @@ The heart of the app. The app places the recurring work, which has an obvious pl
    - **Everything else waits in the bank:** tasks you added, a one-off goal's steps, tasks now due, and carry-overs. You put them on days yourself, on Next week from Sunday evening or any time during the week.
    - **The cap is a guide** (flow 8). A day that reaches it shows as full; the app doesn't hold anything back or move anything because of it.
 2. **Throughout the week:** the plan is yours to change. You can look ahead at any day and adjust it, and there's no finalize step. Today's plan changes only because of something you did.
-3. **Whenever you open it** (often the next morning): today's plan is shown in three groups: keeping life running, moving forward, and free time. Free time is the time tasks don't fill; it holds no tasks.
+3. **Whenever you open it** (often the next morning): today's plan is shown as the day in order: timed tasks at their times, then the rest, with done tasks sinking to the bottom, and free time after. Free time is the time tasks don't fill; it holds no tasks. **By goal** shows the same tasks grouped instead: keeping life running, then a card per goal.
 4. You can:
    - **accept it** by doing nothing,
    - **swap** a task for one from the bank,
