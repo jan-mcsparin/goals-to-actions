@@ -1,0 +1,102 @@
+<!-- Source for today.png. Render from docs/screens/ with:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=2 --window-size=1240,790 --screenshot=today.png "file://$PWD/today.html"
+-->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --text:#1d1d1b; --muted:#6b6b66; --line:#d9d7cf; --accent:#2f6f4f; --soft:#e9f1ec; --bar:#e6e5e0; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:36px 40px 40px; background:#fff; color:var(--text);
+         font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif; width:1240px; }
+  h1 { font-size:24px; font-weight:600; margin:0 0 28px; }
+  .row { display:flex; gap:40px; align-items:flex-start; }
+  .col { width:400px; }
+  .label { text-align:center; font-weight:600; font-size:17px; margin-bottom:12px; }
+  .phone { border:2px solid var(--line); border-radius:36px; padding:28px 24px 24px; height:640px; position:relative; }
+  .head { display:flex; justify-content:space-between; align-items:baseline; }
+  .head h2 { margin:0; font-size:22px; font-weight:700; }
+  .head span { color:var(--muted); font-size:15px; }
+  .progress { height:6px; background:var(--bar); border-radius:99px; margin:12px 0 14px; }
+  .progress i { display:block; height:100%; width:25%; background:var(--accent); border-radius:99px; }
+  .toggle { display:flex; border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:16px; }
+  .toggle div { flex:1; text-align:center; padding:9px 0; font-size:15px; color:var(--muted); }
+  .toggle .on { background:var(--soft); color:var(--text); font-weight:600; }
+  ul { list-style:none; margin:0; padding:0; }
+  li { display:flex; gap:12px; padding:9px 0; align-items:flex-start; }
+  .tick { flex:none; width:20px; height:20px; border:1.5px solid #a9a79f; border-radius:50%; margin-top:2px; }
+  .done .tick { background:var(--accent); border-color:var(--accent); }
+  .txt { flex:1; font-size:17px; }
+  .txt small { display:block; color:var(--muted); font-size:14px; margin-top:2px; }
+  .done .txt { color:var(--muted); text-decoration:line-through; }
+  .time { color:var(--muted); font-size:14px; padding-top:2px; white-space:nowrap; }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 14px 4px; margin-bottom:10px; }
+  .card h3 { margin:0; font-size:15px; font-weight:600; }
+  .card .bar { height:4px; background:var(--bar); border-radius:99px; margin:6px 0 2px; }
+  .card .bar i { display:block; height:100%; background:var(--accent); border-radius:99px; }
+  .free { margin-top:14px; }
+  .free h3 { margin:0 0 4px; font-size:15px; font-weight:600; color:var(--muted); }
+  .free p { margin:0; font-size:17px; }
+  .pull { border:1px solid var(--line); border-radius:12px; text-align:center; padding:11px; font-size:16px; margin-top:16px; }
+  .coming { color:var(--accent); font-size:15px; margin-top:16px; }
+  .note { width:360px; color:var(--muted); font-size:15px; line-height:1.45; padding-top:40px; }
+  .note p { margin:0 0 14px; }
+  .note b { color:var(--text); font-weight:600; }
+</style>
+</head>
+<body>
+<h1>Today: List is the day in order; By goal groups the same tasks (updated Nov 30)</h1>
+<div class="row">
+  <div class="col">
+    <div class="label">List (default)</div>
+    <div class="phone">
+      <div class="head"><h2>Today · Tuesday</h2><span>1 of 4 done</span></div>
+      <div class="progress"><i></i></div>
+      <div class="toggle"><div class="on">List</div><div>By goal</div></div>
+      <ul>
+        <li><span class="tick"></span><span class="txt">Take out the trash</span><span class="time">by 7 a.m.</span></li>
+        <li><span class="tick"></span><span class="txt">Lift: bench day<small>Be strong · Be fit</small></span><span class="time">at 6 p.m.</span></li>
+        <li><span class="tick"></span><span class="txt">App build session, 1 h<small>Prototype · Be a builder</small></span></li>
+        <li class="done"><span class="tick"></span><span class="txt">Pay rent</span></li>
+      </ul>
+      <div class="free"><h3>Free time</h3><p>The rest is yours.</p></div>
+      <div class="pull">Pull from bank</div>
+      <div class="coming">Coming up: Haircut · Wed at 4:30 p.m. ›</div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="label">By goal</div>
+    <div class="phone">
+      <div class="head"><h2>Today · Tuesday</h2><span>1 of 4 done</span></div>
+      <div class="progress"><i></i></div>
+      <div class="toggle"><div>List</div><div class="on">By goal</div></div>
+      <div class="card">
+        <h3>Keep life running</h3><div class="bar"><i style="width:50%"></i></div>
+        <ul>
+          <li><span class="tick"></span><span class="txt">Take out the trash</span><span class="time">by 7 a.m.</span></li>
+          <li class="done"><span class="tick"></span><span class="txt">Pay rent</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Prototype · Be a builder</h3><div class="bar"><i style="width:0"></i></div>
+        <ul><li><span class="tick"></span><span class="txt">App build session, 1 h</span></li></ul>
+      </div>
+      <div class="card">
+        <h3>Be strong · Be fit</h3><div class="bar"><i style="width:0"></i></div>
+        <ul><li><span class="tick"></span><span class="txt">Lift: bench day</span><span class="time">at 6 p.m.</span></li></ul>
+      </div>
+      <div class="free"><h3>Free time</h3><p>The rest is yours.</p></div>
+      <div class="pull">Pull from bank</div>
+      <div class="coming">Coming up: Haircut · Wed at 4:30 p.m. ›</div>
+    </div>
+  </div>
+  <div class="note">
+    <p><b>List</b> answers “what next?”: one list, timed tasks first in time order whatever their kind, then the rest. Goal work names its goal and aspiration; upkeep names nothing.</p>
+    <p><b>By goal</b> answers “how is each goal doing today?”: Keep life running, then a card per goal in aspiration priority, each with its bar.</p>
+    <p><b>Done tasks sink</b> to the bottom of List, and of each card, at once. Untick one and it goes back to its place.</p>
+    <p>Free time closes the day. The Coming up line shows on Today only.</p>
+  </div>
+</div>
+</body>
+</html>
