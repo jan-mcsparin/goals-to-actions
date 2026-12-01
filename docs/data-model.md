@@ -52,6 +52,7 @@ A **week** is named by the date of its Monday.
 
 | Field | Notes |
 | --- | --- |
+| Name | A short name (lowercase letters, digits and dashes, unique) that the sign-in command finds the user by. Only the command reads it. The founder's account is `founder`. |
 | Intensity | Going hard, normal (the default) or easing off. Sets the daily task cap (3, 4 or 6) that Week shows a day against. A guide, never enforced (ADR-013). |
 | Last-known time zone | A zone name (`America/Denver`), sent by the phone with each request. Not a setting; there's nothing to change when you travel. |
 | Planned through week | The latest week that has been opened: its bank filled and its recurring work placed. From 6 p.m. on Sunday this is next week (ADR-009). |
