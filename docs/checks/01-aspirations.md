@@ -1,0 +1,55 @@
+# Aspirations
+
+Flow 1, and the Aspirations tab and aspiration page (`../screens/README.md`). A fresh user (`README.md`, "Running a file").
+
+**Unit tests:** API `test_aspirations`, `test_aspirations_table`; front end `screens/Aspirations.test.tsx`, `screens/Aspiration.test.tsx`, `domain/aspiration.test.ts`, `domain/aspirations.test.ts`, `hooks/useAspiration.test.tsx`.
+
+### ASP-01 An empty start
+- **Do:** open the Aspirations tab.
+- **Expect:** no aspiration cards; Keep life running is a row; the gear is in the header; the footer hint reads "In order of priority. The first comes first when goals compete for time. Add one with +." Nothing asks to set anything up.
+
+### ASP-02 Add an aspiration with a why
+- **Do:** tap **+**, the **Aspiration** tab. Name "Be fit", why "so I can keep skiing for decades". Save.
+- **Expect:** Save is off until the name is filled. After saving, the sheet stays open on "Saved." with **Add a goal for this** and **Done**. Done closes it, and the tab shows a "Be fit" card with its why.
+
+### ASP-03 Add a goal for this
+- **Do:** add an aspiration "Keep a calm home" with no why. On "Saved.", tap **Add a goal for this**.
+- **Expect:** the sheet switches to the Goal tab with "Keep a calm home" selected under What's this for?. Close it without saving.
+
+### ASP-04 Priority order
+- **Do:** look at the tab, then open "Keep a calm home".
+- **Expect:** "Be fit" first, "Keep a calm home" second (a new one goes last). The page shows **Priority** "2nd of 2 aspirations" with move up and move down.
+
+### ASP-05 Reorder
+- **Do:** on "Keep a calm home", move up. Go back.
+- **Expect:** it now reads "1st of 2 aspirations", and the tab shows it first.
+
+### ASP-06 Edit name and why
+- **Do:** on its page, **Edit name and why**: add the why "so home feels restful". Save.
+- **Expect:** the page and the tab card show the new why. The edit sheet ends with **Delete aspiration** (don't tap it).
+
+### ASP-07 The aspiration page
+- **Do:** open "Be fit".
+- **Expect:** "‹ Aspirations", the name and why, a This week bar, **+ Add a goal for Be fit**, **+ Add recurring**, Priority, **Edit name and why · Retire**. No Review anywhere.
+
+### ASP-08 Retire
+- **Do:** first add a building goal under "Be fit" (Add sheet, Goal tab: building, "Be strong: bench 175", baseline "bench 145", 3 sessions a week). Back on "Be fit", tap **Retire**.
+- **Expect:** the sheet leads with what the aspiration has seen (goals active, recurring items), then one choice, **Pause them** selected by default, or **Keep them going**. Confirm with Pause them. "Be fit" moves to **Retired (1)**, collapsed, on the tab. Nothing counts against anyone; no shame words.
+- **Then:** "Be strong" is paused, and its sessions are gone from this week's days and bank (Week).
+
+### ASP-09 A retired aspiration's page
+- **Do:** open Retired (1), then "Be fit".
+- **Expect:** **Bring back** is offered; **+ Add a goal** and **+ Add recurring** don't show.
+
+### ASP-10 Bring back
+- **Do:** tap **Bring back**.
+- **Expect:** "Be fit" is active again, last in priority. "Be strong" stays paused until resumed on its own page.
+
+### ASP-11 Retire and keep them going
+- **Do:** resume "Be strong" (its page, **Resume**). Retire "Be fit" again, choosing **Keep them going**.
+- **Expect:** "Be strong" stays active and shows under **Other goals** on the tab. Its sessions stay on the week.
+- **Then:** bring "Be fit" back for later files' sake (each file has its own user, so this is tidiness only).
+
+### ASP-12 Navigation follows the model
+- **Do:** from the tab, tap a goal row on a card; then tap a card's body.
+- **Expect:** a goal row goes straight to its goal page; the card opens the aspiration. Back from each returns where it came from.

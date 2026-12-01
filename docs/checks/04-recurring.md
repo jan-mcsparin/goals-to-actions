@@ -1,0 +1,62 @@
+# Recurring items and Keep life running
+
+Flow 3, step 3, and the Keep life running page. A fresh user. Name today's weekday **T**, and pick a weekday **L** later this week (skip the checks that need one if today is Sunday).
+
+**Unit tests:** API `test_recurring_items`, `test_recurring_items_table`, `test_item_tasks`, `test_item_edits`, `test_rework`, `test_fixed_day_moves`, `test_due`; front end `domain/recurring.test.ts`, `domain/upkeep.test.ts`, `screens/Upkeep.test.tsx`, `hooks/useRecurringEdit.test.tsx`.
+
+**Setup:** aspiration "Be fit".
+
+### REC-01 The Recurring form
+- **Do:** **+**, the **Recurring** tab.
+- **Expect:** a name, **Fixed day** or **Flexible**, and an optional aspiration. Fixed offers every week on a weekday, or every month on the 1st to the 28th. Flexible offers once a week, 2 to 6 times a week, every two weeks, once a month. No yearly, no "every N weeks", no time of day.
+
+### REC-02 A fixed-day item due today
+- **Do:** "Water the plants", Fixed day, every **T**, no aspiration. Save.
+- **Expect:** "Added. It will show up in the plan when it's next due." A task "Water the plants" is on today (Today and Week), with nothing under its title (upkeep shows no aspiration).
+
+### REC-03 A fixed-day item later this week
+- **Do:** "Take out the trash", every **L**.
+- **Expect:** a task on **L**, not in the bank.
+
+### REC-04 A flexible item
+- **Do:** "Laundry", Flexible, once a week.
+- **Expect:** one task placed on a day from today on.
+
+### REC-05 Under an aspiration
+- **Do:** "Stretch", Flexible, 3 times a week, under "Be fit".
+- **Expect:** its tasks are spread over the days left (at most one a day). On Today a "Stretch" task shows "Be fit" under its title. It's listed on "Be fit", not on Keep life running.
+
+### REC-06 The repeat reads back
+- **Expect:** the rows read "Every <T>", "Every <L>", "Once a week" (or as the app words it), "3 times a week". Add a monthly item on the 1st: "Monthly on the 1st".
+
+### REC-07 Keep life running
+- **Do:** add a task with no goal, "Fill out my ballot", to the bank. Open Aspirations → **Keep life running**.
+- **Expect:** the items with no aspiration and the not-done task with no goal, each with where it sits (a day, the bank, a later week, or "Later"). The tasks only show: no check-off or placing here.
+
+### REC-08 Edit an item's name
+- **Do:** tap "Laundry" → the edit sheet. Rename it "Wash clothes". Save.
+- **Expect:** Save is off until something changes. After saving, the row shows the new name, and its open task on the week is renamed too.
+
+### REC-09 Edit an item's day
+- **Do:** edit "Take out the trash" to a weekday later than **L** (if any).
+- **Expect:** its task moves to the new day. A task already done, or one you moved yourself this week, stays.
+
+### REC-10 Edit an item's count
+- **Do:** edit "Stretch" from 3 to 2 times a week.
+- **Expect:** one open "Stretch" task goes, the bank first, then the latest day. Raise it to 4: tasks are added on later days.
+
+### REC-11 Move an item to another aspiration
+- **Do:** edit "Water the plants" and give it "Be fit".
+- **Expect:** it leaves Keep life running and shows on "Be fit"; its task shows "Be fit" on Today.
+
+### REC-12 Pause and resume an item
+- **Do:** on its edit sheet, **Pause** "Wash clothes".
+- **Expect:** it acts at once; the row reads "Paused" and stays listed; its open task leaves the week. **Resume**: the task comes back.
+
+### REC-13 A failed save keeps what was typed
+- **Do:** with the browser offline (DevTools network emulation), edit a name and Save.
+- **Expect:** the sheet stays with what was typed and "Couldn't save that. Try again."
+
+### REC-14 Move a fixed-day task within its week
+- **Do:** on Week, open **L**'s "Take out the trash" ⋯ → **Move to another day**.
+- **Expect:** the picker offers that week's days from today on only. Moved, the task sits on the new day; the item keeps its day for later weeks. It's never in the bank.

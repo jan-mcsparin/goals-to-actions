@@ -1,0 +1,62 @@
+# Milestones and check-ins
+
+Flows 2 (step 5) and 6: milestones, checking in, Not yet, moving dates, the timeline. A fresh user.
+
+**Unit tests:** API `test_milestones`, `test_milestones_table`, `test_check_ins`, `test_check_ins_table`, `test_goal_reads`; front end `screens/GoalDetail.test.tsx`, `domain/goalDetail.test.ts`, `storage/timelinePreference.test.ts`.
+
+**Setup:** aspiration "Be fit"; building goal "Be strong: bench 175" under it, baseline "bench 145", 3 sessions, deadline 120 days ahead.
+
+### MS-01 No milestones yet
+- **Do:** open "Be strong".
+- **Expect:** the timeline runs Start → the goal, "0 of 1" hit; Next check-in is the goal itself.
+
+### MS-02 Add milestones
+- **Do:** **Add milestone** three times: "bench 155" 21 days ahead, "bench 165" 49 days ahead, "bench 170" with no date.
+- **Expect:** each shows on the timeline with its week ("Wk 4 · <date>"; the goal's start week is Wk 1) or "No date". "0 of 4 hit". Next is "bench 155". A date after the deadline isn't accepted.
+
+### MS-03 Next check-in
+- **Expect:** Next check-in names "bench 155" with its date and a **Check in** button. For the undated one, when it's Next, it reads "Whenever you choose."
+
+### MS-04 A milestone row
+- **Do:** tap the "bench 155" row; then the "bench 165" row.
+- **Expect:** "bench 155" (Next) opens a sheet with **Check in** and **Delete milestone**. "bench 165" offers only **Delete milestone**: only Next can be checked in.
+
+### MS-05 Hit it
+- **Do:** Check in on "bench 155": "How did it go?", result "bench 157", **Hit it**.
+- **Expect:** a short "Milestone hit: bench 155" line; Next moves to "bench 165" at once; "1 of 4 hit"; Latest reads "bench 157", beside Started at "bench 145".
+
+### MS-06 Not yet
+- **Do:** Check in on "bench 165", result "bench 160", **Not yet**.
+- **Expect:** "bench 165" stays Next. A quiet card under Next check-in leads with progress since the baseline ("You started at bench 145. Now: bench 160" or similar), then **Keep the date · Move the date · Adjust the milestone**. Latest reads "bench 160". No shame words.
+
+### MS-07 The card stays until a choice
+- **Do:** leave the page and come back.
+- **Expect:** the card is still there, and only on this page.
+
+### MS-08 Move the date pushes later ones out
+- **Do:** give "bench 170" a date 70 days ahead first (Adjust it from its row, if offered, or delete and re-add). Then on the card, **Move the date** of "bench 165" 14 days later.
+- **Expect:** "bench 165" moves 14 days later and "bench 170" moves 14 days later too. The card goes; "bench 165" is upcoming again.
+
+### MS-09 Capped at the deadline
+- **Do:** Not yet on "bench 165" again, then Move the date far enough that "bench 170" would pass the deadline.
+- **Expect:** "bench 170" lands on the deadline, not past it.
+
+### MS-10 Keep the date, Adjust the milestone
+- **Do:** Not yet again, then **Keep the date**. Then Not yet again, **Adjust the milestone**: change the line to "bench 163".
+- **Expect:** Keep: the card goes, date unchanged. Adjust: the line changes, the card goes.
+
+### MS-11 The goal is the final milestone
+- **Do:** hit every milestone, then check in on the goal itself with **Hit it**.
+- **Expect:** the goal is marked reached, exactly as End goal → I reached it. Not yet on the goal instead keeps it going with the result as Latest.
+
+### MS-12 Passed on the way
+- **Do:** on a new goal with two milestones, never check in, and **End goal → I reached it**.
+- **Expect:** the milestones read "Passed on the way".
+
+### MS-13 The timeline condenses past four
+- **Do:** a goal with six milestones, two of them hit.
+- **Expect:** the latest hit, any not yet, Next and the goal always show; other runs of two or more fold into one tappable row ("Start and 1 hit milestone", "2 more: Wk 16, Wk 20"). Tapping a fold or **Show all** expands; **Show less** folds. Leave it expanded, go away and back: still expanded (remembered per goal).
+
+### MS-14 Delete a milestone
+- **Do:** a milestone's row → **Delete milestone**.
+- **Expect:** asks once ("Delete this milestone? Its check-ins go with it."), **Cancel** first. Confirmed, it's gone and the count follows.

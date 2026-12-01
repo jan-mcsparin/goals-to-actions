@@ -1,0 +1,76 @@
+# Goals
+
+Flow 2 and the goal parts of flow 7: adding goals, the goal page, the weekly target, pause, end, reach, Keep it going. Milestones are in `03-milestones.md`; quitting and one-off goals' own records in `08-quitting-and-one-off.md`. A fresh user.
+
+**Unit tests:** API `test_goals`, `test_goals_table`, `test_goal_reads`, `test_goal_status`, `test_goal_sessions`, `test_goal_tasks`, `test_task_progress`; front end `screens/GoalDetail.test.tsx`, `components/AddSheet.test.tsx`, `domain/goalDetail.test.ts`, `domain/targets.test.ts`, `hooks/useGoal.test.tsx`.
+
+**Setup:** add the aspiration "Be fit".
+
+### GOAL-01 The type comes first
+- **Do:** **+**, the **Goal** tab.
+- **Expect:** only the type choice (building, quitting, one-off) shows; nothing else until one is picked. Picking one shows its questions; it can be changed before saving.
+
+### GOAL-02 The sentence splits at the colon
+- **Do:** building. Type "Be strong: bench 175, squat 350".
+- **Expect:** the label "Be strong" and the line "bench 175, squat 350" show back as you type.
+
+### GOAL-03 No colon asks for the line
+- **Do:** clear it and type "Run more".
+- **Expect:** the sentence is the label, and the form asks "How will you know you've got there?". Save stays off until there's a line.
+
+### GOAL-04 A building goal with a count target
+- **Do:** "Be strong: bench 175, squat 350"; What's this for? "Be fit"; Where are you now? "bench 145, squat 275"; target **Count**, 3, "lifting sessions". Save.
+- **Expect:** the sheet closes and the goal's page opens: "Saved. Add milestones when you're ready." The page shows the label, the line, "Be fit ›", the type, Started at "bench 145, squat 275", the target "3 lifting sessions", "This week: 0 of 3 lifting sessions", **Pause · End goal** and a quiet **Delete goal** last.
+- **Then:** Week shows its sessions placed on days, at most one a day for the days left this week, spread evenly.
+
+### GOAL-05 A building goal with an amount target
+- **Do:** add "Run: 10k under 50 min", under "Be fit", baseline "5k", target **Amount**: 25 miles over 4 sessions.
+- **Expect:** the page reads "25 miles over 4 sessions" and "This week: 0 of 25 miles".
+
+### GOAL-06 No aspiration
+- **Do:** add a building goal "Read more: 20 books a year" with What's this for? left as none, 2 sessions.
+- **Expect:** it saves; the tab lists it under **Other goals**. Back from its page goes to the Aspirations tab.
+
+### GOAL-07 A new aspiration from the goal form
+- **Do:** add a goal and pick a new aspiration under What's this for?, "Learn things".
+- **Expect:** the aspiration is made with the goal, last in priority, and the goal sits under it.
+
+### GOAL-08 An optional deadline
+- **Do:** add a goal with a deadline 60 days ahead. Then try another with a deadline before its start.
+- **Expect:** the first saves and shows its deadline. A deadline before the start isn't accepted.
+
+### GOAL-09 Change the weekly target
+- **Do:** on "Be strong", edit the target from 3 to 4.
+- **Expect:** "This week: 0 of 4"; Week gains one session on a day after today (if a day is left), and nothing already on a day moves. (From Sunday 6 p.m. it reads "From next week: 4 lifting sessions" instead; see `11-needs-time.md`.)
+
+### GOAL-10 Pause and resume
+- **Do:** on "Be strong", **Pause**. Look at Today and Week. Then **Resume**.
+- **Expect:** paused, its unfinished tasks leave the days and the bank (done ones stay), and it drops out of Week's progress. Resumed, its tasks return to the bank; it's back in progress.
+
+### GOAL-11 End it for now
+- **Do:** on "Read more", **End goal**.
+- **Expect:** the sheet leads with Started at, Latest and milestones hit, then **I reached it** or **End it for now**. Pick End it for now: the page reads "Not yet." with **Go again**. Its open tasks are set aside.
+
+### GOAL-12 Go again
+- **Do:** **Go again**.
+- **Expect:** active again, target and milestones as they were; this week's sessions come back fresh.
+
+### GOAL-13 Reach a goal
+- **Do:** on "Be strong", **End goal** → **I reached it**.
+- **Expect:** "Reached" with today's date, "What's next for Be fit?", counts complete, a quiet **Reopen**, and **Keep it going**. Its unfinished tasks are set aside.
+
+### GOAL-14 Keep it going
+- **Do:** **Keep it going**.
+- **Expect:** the Add sheet's Recurring tab opens with "Be strong" as the name and "Be fit" selected, both editable, repeat not filled. Pick Flexible, 3 times a week; save. The item shows on "Be fit". Keep it going is still offered on the goal page afterwards.
+
+### GOAL-15 Keep it going only on reached building goals
+- **Do:** reach a one-off goal and a quitting goal (add them first; see `08-quitting-and-one-off.md`).
+- **Expect:** neither offers Keep it going.
+
+### GOAL-16 Reopen
+- **Do:** on "Be strong", **Reopen**.
+- **Expect:** active again; Reached and What's next are gone.
+
+### GOAL-17 Aspiration link
+- **Do:** on a goal page, tap "Be fit ›", then back.
+- **Expect:** the aspiration opens, and back returns to the goal.

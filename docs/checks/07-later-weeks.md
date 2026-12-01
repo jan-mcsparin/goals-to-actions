@@ -1,0 +1,76 @@
+# Later weeks, On a day and Coming up
+
+Flow 9 and `../briefs/scheduling-and-other-weeks.md`: On a day, ‹ › to later weeks, a week that hasn't opened, Move and Remove, Coming up, fullness. Looking back is in `11-needs-time.md`, since a fresh user has no past. A fresh user.
+
+**Unit tests:** API `test_any_week`, `test_coming_up`, `test_fullness`, `test_task_moves`, `test_fixed_day_moves`; front end `screens/Week.test.tsx`, `screens/ComingUp.test.tsx`, `screens/Day.test.tsx`, `domain/comingUp.test.ts`, `domain/notOpenDay.test.ts`, `hooks/useComingUp.test.tsx`.
+
+**Setup:**
+- Aspiration "Be fit"; building goal "Be strong: bench 175" under it, 3 sessions, a deadline 30 days ahead, and a milestone "bench 160" dated 16 days ahead.
+- Recurring "Take out the trash", every Tuesday, no aspiration.
+
+### LATER-01 On a day in the Add sheet
+- **Do:** **+**, Task. Set **When** to **On a day**.
+- **Expect:** **When** offers **On today · In the bank · On a day**. On a day shows **Day** (today or later only) and an optional **Time** ("at"); the due date field is gone. Goal is below.
+
+### LATER-02 Set a task on a later day
+- **Do:** "Dentist cleaning", On a day 9 days ahead, at 3 p.m.
+- **Expect:** "Set for <Wkd, Mon D>." It shows on that day when the week is stepped to.
+
+### LATER-03 On a day for today
+- **Do:** "Post the letter", On a day, today.
+- **Expect:** "Added to today." and it's on Today.
+
+### LATER-04 Step forward
+- **Do:** Week, tap ›.
+- **Expect:** "Next week" with its range (before Sunday 6 p.m. it hasn't opened). Again: "Week of <date>". **This week** under the title goes back. **Coming up ›** right-aligned.
+
+### LATER-05 How far
+- **Do:** tap › until it stops; then ‹ back to This week, and ‹ once more.
+- **Expect:** 12 weeks ahead at most; the stopped arrow is dimmed. Back: a fresh user has nothing before this week, so ‹ is dimmed on This week.
+
+### LATER-06 A week that hasn't opened
+- **Do:** step to the week holding "Dentist cleaning".
+- **Expect:** the note "Only what's set to a day shows here. Recurring work is placed when this week opens, on the Sunday evening before." No Progress, no bank, no day bars. Its days list what's known: "Dentist cleaning at 3 p.m." on its day, "Take out the trash" on Tuesday, "Check in: Be strong" if the milestone falls this week, "Deadline: Be strong" if the deadline does. Empty days read "Nothing set yet".
+
+### LATER-07 Counts and the week bar
+- **Expect:** every week shows a counts line, "● <n> for 1 goal · ● <n> upkeep · ● <n> added", and a small bar. For a week not yet open the counts are expected ones: 3 sessions, the trash, 1 added in the dentist's week. Check-ins and deadlines aren't counted. The counts line doesn't wrap at 390 px.
+
+### LATER-08 A day of a week not yet open
+- **Do:** open the dentist's day.
+- **Expect:** the same note; "Dentist cleaning" with a ⋯ of **Move to another day**, **Remove (not doing it)** and **Delete**; then **Also that day**, read-only (fixed-day items, check-ins, deadlines). No progress bar, no check-off, no Pull from bank, no Swap. "‹ Week of <date>" goes back to that week.
+
+### LATER-09 Move a set task
+- **Do:** "Dentist cleaning" ⋯ → **Move to another day**, a day in another later week.
+- **Expect:** any day from today on, in any week. It moves there and stays.
+
+### LATER-10 Remove
+- **Do:** add "Paint the fence" On a day 20 days ahead. ⋯ → **Remove (not doing it)**.
+- **Expect:** asks once in the same sheet: "Remove “Paint the fence”? It's not done, and nothing counts against you.", **Cancel** then **Remove**. Removed, it's gone from the week and Coming up.
+
+### LATER-11 Coming up
+- **Do:** **Coming up ›** from Week.
+- **Expect:** "Coming up", "The next 12 weeks, starting next week". One row per week: the range in bold, a hollow ring with "1 check-in", "1 deadline" or both when it has them, the fullness bar, ▸ or ▾; then the counts line. The first two weeks start open, the rest closed. Back reads "‹ Week".
+
+### LATER-12 Coming up lists dated things
+- **Do:** open the dentist's week and the milestone's and deadline's weeks.
+- **Expect:** by day, the date once ("Wed 25"), then each thing: "Dentist cleaning", "at 3 p.m."; the check-in with "Milestone 1 of 2 · …"; the deadline. Recurring work isn't listed. A week with none says "Nothing set to a day". Then **See the week ›**.
+
+### LATER-13 Coming up taps
+- **Do:** tap the dentist task; back; tap the check-in.
+- **Expect:** the task opens its day, and back returns to Coming up. The check-in opens the goal page.
+
+### LATER-14 Open and close rows
+- **Do:** tap a closed row, then an open one. Leave and come back.
+- **Expect:** they toggle; on return, the first two are open again (not remembered).
+
+### LATER-15 Due-date tasks on Coming up
+- **Do:** add "Renew passport", In the bank, due 15 days ahead.
+- **Expect:** it's listed in its week on Coming up with "Due".
+
+### LATER-16 Coming up from Today
+- **Do:** Today's "Coming up: …" line.
+- **Expect:** opens Coming up with "‹ Today".
+
+### LATER-17 Fullness is a guide
+- **Do:** set 8 tasks on one later day.
+- **Expect:** nothing is refused, warned about or moved. Its week's bar just fills; no red.
