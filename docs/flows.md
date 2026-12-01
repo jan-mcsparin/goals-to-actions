@@ -158,7 +158,7 @@ The week closes when Sunday ends: on Monday, the first time the app is opened. O
 **When a goal ends** (reached, deadline passed, or you end it):
 
 6. **End goal** leads with what you achieved: where you started, the latest result, and milestones hit. Then you say which it is, **I reached it** or **End it for now**, since only you can tell whether the line was crossed. Ending sets the goal's unfinished tasks aside, like a pause; **Reopen** or **Go again** returns them.
-7. **Reached:** the goal counts complete; milestones you never checked in were passed on the way, and read so. A quiet **Reopen** undoes it, in case you reached it by mistake. "What's next for Be fit?" This guards against the drop-off after a big finish. If the practice behind the goal has become part of your life, the app offers to keep it going as a recurring item under the aspiration. The item remembers the goal it came from.
+7. **Reached:** the goal counts complete; milestones you never checked in were passed on the way, and read so. A quiet **Reopen** undoes it, in case you reached it by mistake. "What's next for Be fit?" This guards against the drop-off after a big finish. If the practice behind the goal has become part of your life, **Keep it going** (on a reached building goal) opens the Recurring form with the goal's name and aspiration filled in, both editable. The item remembers the goal it came from.
 8. **Not reached:** the page reads "Not yet." with the same lines. **Go again** makes it active, with its target and milestones as they were, ready to adjust or rethink. It's the same goal with its history, not a new attempt.
 
 Branch:
@@ -242,3 +242,4 @@ Settled questions (kept so the reasoning isn't lost):
 - Decided: a check-off that arrives late, dated inside a closed week, still counts: a lapse isn't final (Nov 16).
 - Decided: a goal made or brought back midweek gets at most one session for each day left that week (Nov 16).
 - Decided: offline, only the frequent plan actions queue (check off, uncheck, place, back to bank, swap, add a task, a quitting answer); everything else needs a connection. A refused change is dropped silently, and Today shows one quiet line while changes are waiting (ADR-010).
+- Decided: Keep it going is offered only on a reached building goal, since quitting and one-off goals have no practice to repeat. It fills in the name and aspiration, not the repeat, and stays on offer after an item is kept (Dec 1, web-frontend #54).
