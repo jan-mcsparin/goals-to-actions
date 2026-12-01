@@ -14,7 +14,7 @@ Flows 3, 4 and 8 on the Week screen, and Settings. A fresh user. A few checks ne
 - **Expect:** "Be strong" "0 of 3" and a pacing line; nothing else, never a warning.
 
 ### WEEK-03 Sessions are spread
-- **Expect:** "Be strong"'s sessions sit on different days from today on, at most one a day, spread across the days left. None in the bank unless there are fewer days than sessions.
+- **Expect:** "Be strong"'s sessions sit on different days after today (new work arrives on later days), at most one a day, spread across the days left. None in the bank unless there are fewer days than sessions.
 
 ### WEEK-04 The bank
 - **Expect:** "Bank · 2 not on a day" (or the count there is), with "Fix the gate" and "Buy stamps" as chips.
