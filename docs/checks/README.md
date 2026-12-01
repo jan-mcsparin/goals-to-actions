@@ -27,12 +27,12 @@ Check ids are the file's area and a number (`TODAY-04`). Keep an id when a check
 
 ## Running a file
 
-**Before:** the API and `npm run dev` are running (Jan runs both; don't start them). The app is at `http://localhost:5173`. Use a viewport of 390 × 844, an iPhone's.
+**Before:** the API and `npm run dev` are running (Jan runs both; don't start them). The app is at `http://localhost:5173`. Open the run's page in an **isolated browser context** (`new_page` with `isolatedContext`, named for the run), since the default context may be signed in as someone else. Use a viewport of 390 × 844, an iPhone's.
 
 1. **Make a fresh user for the run**, named for the area and the time, e.g. `check-today-1201-1430` (lowercase letters, digits and dashes). In `api/`: `uv run python -m app.sign_in.command add-user <name>`. It prints a one-time code that works once, for ten minutes. Make it only when the sign-in page is showing, and use it at once; don't repeat it in a report.
 2. **Sign in** as in `web-frontend/README.md`, "Signing in without a person": open the app, run `web-frontend/tools/soft-passkey.js` in the page (`evaluate_script` with `sourcePath`, `format: "script"`; again after every reload, before signing in), then **New device? Use a one-time code**, the code, Continue, **Add passkey**.
 3. **Run the checks in order.** A check's **Do** may rely on what earlier checks in the same file made. When a check fails, note it and carry on if the next ones can still run; mark the ones that can't as blocked.
-4. **Screenshots** of each failure, and of any screen that looks wrong even if the check passes.
+4. **Screenshots** of each failure, and of any screen that looks wrong even if the check passes. Look at them inline; the MCP may refuse to save them outside the project.
 
 A fresh user starts with nothing: no aspirations, Normal intensity, and its first week opens on its first request. Runs never see each other's data, and Jan's account (`founder`) is never touched. Old check users can be left in the dev database.
 

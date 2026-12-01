@@ -6,7 +6,7 @@ Flow 1, and the Aspirations tab and aspiration page (`../screens/README.md`). A 
 
 ### ASP-01 An empty start
 - **Do:** open the Aspirations tab.
-- **Expect:** no aspiration cards; Keep life running is a row; the gear is in the header; the footer hint reads "In order of priority. The first comes first when goals compete for time. Add one with +." Nothing asks to set anything up.
+- **Expect:** no aspiration cards; "Nothing here yet. Start with one sentence: a goal, or who you want to be."; Keep life running is a row; the gear is in the header. Nothing asks to set anything up. (The footer hint, "In order of priority. The first comes first when goals compete for time. Add one with +.", shows once there's an aspiration.)
 
 ### ASP-02 Add an aspiration with a why
 - **Do:** tap **+**, the **Aspiration** tab. Name "Be fit", why "so I can keep skiing for decades". Save.
@@ -14,7 +14,7 @@ Flow 1, and the Aspirations tab and aspiration page (`../screens/README.md`). A 
 
 ### ASP-03 Add a goal for this
 - **Do:** add an aspiration "Keep a calm home" with no why. On "Saved.", tap **Add a goal for this**.
-- **Expect:** the sheet switches to the Goal tab with "Keep a calm home" selected under What's this for?. Close it without saving.
+- **Expect:** the sheet switches to the Goal tab, showing only the goal types. Pick **Building**: "Keep a calm home" is selected under What's this for?. Close it without saving.
 
 ### ASP-04 Priority order
 - **Do:** look at the tab, then open "Keep a calm home".
@@ -30,7 +30,7 @@ Flow 1, and the Aspirations tab and aspiration page (`../screens/README.md`). A 
 
 ### ASP-07 The aspiration page
 - **Do:** open "Be fit".
-- **Expect:** "‹ Aspirations", the name and why, a This week bar, **+ Add a goal for Be fit**, **+ Add recurring**, Priority, **Edit name and why · Retire**. No Review anywhere.
+- **Expect:** "‹ Aspirations", the name and why, **+ Add a goal for Be fit**, **+ Add recurring**, Priority, **Edit name and why** and **Retire**. No Review anywhere. The This week bar shows once the aspiration has a goal (ASP-08).
 
 ### ASP-08 Retire
 - **Do:** first add a building goal under "Be fit" (Add sheet, Goal tab: building, "Be strong: bench 175", baseline "bench 145", 3 sessions a week). Back on "Be fit", tap **Retire**.
