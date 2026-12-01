@@ -24,14 +24,14 @@ Flow 3, step 3, and the Keep life running page. A fresh user. Name today's weekd
 
 ### REC-05 Under an aspiration
 - **Do:** "Stretch", Flexible, 3 times a week, under "Be fit".
-- **Expect:** its tasks are spread over the days left (at most one a day). On Today a "Stretch" task shows "Be fit" under its title. It's listed on "Be fit", not on Keep life running.
+- **Expect:** its tasks are spread over the days left (at most one a day). On the day it's on, a "Stretch" task shows "Be fit" under its title. It's listed on "Be fit", not on Keep life running.
 
 ### REC-06 The repeat reads back
 - **Expect:** the rows read "Every <T>", "Every <L>", "Once a week" (or as the app words it), "3 times a week". Add a monthly item on the 1st: "Monthly on the 1st".
 
 ### REC-07 Keep life running
 - **Do:** add a task with no goal, "Fill out my ballot", to the bank. Open Aspirations → **Keep life running**.
-- **Expect:** the items with no aspiration and the not-done task with no goal, each with where it sits (a day, the bank, a later week, or "Later"). The tasks only show: no check-off or placing here.
+- **Expect:** the items with no aspiration, each with its repeat, and the not-done task with no goal with where it sits (a day, the bank, a later week, or "Later"). The tasks only show: no check-off or placing here.
 
 ### REC-08 Edit an item's name
 - **Do:** tap "Laundry" → the edit sheet. Rename it "Wash clothes". Save.
