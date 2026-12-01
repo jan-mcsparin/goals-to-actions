@@ -11,7 +11,7 @@ Flows 4 and 5 on the Today screen. A fresh user. Run it before about 9 p.m., so 
 
 ### TODAY-01 An empty Today
 - **Do:** before the setup, open Today.
-- **Expect:** a calm empty day ending in free time, "The rest is yours." Nothing asks to set anything up.
+- **Expect:** a calm empty day: "Nothing planned today. The day is yours." and **Pull from bank**. Nothing asks to set anything up. (Free time, "The rest is yours.", closes a day that has tasks.)
 
 ### TODAY-02 The day in order
 - **Expect:** the header shows the day, "0 of N done" and a progress bar. Timed tasks first, in time order ("at <time>"), then the untimed ones; **Free time** closes the day.
