@@ -49,7 +49,7 @@ Flow 2 and the goal parts of flow 7: adding goals, the goal page, the weekly tar
 
 ### GOAL-11 End it for now
 - **Do:** on "Read more", **End goal**.
-- **Expect:** the sheet leads with Started at, Latest and milestones hit, then **I reached it** or **End it for now**. Pick End it for now: the page reads "Not yet." with **Go again**. Its open tasks are set aside.
+- **Expect:** the sheet leads with Started at and Latest (each when there is one) and milestones hit, then **I reached it** or **End it for now**. Pick End it for now: the page reads "Not yet." with **Go again**. Its open tasks are set aside.
 
 ### GOAL-12 Go again
 - **Do:** **Go again**.
@@ -61,7 +61,7 @@ Flow 2 and the goal parts of flow 7: adding goals, the goal page, the weekly tar
 
 ### GOAL-14 Keep it going
 - **Do:** **Keep it going**.
-- **Expect:** the Add sheet's Recurring tab opens with "Be strong" as the name and "Be fit" selected, both editable, repeat not filled. Pick Flexible, 3 times a week; save. The item shows on "Be fit". Keep it going is still offered on the goal page afterwards.
+- **Expect:** the Add sheet's Recurring tab opens with "Be strong" as the name and "Be fit" selected, both editable; the repeat is the form's default (Fixed day, Monday), not taken from the goal. Pick Flexible, 3 times a week; save. The item shows on "Be fit". Keep it going is still offered on the goal page afterwards.
 
 ### GOAL-15 Keep it going only on reached building goals
 - **Do:** reach a one-off goal and a quitting goal (add them first; see `08-quitting-and-one-off.md`).
@@ -73,4 +73,4 @@ Flow 2 and the goal parts of flow 7: adding goals, the goal page, the weekly tar
 
 ### GOAL-17 Aspiration link
 - **Do:** on a goal page, tap "Be fit ›", then back.
-- **Expect:** the aspiration opens, and back returns to the goal.
+- **Expect:** the aspiration opens. Its back is "‹ Aspirations" (back is one level, by where a screen sits, not a history).
