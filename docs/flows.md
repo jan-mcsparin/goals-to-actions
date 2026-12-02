@@ -70,7 +70,7 @@ Mostly automatic, once a week. The bank holds everything to get done this week, 
    - **Adding one** (**+**, the Recurring tab, or **+ Add recurring** on an aspiration's page, which selects that aspiration): a name, then **Fixed day** or **Flexible**. Fixed: every week on a weekday, or every month on the 1st to the 28th, so every month has the day. Flexible: once a week, 2 to 6 times a week, every two weeks, or once a month. The repeat reads back as "Every Tuesday", "Monthly on the 1st", "3 times a week", "Every two weeks".
    - **Under an aspiration** is optional. With none, the item belongs to Keep life running.
    - **When it's first due:** a fixed item on its next day, today included when today is that day; a flexible item from the day it's added. "Added. It will show up in the plan when it's next due."
-   - **Changing one** (its name, repeat or aspiration, from its row on an aspiration's page or Keep life running; Pause and Resume are there too): this week's work follows, and next week's once it's open. Its open tasks take the new name. A fixed-day task moves to its new day if that day is today or later, and otherwise stays where it is; one you moved yourself that week stays where you put it. A new count or repeat adds tasks on later days or removes extra open ones, the bank first. A task you placed by hand, a task you've done and a carry-over from last week stay put. An item changed while it's off follows its new repeat when it comes back on.
+   - **Changing one** (its name, repeat or aspiration, from its row on an aspiration's page or Keep life running; Pause and Resume are there too): this week's work follows, and next week's once it's open. Its open tasks take the new name. A fixed-day task moves to its new day if that day is today or later, and otherwise stays where it is; one you moved yourself that week stays where you put it. A new count or repeat adds tasks on later days or removes extra open ones, the bank first; raising a count after lowering it gives the full new count. A task you placed by hand, a task you've done and a carry-over from last week stay put. An item changed while it's off follows its new repeat when it comes back on.
    - Yearly repeats, "every N weeks" and a time of day ("Thursdays at 8 p.m.") aren't offered yet.
 
 Branches:
@@ -108,7 +108,7 @@ Branches:
 
 Daily, and the most frequent interaction. It has to take one tap.
 
-1. Each task on today's plan shows the goal it serves and, where there is one, the aspiration behind it ("Lift: bench day · Be strong · Be fit").
+1. Each task on today's plan shows the goal it serves and, where there is one, the aspiration behind it ("Lift: bench day · Be strong · Be fit"). A session titled with its goal doesn't name it twice: "Be strong" shows "Be fit" under it, and a session of a goal with no aspiration shows nothing (decided Dec 1).
 2. Tap to mark it done. Tap again to undo a mis-tap.
 3. For tasks with a number attached, an optional quick value (miles, weight, minutes): one field, skippable.
 4. Pacing updates right away: "2 of 3 lifting sessions, 3 days left." For an amount target it's the total logged: "14 of 25 miles".
@@ -152,7 +152,7 @@ The week closes when Sunday ends: on Monday, the first time the app is opened. O
 
 **Changing a goal (only when you choose to; the app doesn't prompt):**
 
-4. From a goal's page: change the weekly target, **Pause** or **Resume** it, or **End goal**. Pausing is immediate: the goal's unfinished tasks leave the days and the bank (done ones stay), in this week and in next week once it's open, and it drops out of Week's progress. Resuming returns them to the bank of the week they belong to. After a longer pause the goal gets the current week's sessions fresh; last week's don't come back. Turning a recurring item off and on works the same way. A goal whose aspiration is retired can be resumed too; it keeps the aspiration and shows under Other goals until the aspiration is brought back.
+4. From a goal's page: change the weekly target, **Pause** or **Resume** it, or **End goal**. Pausing is immediate: the goal's unfinished tasks leave the days and the bank (done ones stay), in this week and in next week once it's open, and it drops out of Week's progress. Resuming brings them back like a new goal's sessions: placed on later days of the week they belong to, around what's there, or in the bank when the week has no days left; a task you added under the goal comes back to the bank (decided Dec 1). Reopening a reached goal and **Go again** on an ended one work the same way. After a longer pause the goal gets the current week's sessions fresh; last week's don't come back. Turning a recurring item off and on works the same way. A goal whose aspiration is retired can be resumed too; it keeps the aspiration and shows under Other goals until the aspiration is brought back.
 5. Neither goals nor aspirations have a Review (decided Nov 10). A review's choices (adjust the target, pause, end; or edit, move, retire for an aspiration) already sit on their pages, and nothing would show when one was last reviewed.
 
 **When a goal ends** (reached, deadline passed, or you end it):

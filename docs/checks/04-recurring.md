@@ -43,7 +43,7 @@ Flow 3, step 3, and the Keep life running page. A fresh user. Name today's weekd
 
 ### REC-10 Edit an item's count
 - **Do:** edit "Stretch" from 3 to 2 times a week.
-- **Expect:** one open "Stretch" task goes, the bank first, then the latest day. Raise it to 4: tasks are added on later days.
+- **Expect:** one open "Stretch" task goes, the bank first, then the latest day. Raise it to 4: tasks are added on later days, and the week has 4 "Stretch" tasks.
 
 ### REC-11 Move an item to another aspiration
 - **Do:** edit "Water the plants" and give it "Be fit".
@@ -51,7 +51,7 @@ Flow 3, step 3, and the Keep life running page. A fresh user. Name today's weekd
 
 ### REC-12 Pause and resume an item
 - **Do:** on its edit sheet, **Pause** "Wash clothes".
-- **Expect:** it acts at once; the row reads "Paused" and stays listed; its open task leaves the week. **Resume**: the task comes back.
+- **Expect:** it acts at once; the row reads "Paused" and stays listed; its open task leaves the week. **Resume**: the task comes back, on a day after today (a fixed-day item's on its day if that's still ahead), or in the bank if no days are left.
 
 ### REC-13 A failed save keeps what was typed
 - **Do:** with the browser offline (DevTools network emulation), edit a name and Save.

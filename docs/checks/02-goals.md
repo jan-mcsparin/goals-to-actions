@@ -45,7 +45,7 @@ Flow 2 and the goal parts of flow 7: adding goals, the goal page, the weekly tar
 
 ### GOAL-10 Pause and resume
 - **Do:** on "Be strong", **Pause**. Look at Today and Week. Then **Resume**.
-- **Expect:** paused, its unfinished tasks leave the days and the bank (done ones stay), and it drops out of Week's progress. Resumed, its tasks return to the bank; it's back in progress.
+- **Expect:** paused, its unfinished tasks leave the days and the bank (done ones stay), and it drops out of Week's progress. Resumed, its sessions come back on days after today (spread, at most one a day; the bank only if no days are left), and it's back in progress.
 
 ### GOAL-11 End it for now
 - **Do:** on "Read more", **End goal**.
