@@ -52,7 +52,7 @@ Four methods were compared:
 - Losing every passkey is not losing the account, but getting back in means the AWS command line. That is fine for one person, and it is what has to change before anyone else uses the app.
 - Two new dependencies, to be agreed when the slice is built: the WebAuthn library in the API, which brings `cryptography` with it.
 - **The subdomain is now fixed in one more way:** a passkey made for it works nowhere else.
-- **Passkeys need HTTPS on a real name, or `localhost`.** The laptop can sign in to a local API. A phone pointed at the laptop's address can't, so the installed app is tested against the hosted one. (Since ADR-014, a phone can sign in to the laptop with a code alone; installing still needs the hosted app.)
+- **Passkeys need HTTPS on a real name, or `localhost`.** The laptop can sign in to a local API. A phone pointed at the laptop's address can't, so the installed app is tested against the hosted one. (Since ADR-014, 2026-12-01, a phone can sign in to the laptop with a code alone; installing still needs the hosted app.)
 - Tests make a session row directly. They don't act out a passkey.
 - `data-model.md` lists the four sign-in tables. Passkeys and codes carry the audit trigger; sessions and challenges don't, so the audit log collects no token hashes (settled when built).
 - **To confirm when it's built:**

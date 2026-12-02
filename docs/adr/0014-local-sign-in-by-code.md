@@ -20,6 +20,8 @@ The block is the passkey, not the code. A one-time code is already long, random,
 
 - The phone can be tried against the laptop over Wi-Fi: open the `.local` address, type a code from `code <user>`, and it's in for two weeks of use.
 - Anyone on the same network with a code could sign in the same way, which is no more than a code already allows; without a code, nothing. A token sent over plain http on home Wi-Fi is the accepted cost, limited to 14 days and to local data.
+- Browsers send cookies to every port on a host, so any other dev server on the same `.local` name also receives the `session` cookie. It's `HttpOnly`, so no page script can read it, and it lasts 14 days at most.
+- Where passkeys can't work, the session-ended sheet takes a code in place of Face ID, so a session that ends with changes waiting on the phone doesn't lose them.
 - The service worker still needs HTTPS, so installing the app and opening it offline on the phone are still tried against the hosted app.
 - Every signed-in route lists a second cookie scheme (`localSession`) in the OpenAPI schema.
 - ADR-012's line that a phone can't sign in to the laptop no longer holds; its decision is otherwise unchanged.
