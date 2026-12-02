@@ -31,7 +31,7 @@ Going offline: Chrome DevTools network emulation ("Offline"), with the page alre
 ### SIGN-06 A code alone, where passkeys can't work (ADR-014)
 - **Setup:** the API started with `LOCAL_SIGN_IN_ORIGIN` (`../api` README, "Try it on your phone"). Without it, mark this blocked. Open the app at that `.local` address in a fresh browser context with passkeys removed (run `delete window.PublicKeyCredential` after each load), and sign out first if needed.
 - **Do:** Use a one-time code, a new code (`code <name>`), Continue.
-- **Expect:** straight into the app, on Today: no "Add a passkey" step. The `session` cookie isn't `Secure` and lasts 14 days. A second try with the same code: "That code didn't work…". With the API restarted without the setting: the code step says this browser can't use a passkey, and the code isn't spent.
+- **Expect:** straight into the app, on Today: no "Add a passkey" step. The `session` cookie isn't `Secure` and lasts 14 days. A second try with the same code: "That code didn't work…". If the API is running without the setting (don't restart it): the code step says this browser can't use a passkey, and the code isn't spent. With `end-sessions <name>` after a change waits offline, the session-ended sheet takes a code in place of Face ID, and signing in with it sends the change.
 
 ## The stored plan and the queue
 
