@@ -68,7 +68,7 @@ Four tables hold everything sign-in remembers; the API holds nothing between req
 | --- | --- | --- |
 | `passkeys` | Credential id, public key, sign count | A person can have several. Audited. |
 | `sign_in_codes` | Code hash, expires at, used at | Long, random, used once, gone in ten minutes. Audited: who was given a code and when. |
-| `sessions` | Token hash, last used at | Lasts 90 days from its last use, which is written at most once a day. Ending one sets its deleted time. Not audited: no token hashes in the log, and no row each day a session is used. |
+| `sessions` | Token hash, last used at, signed in with (passkey, or code alone locally) | A passkey's lasts 90 days from its last use, a code's 14 (ADR-014); last use is written at most once a day. Ending one sets its deleted time. Not audited: no token hashes in the log, and no row each day a session is used. |
 | `sign_in_challenges` | Kind (add a passkey, sign in), challenge, expires at | A sign-in under way. Has an owner only when adding a passkey: a sign-in's user isn't known until the passkey says. Deleted when used, gone in five minutes. Has only `id`, `user_id` and `created_at` of the shared columns, and isn't audited. |
 
 ### aspirations
