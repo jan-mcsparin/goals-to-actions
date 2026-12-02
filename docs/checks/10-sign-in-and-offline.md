@@ -30,7 +30,7 @@ Going offline: Chrome DevTools network emulation ("Offline"), with the page alre
 
 ## The stored plan and the queue
 
-**Setup:** two tasks on today, "Call the bank" and "Water the plants"; a task "Fix the gate" in the bank.
+**Setup:** two tasks on today, "Call the bank" and "Water the plants"; a task "Fix the gate" in the bank; a building goal "Read more: 20 books" (2 sessions); a recurring item "Laundry", flexible once a week. Open the goal page and the Laundry edit sheet once while online, so they're stored.
 
 ### OFF-01 Today opens from what's stored
 - **Do:** reload with the API reachable, watching the network.
@@ -77,8 +77,8 @@ Going offline: Chrome DevTools network emulation ("Offline"), with the page alre
 - **Expect:** "Sign out of this device?", saying what's cleared from the phone and that data stays on the server. Confirm: the sign-in page.
 
 ### OUT-02 Sign out with changes that can't send
-- **Do:** sign in; go offline; check off a task; Settings → Sign out.
-- **Expect:** "1 change hasn't been sent yet. Signing out deletes it from this phone." (or the plural), and the button reads **Sign out anyway**. **Cancel** forgets it; going online and trying again sends first and signs out normally.
+- **Do:** sign in; go offline; check off a task; Settings → Sign out → **Sign out**.
+- **Expect:** the app tries to send first; when it can't, the sheet says "1 change hasn't been sent yet. Signing out deletes it from this phone." (or the plural), and the button reads **Sign out anyway**. **Cancel** forgets it; going online and trying again sends first and signs out normally.
 
 ### OUT-03 What signing out clears
 - **Do:** after signing out and back in, look at Today and the view choice.
