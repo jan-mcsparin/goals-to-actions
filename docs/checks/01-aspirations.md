@@ -47,7 +47,7 @@ Flow 1, and the Aspirations tab and aspiration page (`../screens/README.md`). A 
 
 ### ASP-11 Retire and keep them going
 - **Do:** resume "Be strong" (its page, **Resume**). Retire "Be fit" again, choosing **Keep them going**.
-- **Expect:** "Be strong" stays active and shows under **Other goals** on the tab. Its sessions stay on the week.
+- **Expect:** "Be strong" stays active and shows under **Other goals** on the tab. Its sessions stay on the week. On the retired "Be fit" page it's listed under **Kept going**.
 - **Then:** bring "Be fit" back for later files' sake (each file has its own user, so this is tidiness only).
 
 ### ASP-12 Navigation follows the model

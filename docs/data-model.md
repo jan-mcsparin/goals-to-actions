@@ -283,7 +283,7 @@ No screen reads it. It's for recovery, debugging, and questions nobody has asked
   - a goal: its tasks and their week records, milestones, check-ins, weekly targets, quit days and urge ratings. A recurring item continued from it stays and forgets the goal;
   - an aspiration: nothing. Its goals and recurring items stay with no aspiration; the aspirations below it move up;
   - a recurring item: its open tasks. Its done, dropped and lapsed tasks stay as history, with no item and the origin "recurring item".
-- A deleted session or recurring task is never made again: the rule that keeps one task per goal or item, period and number counts deleted rows. Positions don't: a new aspiration or milestone can take a deleted one's place.
+- A deleted session or recurring task is never made again: the rule that keeps one task per goal or item, period and number counts deleted rows. One removed because a count went down takes a number no count reaches (from 100), so raising the count again makes the full count. Positions don't: a new aspiration or milestone can take a deleted one's place.
 
 ## Rules the data must keep
 
