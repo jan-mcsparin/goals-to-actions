@@ -4,7 +4,7 @@ ADR-012 (sign-in) and ADR-004 and ADR-010 (the stored week and the queue), in th
 
 Going offline: Chrome DevTools network emulation ("Offline"), with the page already loaded. Back online: turn it off.
 
-**Unit tests:** API `test_sign_in`, `test_sign_in_codes`, `test_add_passkey`, `test_sessions`, `test_sign_out`, `test_signed_out`, `test_origin`, `test_queued_writes`, `test_repeats`; front end `screens/SignIn.test.tsx`, `components/SessionEndedSheet.test.tsx`, `components/SignedOutBanner.test.tsx`, `api/queue.test.ts`, `api/stored.test.ts`, `storage/planStore.test.ts`, `domain/replay.test.ts`, `hooks/useStoredWeeks.test.tsx`, `hooks/useSession.test.tsx`.
+**Unit tests:** API `test_sign_in`, `test_sign_in_codes`, `test_local_sign_in`, `test_add_passkey`, `test_sessions`, `test_sign_out`, `test_signed_out`, `test_origin`, `test_queued_writes`, `test_repeats`; front end `screens/SignIn.test.tsx`, `components/SessionEndedSheet.test.tsx`, `components/SignedOutBanner.test.tsx`, `api/queue.test.ts`, `api/stored.test.ts`, `storage/planStore.test.ts`, `domain/replay.test.ts`, `hooks/useStoredWeeks.test.tsx`, `hooks/useSession.test.tsx`.
 
 ## Sign-in
 
@@ -27,6 +27,11 @@ Going offline: Chrome DevTools network emulation ("Offline"), with the page alre
 ### SIGN-05 Sign in with the kept passkey
 - **Do:** sign out, then **Sign in with Face ID**.
 - **Expect:** straight into the app.
+
+### SIGN-06 A code alone, where passkeys can't work (ADR-014)
+- **Setup:** the API started with `LOCAL_SIGN_IN_ORIGIN` (`../api` README, "Try it on your phone"). Without it, mark this blocked. Open the app at that `.local` address in a fresh browser context with passkeys removed (run `delete window.PublicKeyCredential` after each load), and sign out first if needed.
+- **Do:** Use a one-time code, a new code (`code <name>`), Continue.
+- **Expect:** straight into the app, on Today: no "Add a passkey" step. The `session` cookie isn't `Secure` and lasts 14 days. A second try with the same code: "That code didn't work…". With the API restarted without the setting: the code step says this browser can't use a passkey, and the code isn't spent.
 
 ## The stored plan and the queue
 
