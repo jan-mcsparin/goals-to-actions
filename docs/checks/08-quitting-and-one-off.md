@@ -6,7 +6,7 @@ Flow 2's branches: a quitting goal's daily answer and urge, and a one-off goal's
 
 ## Quitting
 
-**Setup:** aspiration "Be well"; a quitting goal "No sugar: don't want it anymore" under it, start date today.
+**Setup:** aspiration "Be well"; a quitting goal "No sugar: don't want it anymore" under it (the colon splits it into the goal and its finish line), start date today, "Where are you now?" left empty.
 
 ### QUIT-01 The form
 - **Do:** while adding it, look at the Goal tab with Quitting picked.
@@ -42,11 +42,11 @@ Flow 2's branches: a quitting goal's daily answer and urge, and a one-off goal's
 **Setup:** a one-off goal "Clear the garage: car fits inside", no aspiration, deadline 30 days ahead.
 
 ### ONE-01 The page
-- **Expect:** **Steps** instead of the timeline, Next check-in and Not yet: "0 of 0 done" (or no count until there are steps) and **+ Add step**.
+- **Expect:** **Steps**, "0 of 0 done" and **+ Add step**. No milestone timeline, no Next check-in and no Not yet card (a one-off goal has no check-ins).
 
 ### ONE-02 Add steps
-- **Do:** + Add step: "Empty the left wall" (no date); "Book a skip" due 5 days ahead; "Sell the bike" (no date).
-- **Expect:** in the order added; "0 of 3 done". Each says where it is: "Due <Wkd, Mon D>" for the dated one; nothing for one waiting.
+- **Do:** + Add step: "Empty the left wall" (no date); "Book a skip" due 10 days ahead (a later week); "Sell the bike" (no date).
+- **Expect:** in the order added; "0 of 3 done". Each says where it is: "Due <Wkd, Mon D>" for the one due in a later week; nothing for one waiting. (A step due this week goes straight to the bank and reads "In the bank".)
 
 ### ONE-03 Put a waiting step on a day
 - **Do:** tap "Empty the left wall" → **Put on a day**, today → **Put it there**.
