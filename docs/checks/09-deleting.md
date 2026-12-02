@@ -7,7 +7,7 @@ Flow 7, "Deleting", and spec 038: Delete on everything, for mistakes; Remove (no
 **Setup:** aspiration "Be fit"; building goal "Be strong: bench 175" under it with one milestone and 3 sessions; recurring "Stretch", flexible twice a week, under "Be fit"; task "Call the dentist" on today; task "Pay rent" in the bank.
 
 ### DEL-01 Delete is always last, and asks once
-- **Expect:** on every ⋯ menu and sheet below, Delete is the last choice, in plain text. Each asks once in a sheet that names the thing, says what goes with it, ends with "There's no undo." where it applies, and puts **Cancel** first.
+- **Expect:** on every ⋯ menu and sheet below, Delete is the last choice, in plain text. Each asks once in a sheet that says what goes with it (naming the thing, except a milestone's), and puts **Cancel** first. Only a goal's adds "There's no undo."
 
 ### DEL-02 A task on a day
 - **Do:** "Call the dentist" ⋯ → **Delete (made by mistake)**.
