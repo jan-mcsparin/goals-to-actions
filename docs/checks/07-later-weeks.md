@@ -10,7 +10,7 @@ Flow 9 and `../briefs/scheduling-and-other-weeks.md`: On a day, ‹ › to later
 
 ### LATER-01 On a day in the Add sheet
 - **Do:** **+**, Task. Set **When** to **On a day**.
-- **Expect:** **When** offers **On today · In the bank · On a day**. On a day shows **Day** (today or later only) and an optional **Time** ("at"); the due date field is gone. Goal is below.
+- **Expect:** **When** offers **On today · In the bank · On a day**. On a day shows **Day** (today or later only) and "Time (optional)"; the due date field is gone. Goal is below.
 
 ### LATER-02 Set a task on a later day
 - **Do:** "Dentist cleaning", On a day 9 days ahead, at 3 p.m.
@@ -37,7 +37,7 @@ Flow 9 and `../briefs/scheduling-and-other-weeks.md`: On a day, ‹ › to later
 
 ### LATER-08 A day of a week not yet open
 - **Do:** open the dentist's day.
-- **Expect:** the same note; "Dentist cleaning" with a ⋯ of **Move to another day**, **Remove (not doing it)** and **Delete**; then **Also that day**, read-only (fixed-day items, check-ins, deadlines). No progress bar, no check-off, no Pull from bank, no Swap. "‹ Week of <date>" goes back to that week.
+- **Expect:** the note, short: "Only what's set to a day shows here. Recurring work is placed when this week opens."; "Dentist cleaning" with a ⋯ of **Move to another day**, **Remove (not doing it)** and **Delete (made by mistake)**; then **Also that day**, read-only, when a fixed-day item, check-in or deadline falls that day (open Tuesday or the check-in's day to see it). No progress bar, no check-off, no Pull from bank, no Swap. The back link names the week ("‹ Next week", "‹ Week of <date>") and goes back to it.
 
 ### LATER-09 Move a set task
 - **Do:** "Dentist cleaning" ⋯ → **Move to another day**, a day in another later week.
@@ -45,7 +45,7 @@ Flow 9 and `../briefs/scheduling-and-other-weeks.md`: On a day, ‹ › to later
 
 ### LATER-10 Remove
 - **Do:** add "Paint the fence" On a day 20 days ahead. ⋯ → **Remove (not doing it)**.
-- **Expect:** asks once in the same sheet: "Remove “Paint the fence”? It's not done, and nothing counts against you.", **Cancel** then **Remove**. Removed, it's gone from the week and Coming up.
+- **Expect:** asks once: "Remove “Paint the fence”? It's not done, and nothing counts against you.", **Cancel** then **Remove**. Removed, it's gone from the week and Coming up.
 
 ### LATER-11 Coming up
 - **Do:** **Coming up ›** from Week.
