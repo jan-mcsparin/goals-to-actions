@@ -13,6 +13,7 @@ A personal, installable, mobile-first web app that connects aspirations → goal
 - `docs/data-model.md`: the tables, fields and rules the API is built on.
 - `docs/screens/README.md`: sketches and screen inventory.
 - `docs/adr/`: why the stack is what it is.
+- `docs/checks/`: what the app should do, as scenarios an agent runs in a browser. Update the checks when behavior changes.
 
 ## Stack
 
