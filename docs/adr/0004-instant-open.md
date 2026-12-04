@@ -11,7 +11,7 @@ The app is used mostly on the phone, often many times a day, and the Today scree
 Today must open instantly, without waiting on the network:
 
 - **App shell from cache.** The service worker caches the app's code, so opening it downloads nothing.
-- **Last-known plan stored on the device** (e.g. IndexedDB). Today renders immediately from it, then refreshes from the API in the background and updates if anything changed.
+- **Last-known plan stored on the device** (e.g. IndexedDB). Today renders immediately from it, then refreshes from the API in the background and updates if anything changed. A refresh that fails, as offline, says nothing while the stored plan is on screen (decided Dec 4); a screen with nothing stored to show says it couldn't load.
 - **Optimistic check-offs.** Tapping a task updates the screen immediately and syncs in the background. Offline changes are queued and sent the next time the app opens (Safari has no background sync).
 - **Remember where you were.** iOS may restart a backgrounded PWA, so the current screen and view toggle are persisted and restored.
 

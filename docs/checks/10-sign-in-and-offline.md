@@ -41,6 +41,10 @@ Going offline: Chrome DevTools network emulation ("Offline"), with the page alre
 - **Do:** reload with the API reachable, watching the network.
 - **Expect:** Today draws before the week's response arrives (from IndexedDB), then refreshes. No spinner over an already-drawn plan.
 
+### OFF-01b A stored screen stays quiet offline
+- **Do:** go offline. Reload, then open Week, the Aspirations tab, the goal page and Settings.
+- **Expect:** each shows what the phone stored, with no "Couldn't load…" line. Coming up and a later week, which aren't stored, say they need a connection.
+
 ### OFF-02 Check off offline
 - **Do:** go offline. Check off "Call the bank".
 - **Expect:** done at once. If a send fails with changes waiting, one quiet line: "1 change waiting to send" (wording per ADR-010: "<n> changes waiting to send"). No error sheet.
