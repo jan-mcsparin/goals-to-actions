@@ -117,7 +117,7 @@ Branches:
 
 - **Did something that wasn't planned:** log it as done. It counts the same as planned work. Doing a planned session early is checking it off where it sits, on its day or pulled from the bank. A task you add by hand under a building goal counts towards the week's target too; the app doesn't remove a session to make up for it, so one may be left over. Send it to the bank, or let it lapse with the week.
 - **Partly done:** for the prototype, a task is done or not. Partial credit can come later if it's missed.
-- **No connection:** checking off, moving a task and adding one show at once and are sent when the connection is back. If a send fails and changes are waiting, Today says so in one quiet line ("3 changes waiting to send"). A change that no longer applies (the task was deleted on the laptop) is dropped without a message. Anything that needs the server's planning, such as a new goal, a pause or wrapping up, waits for a connection.
+- **No connection:** checking off, moving a task and adding one show at once and are sent when the connection is back. If a send fails and changes are waiting, Today says so in one quiet line ("3 changes waiting to send"). A change that no longer applies (the task was deleted on the laptop) is dropped without a message. Anything that needs the server's planning, such as a new goal, a pause or wrapping up, waits for a connection. A screen that opens from what the phone stored stays quiet offline; only one with nothing stored says it couldn't load.
 
 ## Flow 6: See progress and check in at milestones
 
