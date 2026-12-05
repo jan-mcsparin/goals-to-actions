@@ -25,7 +25,7 @@ Flow 2 and the goal parts of flow 7: adding goals, the goal page, the weekly tar
 
 ### GOAL-04b Started late in the week
 - **Do:** only if today is Friday, Saturday or Sunday: add "Swim: a mile without stopping", target **Count**, 5, "swims". Save.
-- **Expect:** the goal's page opens on "Saved. 3 of 5 fit in what's left of this week, one a day. All 5 start Monday." (2 of 5 on Saturday, 1 of 5 on Sunday) and reads "This week: 0 of 5 swims · 3 fit in what's left" (… 2 fit, … 1 fits); read again later in the week, it still says so. Week shows one "Swim" session on each day from today to Sunday (3, 2 or 1), never two on a day, and none in the bank. "Be strong"'s sessions haven't moved.
+- **Expect:** the goal's page opens on "Saved. 3 of 5 fit in what's left of this week, one a day. All 5 start Monday. Add milestones when you're ready." (2 of 5 on Saturday, 1 of 5 on Sunday) and reads "This week: 0 of 5 swims · 3 fit in what's left" (… 2 fit, … 1 fits); read again later in the week, it still says so. Week shows one "Swim" session on each day from today to Sunday (3, 2 or 1), never two on a day, and none in the bank. "Be strong"'s sessions haven't moved.
 
 ### GOAL-05 A building goal with an amount target
 - **Do:** add "Run: 10k under 50 min", under "Be fit", baseline "5k", target **Amount**: 25 miles over 4 sessions.
@@ -46,6 +46,10 @@ Flow 2 and the goal parts of flow 7: adding goals, the goal page, the weekly tar
 ### GOAL-09 Change the weekly target
 - **Do:** on "Be strong", edit the target from 3 to 4.
 - **Expect:** "This week: 0 of 4"; Week gains one session on a day after today (if a day is left), and nothing already on a day moves. If the days left can't hold the fourth, it says "Saved. 3 of 4 fit in what's left of this week, one a day. All 4 start Monday." and the page adds "· 3 fit in what's left". (From Sunday 6 p.m. it reads "From next week: 4 lifting sessions" instead; see `11-needs-time.md`.)
+
+### GOAL-09b A removed session still fit
+- **Do:** on "Be strong" (3 sessions, all placed), remove one session from Week. Open the goal's page.
+- **Expect:** "This week: 0 of 3 lifting sessions" with nothing about what fits: the removed one fit. Paused, the page never says what fits.
 
 ### GOAL-10 Pause and resume
 - **Do:** on "Be strong", **Pause**. Look at Today and Week. Then **Resume**.
