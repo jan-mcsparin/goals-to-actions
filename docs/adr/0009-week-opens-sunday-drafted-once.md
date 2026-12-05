@@ -46,4 +46,6 @@ From the brief [plan next week on any day](../briefs/plan-next-week-any-day.md) 
 - **Wrap-up is allowed whenever next week is open,** mid-week included (Jan, 2026-12-04). Unchanged otherwise: never required, never prompted, and carry-overs arrive when the week closes.
 - **Two weeks can be open for most of a week,** not only on Sunday evening. Everything that already acts on both open weeks (a pause, a new task, a recurring change, a target change) keeps doing so.
 
-Still to settle in API #76's spec (`api/specs/plan-next-week.md`): whether a target change still waits for next week once next week is open (recommended: no, it takes effect in the current week), and what the old week's remaining days hold after a mid-week wrap-up (recommended: the new week reaches back to them).
+- **A target change takes effect in the current week,** even once next week is open (Jan, 2026-12-04). The earlier rule, "so Sunday night's score doesn't move", would freeze this week's target for days.
+
+Still to settle in API #76's spec (`api/specs/plan-next-week.md`): what the old week's remaining days hold after a mid-week wrap-up.
