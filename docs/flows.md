@@ -53,7 +53,7 @@ Branches:
   - **The urge rating** is low, some or strong. It's offered beside the answer once a day is answered and can be ignored; it's never a prompt. Clearing the answer clears the rating too, so the day is back to unknown.
   - **Where:** a quiet row on Today (and any opened day up to today), and the goal's page, which shows the run ("12 days held") and the last 28 days to fill in or change.
   - **Reached** when you say so. The app can point out that the urge has stayed low for a while, but never marks the goal reached itself.
-- **One-off goal:** set an optional deadline and a short list of steps. The steps are tasks that belong to the goal ("Step 3 of 6" is tasks done out of the goal's tasks, leaving out any you dropped), done in any order, since steps rarely depend on each other. Checking one off on Today finishes the step; there's nothing to mark a second time. A step that takes several sittings stays one unchecked task until it's finished, or you split it. A one-off goal has no milestones.
+- **One-off goal:** set an optional deadline and a short list of steps. The steps are tasks that belong to the goal ("Step 3 of 6" is tasks done out of the goal's tasks, leaving out any you dropped), done in any order, since steps rarely depend on each other. Checking one off on Today finishes the step; there's nothing to mark a second time. A step that takes several sittings stays one unchecked task until it's finished, or you split it. A step is in one of three places: on a day, in this week's bank, or **Later** (waiting on the goal, in no week), and the steps keep the order you give them. A one-off goal has no milestones.
 
 ## Flow 3: Fill the task bank
 
@@ -92,7 +92,7 @@ The heart of the app. The app places the recurring work, which has an obvious pl
 3. **Whenever you open it** (often the next morning): today's plan is shown as the day in order: timed tasks at their times, then the rest, with done tasks sinking to the bottom, and free time after. Free time is the time tasks don't fill; it holds no tasks. **By goal** shows the same tasks grouped instead: keeping life running, then a card per goal.
 4. You can:
    - **accept it** by doing nothing,
-   - **swap** a task for one from the bank,
+   - **swap** a task for one from the bank: a task on today or a later day, next week's too once it's planned. A task in next week can swap with next week's bank or with a task you added in this week's; goal sessions and recurring tasks stay in their own week,
    - **skip** a task, which sends it back to the bank (shown as "Back to bank"),
    - **pull extra** work forward from the bank.
 5. After that, the app only places new recurring work as it arrives (a new goal's sessions, a raised target, a new or changed recurring item), spread over the days left from today, at most one a day from each goal or item. Changing a recurring item is the one time it moves what the app placed: that item's tasks follow the change (flow 3, step 3). Carry-overs go to the bank. It doesn't move what's on a day and doesn't refill a slot you freed: a task sent back to the bank stays there, and finishing early leaves the time free.

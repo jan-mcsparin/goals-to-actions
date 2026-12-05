@@ -184,6 +184,7 @@ Maintenance, or a practice kept up. Each creates tasks.
 | Value logged | A number, optional (miles, minutes). Counts towards an amount target. |
 | Completed at, completed on | The moment the phone recorded the check-off, and the day it counts for as the phone saw it. A 12:30 a.m. check-off counts for the new day. |
 | Period start, number | Generated tasks only: which week or period the task is for, and which one of that period's it is (session 2 of 3). Unique per goal or recurring item, so a week can't be filled twice. |
+| Step position | A one-off goal's steps only: their hand order on the goal's page, changed with ↑ ↓. Unique per goal among steps not dropped or deleted; a new step goes last. Empty for every other task. |
 | Still matters answered on | A day: when "Still matter?" was last answered Keep or Reschedule. Only tasks added by hand and fixed-day recurring tasks are ever asked. |
 
 A task with no goal and no recurring item is a one-time life task, part of Keep life running.
@@ -194,7 +195,7 @@ One row for each week a task is in play. This is the plan: there is no separate 
 
 | Field | Notes |
 | --- | --- |
-| Task, week | One row per task per week. |
+| Task, week | One row per task per week, among rows not deleted. |
 | Planned day | A day in that week. Empty means the task is in that week's bank. |
 | Placed by hand | Set when you put the task on a day yourself; cleared when it goes back to the bank. The planner never moves these. |
 | Outcome | Empty while the week is in play for the task. Then **done**, **rolled over**, **lapsed**, **dropped** or **set aside**. |
@@ -209,6 +210,8 @@ What the screens show comes from these rows:
 | Upcoming list | Open tasks with a later due date and no row yet. |
 | A one-off goal's waiting steps | Its open tasks with no row yet. |
 | A waiting step checked off on the goal's page | A done row on the day it was done, in that day's week. Unchecking puts it back in play on that day, as any uncheck does. |
+| A waiting step put in the bank | A row in the current week's bank (`moveTaskToBank`), set aside if the goal isn't active. |
+| A step sent Later | Its row in play is deleted, so the week never had it, and it waits on the goal again (`sendTaskLater`). Only a step that isn't done. |
 | A waiting step put on a day from the goal's page | A row on that day, in that day's week, placed by hand (`placeTask`), set aside if the goal isn't active. Any waiting task can be placed this way. |
 | Times carried over | The task's rows with the outcome rolled over. A flexible item carrying inside its period is rolled over too, which is why it is never asked "Still matter?". |
 | Next week, from Sunday evening | The next week's rows, made when it opens. They can be moved but not checked off until that week is the current one. |
