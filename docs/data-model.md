@@ -142,9 +142,10 @@ Building goals only. A change adds a row, so earlier weeks keep the target they 
 | Kind | **Count** ("3 lifting sessions") or **amount** ("25 miles over 4 runs"). |
 | Sessions | How many tasks the week gets. |
 | Amount | Amount targets only: the total to reach. |
-| Unit | "lifting sessions", "miles". |
+| Unit | "lifting sessions", "miles". A count target's unit names its sessions. |
 | Effective from | A week. One row per goal per week: a second change in the same week replaces the first. A change takes effect in the current week, or from next week once next week is open (ADR-009), so Sunday night's score doesn't move. |
 
+- **A session's title** is a count target's unit in the singular ("Lifting session"), or the goal's label for an amount target, whose unit isn't a session. A change of unit, kind or (amount) label renames the open sessions still carrying the old title; one renamed by hand keeps its name.
 - **Count progress** is the goal's tasks done this week, out of sessions.
 - **Amount progress** is the sum of the values logged on the goal's tasks done this week, out of amount. The value's unit is the target's.
 - **A task counts for the week of the row it was done in,** not the date it was checked off. After the week is wrapped up, something done on Sunday night counts for the new week.
