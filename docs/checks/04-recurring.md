@@ -43,7 +43,7 @@ Flow 3, step 3, and the Keep life running page. A fresh user. Name today's weekd
 
 ### REC-10 Edit an item's count
 - **Do:** edit "Stretch" from 3 to 2 times a week.
-- **Expect:** one open "Stretch" task goes, the bank first, then the latest day. Raise it to 4: tasks are added from today on, at most one a day, and the week has 4 "Stretch" tasks.
+- **Expect:** one open "Stretch" task goes, the bank first, then the latest day. Raise it to 4: tasks are added from today on, at most one a day: the week has 4 "Stretch" tasks if 4 days are left that hold none, and otherwise one on each day left.
 
 ### REC-11 Move an item to another aspiration
 - **Do:** edit "Water the plants" and give it "Be fit".
