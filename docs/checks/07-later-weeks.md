@@ -37,15 +37,19 @@ Flow 9 and `../briefs/scheduling-and-other-weeks.md`: On a day, ‹ › to later
 
 ### LATER-08 A day of a week not yet open
 - **Do:** open the dentist's day.
-- **Expect:** the note, short: "Only what's set to a day shows here. Recurring work is placed when this week opens."; "Dentist cleaning" with a ⋯ of **Move to another day**, **Remove (not doing it)** and **Delete (made by mistake)**; then **Also that day**, read-only, when a fixed-day item, check-in or deadline falls that day (open Tuesday or the check-in's day to see it). No progress bar, no check-off, no Pull from bank, no Swap. The back link names the week ("‹ Next week", "‹ Week of <date>") and goes back to it.
+- **Expect:** the note, short: "Only what's set to a day shows here. Recurring work is placed when this week opens."; "Dentist cleaning" with a dashed circle (it can't be ticked), its sheet offering **Day** (no In the bank), **Not doing it** and **Delete (made by mistake)**; then **Also that day**, read-only, when a fixed-day item, check-in or deadline falls that day (open Tuesday or the check-in's day to see it). No progress bar, no check-off, no Pull from bank, no Swap. The back link names the week ("‹ Next week", "‹ Week of <date>") and goes back to it.
 
 ### LATER-09 Move a set task
-- **Do:** "Dentist cleaning" ⋯ → **Move to another day**, a day in another later week.
+- **Do:** "Dentist cleaning"'s sheet → **Day**, a day in another later week, **Save**.
 - **Expect:** any day from today on, in any week. It moves there and stays.
 
-### LATER-10 Remove
-- **Do:** add "Paint the fence" On a day 20 days ahead. ⋯ → **Remove (not doing it)**.
-- **Expect:** asks once: "Remove “Paint the fence”? It's not done, and nothing counts against you.", **Cancel** then **Remove**. Removed, it's gone from the week and Coming up.
+### LATER-10 Not doing it
+- **Do:** add "Paint the fence" On a day 20 days ahead. Its sheet → **Not doing it**.
+- **Expect:** asks once: "Not doing “Paint the fence”? It stays in your history, and nothing counts against you.", **Cancel** then **Not doing it**. Confirmed, it's gone from the week and Coming up.
+
+### LATER-10a Swap from next week
+- **Do:** on Sunday evening, with next week open and a task you added in this week's bank: open a day of next week, a task's sheet → **Swap**.
+- **Expect:** the list has next week's bank first, then the tasks you added to this week's bank. Pick one from this week's: it's on that day of next week at once, and gone from this week's bank. A goal session or recurring task in this week's bank isn't offered.
 
 ### LATER-11 Coming up
 - **Do:** **Coming up ›** from Week.

@@ -58,5 +58,5 @@ Flow 3, step 3, and the Keep life running page. A fresh user. Name today's weekd
 - **Expect:** the sheet stays with what was typed and "Couldn't save that. Try again."
 
 ### REC-14 Move a fixed-day task within its week
-- **Do:** on Week, open **L**'s "Take out the trash" ⋯ → **Move to another day**.
-- **Expect:** the picker offers that week's days from today on only. Moved, the task sits on the new day; the item keeps its day for later weeks. It's never in the bank.
+- **Do:** on Week, open **L**'s day and tap "Take out the trash": its sheet opens.
+- **Expect:** "Keep life running · fixed day" at the top and "Moves this week only; it stays on <weekday>s."; **When** has no In the bank, and **Day** allows that week's days from today on only. No Swap; **Not this time**; no Delete. Moved, the task sits on the new day; the item keeps its day for later weeks.

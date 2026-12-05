@@ -1,16 +1,16 @@
 # Deleting and removing
 
-Flow 7, "Deleting", and spec 038: Delete on everything, for mistakes; Remove (not doing it) on a set task, a drop. A fresh user.
+Flow 7, "Deleting", and spec 038: Delete on everything, for mistakes; Not doing it on a task you added, a drop. A fresh user.
 
 **Unit tests:** API `test_delete_task`, `test_delete_milestone`, `test_delete_goal`, `test_delete_aspiration`, `test_delete_item`, `test_deleted_rows`; front end `domain/deleting.test.ts`, `hooks/useDelete.test.tsx`.
 
 **Setup:** aspiration "Be fit"; building goal "Be strong: bench 175" under it with one milestone and 3 sessions; recurring "Stretch", flexible twice a week, under "Be fit"; task "Call the dentist" on today; task "Pay rent" in the bank.
 
 ### DEL-01 Delete is always last, and asks once
-- **Expect:** on every ⋯ menu and sheet below, Delete is the last choice, in plain text. Each asks once in a sheet that says what goes with it (naming the thing, except a milestone's), and puts **Cancel** first. Only a goal's adds "There's no undo."
+- **Expect:** on every sheet below, Delete is the last choice, in plain text. Each asks once in a sheet that says what goes with it (naming the thing, except a milestone's), and puts **Cancel** first. Only a goal's adds "There's no undo."
 
 ### DEL-02 A task on a day
-- **Do:** "Call the dentist" ⋯ → **Delete (made by mistake)**.
+- **Do:** tap "Call the dentist" → **Delete (made by mistake)** at the end of its sheet.
 - **Expect:** "Delete “Call the dentist”? It goes as if it was never made." Cancel: nothing changes. Confirm: gone from Today and Week.
 
 ### DEL-03 A task in the bank
@@ -37,6 +37,10 @@ Flow 7, "Deleting", and spec 038: Delete on everything, for mistakes; Remove (no
 - **Do:** go offline (DevTools), try a delete.
 - **Expect:** nothing changes, and "Couldn't delete that. Try again." shows.
 
-### DEL-09 Remove is a drop, not a delete
-- **Do:** add "Dentist cleaning" On a day 3 days ahead. ⋯ → **Remove (not doing it)**, just above Delete.
-- **Expect:** "Remove “Dentist cleaning”? It's not done, and nothing counts against you.", **Cancel** then **Remove**. Gone from its day. Offline, Remove fails the same way as Delete.
+### DEL-09 Not doing it is a drop, not a delete
+- **Do:** add "Dentist cleaning" On a day 3 days ahead. Its sheet → **Not doing it**, just above Delete.
+- **Expect:** "Not doing “Dentist cleaning”? It stays in your history, and nothing counts against you.", **Cancel** then **Not doing it**. Gone from its day. Offline, it fails as Delete does: "Couldn't remove that. Try again."
+
+### DEL-10 No Delete on what the app made
+- **Do:** open the sheet of a goal session and of a recurring task.
+- **Expect:** no Delete (made by mistake); **Not this time** in its place.

@@ -70,12 +70,12 @@ Mostly automatic, once a week. The bank holds everything to get done this week, 
    - **Adding one** (**+**, the Recurring tab, or **+ Add recurring** on an aspiration's page, which selects that aspiration): a name, then **Fixed day** or **Flexible**. Fixed: every week on a weekday, or every month on the 1st to the 28th, so every month has the day. Flexible: once a week, 2 to 6 times a week, every two weeks, or once a month. The repeat reads back as "Every Tuesday", "Monthly on the 1st", "3 times a week", "Every two weeks".
    - **Under an aspiration** is optional. With none, the item belongs to Keep life running.
    - **When it's first due:** a fixed item on its next day, today included when today is that day; a flexible item from the day it's added. "Added. It will show up in the plan when it's next due."
-   - **Changing one** (its name, repeat or aspiration, from its row on an aspiration's page or Keep life running; Pause and Resume are there too): this week's work follows, and next week's once it's open. Its open tasks take the new name. A fixed-day task moves to its new day if that day is today or later, and otherwise stays where it is; one you moved yourself that week stays where you put it. A new count or repeat adds tasks from today on or removes extra open ones, the bank first; raising a count after lowering it gives the full new count. A task you placed by hand, a task you've done and a carry-over from last week stay put. An item changed while it's off follows its new repeat when it comes back on.
+   - **Changing one** (its name, repeat or aspiration, from its row on an aspiration's page or Keep life running; Pause and Resume are there too): this week's work follows, and next week's once it's open. Its open tasks take the new name, except one you renamed yourself, which keeps yours. A fixed-day task moves to its new day if that day is today or later, and otherwise stays where it is; one you moved yourself that week stays where you put it. A new count or repeat adds tasks from today on or removes extra open ones, the bank first; raising a count after lowering it gives the full new count. A task you placed by hand, a task you've done and a carry-over from last week stay put. An item changed while it's off follows its new repeat when it comes back on.
    - Yearly repeats, "every N weeks" and a time of day ("Thursdays at 8 p.m.") aren't offered yet.
 
 Branches:
 
-- **Later weeks:** the app's plan exists for the current week and, from Sunday evening, the next one. Further out, a task waits in the upcoming list, or is pinned to a day with **On a day**: its row waits in that week, and the planner places recurring work around it when the week opens. A task set to a day can be moved to another day in any week, from that day's ⋯ menu, or removed if you're not doing it. If nobody opens that week, the task carries into the week the person comes back to, once.
+- **Later weeks:** the app's plan exists for the current week and, from Sunday evening, the next one. Further out, a task waits in the upcoming list, or is pinned to a day with **On a day**: its row waits in that week, and the planner places recurring work around it when the week opens. A task set to a day can be moved to another day in any week, from its task sheet, or dropped if you're not doing it. If nobody opens that week, the task carries into the week the person comes back to, once.
 - **A task with no goal:** fine. It's maintenance or a one-time life task ("fill out my ballot"), usually with a due date, and still part of the day. Things that come around once a year can be yearly recurring items instead, once those are offered.
 - **A full bank:** it's your list to place from, not a backlog. Nothing in it is late, and the app doesn't suggest what to push or drop.
 
@@ -93,7 +93,8 @@ The heart of the app. The app places the recurring work, which has an obvious pl
 4. You can:
    - **accept it** by doing nothing,
    - **swap** a task for one from the bank: a task on today or a later day, next week's too once it's planned. A task in next week can swap with next week's bank or with a task you added in this week's; goal sessions and recurring tasks stay in their own week,
-   - **skip** a task, which sends it back to the bank (shown as "Back to bank"),
+   - **skip** a task, which sends it back to the bank (In the bank, in its task sheet),
+   - **change** a task: its name opens one task sheet to rename it, set a time (at or by), move it to another day or the bank, swap it, or drop it (**Not this time** for a goal session or recurring task, **Not doing it** for one you added); the circle beside it is the only check-off,
    - **pull extra** work forward from the bank.
 5. After that, the app only places new recurring work as it arrives (a new goal's sessions, a raised target, a new or changed recurring item), spread over the days left from today, at most one a day from each goal or item. Changing a recurring item is the one time it moves what the app placed: that item's tasks follow the change (flow 3, step 3). Carry-overs go to the bank. It doesn't move what's on a day and doesn't refill a slot you freed: a task sent back to the bank stays there, and finishing early leaves the time free.
 
@@ -109,7 +110,7 @@ Branches:
 Daily, and the most frequent interaction. It has to take one tap.
 
 1. Each task on today's plan shows the goal it serves and, where there is one, the aspiration behind it ("Lift: bench day · Be strong · Be fit"). A session titled with its goal doesn't name it twice: "Be strong" shows "Be fit" under it, and a session of a goal with no aspiration shows nothing (decided Dec 1).
-2. Tap to mark it done. Tap again to undo a mis-tap.
+2. Tap its circle to mark it done. Tap again to undo a mis-tap. Tapping its name opens its task sheet instead, so reading or changing a task never checks it off; a day that hasn't come can't be ticked.
 3. For tasks with a number attached, an optional quick value (miles, weight, minutes): one field, skippable.
 4. Pacing updates right away: "2 of 3 lifting sessions, 3 days left." For an amount target it's the total logged: "14 of 25 miles".
 
@@ -117,7 +118,7 @@ Branches:
 
 - **Did something that wasn't planned:** log it as done. It counts the same as planned work. Doing a planned session early is checking it off where it sits, on its day or pulled from the bank. A task you add by hand under a building goal counts towards the week's target too; the app doesn't remove a session to make up for it, so one may be left over. Send it to the bank, or let it lapse with the week.
 - **Partly done:** for the prototype, a task is done or not. Partial credit can come later if it's missed.
-- **No connection:** checking off, moving a task and adding one show at once and are sent when the connection is back. If a send fails and changes are waiting, Today says so in one quiet line ("3 changes waiting to send"). A change that no longer applies (the task was deleted on the laptop) is dropped without a message. Anything that needs the server's planning, such as a new goal, a pause or wrapping up, waits for a connection. A screen that opens from what the phone stored stays quiet offline; only one with nothing stored says it couldn't load.
+- **No connection:** checking off, moving, renaming or retiming a task and adding one show at once and are sent when the connection is back. If a send fails and changes are waiting, Today says so in one quiet line ("3 changes waiting to send"). A change that no longer applies (the task was deleted on the laptop) is dropped without a message. Anything that needs the server's planning, such as a new goal, a pause or wrapping up, waits for a connection. A screen that opens from what the phone stored stays quiet offline; only one with nothing stored says it couldn't load.
 
 ## Flow 6: See progress and check in at milestones
 
@@ -167,7 +168,7 @@ Branch:
 
 **Deleting (for mistakes):**
 
-9. A task, milestone, goal, aspiration or recurring item made by mistake can be deleted. It asks once first, and there's no undo. It disappears everywhere; deleting a goal takes its tasks, milestones and records with it. Deleting an aspiration leaves its goals and recurring items with none (Other goals, Keep life running). Deleting a recurring item takes its open tasks; the ones done stay in history. This isn't dropping: a dropped task was a decision and stays in history. **Remove (not doing it)** on a task set to a day is a drop, offered just above Delete with words that say so, and asks once too. Delete is the last choice wherever it's offered: a task's ⋯ menu and the bank's sheet, a milestone's row, the goal's page, an aspiration's edit sheet and a recurring item's edit sheet.
+9. A task, milestone, goal, aspiration or recurring item made by mistake can be deleted. It asks once first, and there's no undo. It disappears everywhere; deleting a goal takes its tasks, milestones and records with it. Deleting an aspiration leaves its goals and recurring items with none (Other goals, Keep life running). Deleting a recurring item takes its open tasks; the ones done stay in history. This isn't dropping: a dropped task was a decision and stays in history. **Not this time** or **Not doing it** in a task's sheet is a drop, offered just above Delete with words that say so, and asks once too. Delete is offered on a task you added, not on one the app made. Delete is the last choice wherever it's offered: a task's sheet (on a day or from Week's bank), a milestone's row, the goal's page, an aspiration's edit sheet and a recurring item's edit sheet.
 
 ## Flow 8: Set intensity
 
@@ -186,7 +187,7 @@ Designed Nov 21. Built in the API: reading any week with its counts and dated it
 2. **A week that hasn't opened** shows only what's already known: tasks set to a day, fixed-day recurring items, milestone dates and deadlines. The rest is placed when it opens.
 3. **A past day:** open it and tick off what you did but didn't mark. It counts for that day; a task that rolled over leaves this week's bank. A closed week's day offers nothing else, and a task dropped since can't be ticked. To count a tick for another day, move the task first, to today or later.
 4. **Coming up:** from Week or the line at the bottom of Today, the next 12 weeks at a glance: how full each looks, and what's set, due or checked in. Tap a thing to open its day or goal.
-5. **Put something on a day:** the Add sheet's **On a day**, or Move on a set item (today or later), to any day in any week. It stays put. **Remove (not doing it)** drops it. A fixed-day item moves only within its week, for that week.
+5. **Put something on a day:** the Add sheet's **On a day**, or a task's sheet (today or later), to any day in any week for one you added. It stays put. **Not doing it** drops it. A fixed-day item moves only within its week, for that week.
 
 Branches:
 
@@ -241,5 +242,5 @@ Settled questions (kept so the reasoning isn't lost):
 - Decided: only tasks you added and fixed-day items are asked "Still matter?". A flexible item's period is whole weeks; a month is the weeks whose Monday falls in it (Nov 16).
 - Decided: a check-off that arrives late, dated inside a closed week, still counts: a lapse isn't final (Nov 16).
 - Decided: a goal made or brought back midweek gets at most one session for each day left that week (Nov 16), today included, and never two on one day (Dec 4, design review C1).
-- Decided: offline, only the frequent plan actions queue (check off, uncheck, place, back to bank, swap, add a task, a quitting answer); everything else needs a connection. A refused change is dropped silently, and Today shows one quiet line while changes are waiting (ADR-010).
+- Decided: offline, only the frequent plan actions queue (check off, uncheck, place, back to bank, swap, a task's edit, add a task, a quitting answer); everything else needs a connection. A refused change is dropped silently, and Today shows one quiet line while changes are waiting (ADR-010).
 - Decided: Keep it going is offered only on a reached building goal, since quitting and one-off goals have no practice to repeat. It fills in the name and aspiration, not the repeat, and stays on offer after an item is kept (Dec 1, web-frontend #54).
