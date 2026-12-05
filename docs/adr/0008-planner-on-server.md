@@ -20,7 +20,7 @@ Planning means filling a week's bank, rolling over and lapsing what wasn't finis
 
 - The planning rules are written once, in Python, and tested against Postgres.
 - The front end's `domain/` keeps what it needs to draw a screen (labels, progress, order within a day), not the rules that decide what goes where. Its `CLAUDE.md` is updated to say so.
-- After a change made on the phone, the server may redraft later days, and the phone sees that on its next refresh. Today still never changes on its own: the planner writes only to days after today and never to a task placed by hand.
+- After a change made on the phone, the server may redraft later days, and the phone sees that on its next refresh. Today still never changes on its own: the planner writes to today only for recurring work the person just asked for (a new goal, a raised target, a new or changed item, one brought back; revisited 2026-12-04, API #70), and never to a task placed by hand.
 - A new week's plan can't be made offline. Opening the app offline on a Monday shows last week's plan until it can reach the API.
 - When the planner runs (on the first request of a week, after each change, or as a job) is settled in the planner's spec in the API repo.
 
