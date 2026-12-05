@@ -28,7 +28,7 @@ Flows 4 and 5 on the Today screen. A fresh user. Run it before about 9 p.m., so 
 - **Expect:** done at once: it sinks to the bottom, "1 of N done". Tapped again it goes back to its place. No animation, no confirmation.
 
 ### TODAY-06 Progress updates on Week
-- **Do:** check off a "Be strong" task (pull a session from the bank if none is on today). Open Week.
+- **Do:** check off a "Be strong" session, a "Lifting session" (pull one from the bank if none is on today). Open Week.
 - **Expect:** "Be strong" reads "1 of 3" with a pacing line ("6 days left · on pace", "… 1 more to plan" or "Done for the week" as fits). No warning.
 
 ### TODAY-07 A value on a done task
