@@ -1,0 +1,1321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Goals to Actions prototype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&display=swap">
+<style>
+body{margin:0}
+a{color:#2f6f4f}a:hover{color:#1f4f37}
+.scr{flex:1;min-height:0;overflow-y:auto}
+.top{padding:52px 16px 10px;border-bottom:1px solid #e3e4e3;background:#fff;display:flex;flex-direction:column;gap:4px}
+.body{padding:12px 16px 24px;display:flex;flex-direction:column;gap:12px}
+.h1{margin:0;font-size:22px;line-height:1.25}
+.h2{margin:6px 0 0;font-size:15px;font-weight:600;color:#5f6461}
+.muted{color:#5f6461}
+.sub{font-size:14px;color:#5f6461}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lnk{border:none;background:none;padding:0;font:inherit;color:#2f6f4f;min-height:44px;display:flex;align-items:center;cursor:pointer;text-align:left}
+.task{display:flex;align-items:center;gap:2px;min-height:48px;width:100%}
+.chk{width:44px;height:44px;flex:none;border:none;background:none;padding:0;display:flex;align-items:center;justify-content:flex-start;cursor:pointer}
+.chk[disabled]{cursor:default}
+.topen{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:48px;border:none;background:none;padding:4px 0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.tcol{display:flex;flex-direction:column;flex:1;min-width:0}
+.pbar{height:6px;border-radius:999px;background:#e6e8e6;display:flex}
+.meter{flex:none;height:10px;box-sizing:border-box;border:1px solid #9DB4D3;border-radius:999px;overflow:hidden;display:flex}
+.cnt{margin:0;flex:1;min-width:0;font-size:14px;color:#3d423f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnt b{font-weight:600}
+.dg,.du,.ds,.dr{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 5px 1px 0;vertical-align:middle;box-sizing:border-box}
+.dg{background:#1E4E8C}.du{background:#4F86C6}.ds{background:#A9C5E8}.dr{border:1.5px solid #4F86C6}
+.chip{border:1px solid #d9dcd9;border-radius:999px;padding:4px 12px;font:inherit;font-size:15px;background:#fff}
+.note{margin:0;padding:10px 12px;border-radius:10px;background:#F1F4F1;color:#3d423f;font-size:15px}
+.btn{min-height:52px;border:none;border-radius:14px;background:#2f6f4f;color:#fff;font:inherit;font-weight:600;font-size:17px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:10px}
+.btn[disabled]{opacity:.45;cursor:default}
+.tabs{display:flex;border-top:1px solid #e3e4e3;padding:6px 8px 24px;background:#fff}
+.tab{flex:1;border:none;background:none;font:inherit;font-size:13px;color:#5f6461;min-height:44px;cursor:pointer}
+.tab[aria-current="page"]{color:#2f6f4f;font-weight:600}
+.plus{flex:1;display:flex;align-items:center;justify-content:center;border:none;background:none;cursor:pointer;padding:0}
+.plus span{width:40px;height:40px;border-radius:50%;background:#2f6f4f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
+.seg{display:flex;border:1px solid #d9dcd9;border-radius:12px;overflow:hidden}
+.seg button{flex:1;min-height:44px;border:none;background:#fff;color:#5f6461;font:inherit;font-size:15px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#e1f0e6;color:#1f2421;font-weight:600}
+.field{min-height:48px;border:1px solid #cfd2cf;border-radius:12px;padding:0 12px;font:inherit;box-sizing:border-box;width:100%;background:#fff;color:#1f2421}
+.dim{position:absolute;inset:0;background:rgba(22,33,58,.45);border:none;padding:0}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:12px 18px 30px;display:flex;flex-direction:column;gap:14px}
+.grab{width:40px;height:5px;border-radius:3px;background:#d4d6d4;align-self:center}
+.card{border:1px solid #e3e4e3;border-radius:14px;overflow:hidden}
+.list{list-style:none;margin:0;padding:0}
+.drow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:46px;border:none;border-bottom:1px solid #eeefee;background:none;font:inherit;color:inherit;text-align:left;width:100%;cursor:pointer;padding:0}
+.ellip{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast{position:absolute;left:16px;right:16px;bottom:84px;background:#1f2421;color:#fff;border-radius:12px;padding:10px 14px;border:none;font:inherit;font-size:15px;text-align:left;cursor:pointer}
+
+.chip[aria-pressed="true"]{background:#e1f0e6;border-color:#2f6f4f;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .chip{min-height:40px;cursor:pointer;color:#1f2421}
+.lbl{display:flex;flex-direction:column;gap:4px}
+.start{border-radius:14px;background:#F1F4F1;padding:16px;display:flex;flex-direction:column;gap:10px}
+.sg{font-family:'Space Grotesk',system-ui,sans-serif}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #1f2421; font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<!-- ============ SIGN IN ============ -->
+<sc-if value="{{s.signin}}" hint-placeholder-val="{{ false }}">
+  <div style="flex: 1; display: flex; flex-direction: column; padding: 0 24px 40px; background: #F7F7F4; color: #16213A">
+    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center">
+      <svg width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="Goals to Actions"><circle cx="14" cy="86" r="5" fill="#16213A" opacity="0.4"></circle><circle cx="30" cy="70" r="7" fill="#16213A" opacity="0.7"></circle><circle cx="48" cy="52" r="9" fill="#16213A"></circle><path d="M76 4 Q79.5 22.5 98 26 Q79.5 29.5 76 48 Q72.5 29.5 54 26 Q72.5 22.5 76 4 Z" fill="#1E8A5F"></path></svg>
+      <h1 class="sg" style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.02em">Goals <span style="font-weight: 400; color: #5A6378">to</span> Actions</h1>
+      <p style="margin: 0; color: #4A5468; max-width: 18rem">Small steps today toward who you want to be.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <button class="btn" onClick="{{go.janToday}}">Sign in with Face ID</button>
+      <button class="lnk" style="align-self: center" onClick="{{go.code}}">New device? Use a one-time code</button>
+      <p style="margin: 0; font-size: 13px; color: #5A6378; text-align: center">No password. Your passkey stays on your devices.</p>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{s.code}}" hint-placeholder-val="{{ false }}">
+  <div style="flex: 1; display: flex; flex-direction: column; padding: 52px 24px 40px; gap: 24px; background: #F7F7F4; color: #16213A">
+    <button class="lnk" style="align-self: flex-start" onClick="{{go.signin}}">‹ Back</button>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h1 class="sg" style="margin: 0; font-size: 26px; font-weight: 600">Enter your one-time code</h1>
+      <p style="margin: 0; color: #4A5468">Jan sends you a code to set up a new device. It works once, within ten minutes.</p>
+    </div>
+    <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 15px; font-weight: 600">One-time code</span><input class="field" type="text" autocomplete="one-time-code" placeholder="Paste or type it here" style="font-family: ui-monospace, Menlo, monospace"></label>
+    <div style="flex: 1"></div>
+    <button class="btn" onClick="{{go.passkey}}">Continue</button>
+  </div>
+</sc-if>
+
+<sc-if value="{{s.passkey}}" hint-placeholder-val="{{ false }}">
+  <div style="flex: 1; display: flex; flex-direction: column; padding: 90px 24px 40px; gap: 20px; background: #F7F7F4; color: #16213A">
+    <p style="margin: 0; color: #2f6f4f; font-weight: 600; font-size: 15px">✓ Code accepted</p>
+    <h1 class="sg" style="margin: 0; font-size: 26px; font-weight: 600">Add a passkey to this iPhone</h1>
+    <p style="margin: 0; color: #4A5468">From now on you’ll sign in with Face ID. If iCloud Keychain is on, your Mac can use the same passkey.</p>
+    <div style="flex: 1"></div>
+    <button class="btn" onClick="{{go.newToday}}">Add passkey</button>
+  </div>
+</sc-if>
+
+<!-- ============ APP ============ -->
+<sc-if value="{{s.app}}" hint-placeholder-val="{{ true }}">
+<div class="scr">
+
+  <!-- TODAY -->
+  <sc-if value="{{s.today}}" hint-placeholder-val="{{ true }}">
+    <div class="top">
+      <div class="row" style="align-items: baseline"><h1 class="h1">{{today.title}}</h1><span class="muted" style="font-size: 15px">{{today.doneText}}</span></div>
+      <sc-if value="{{today.notEmpty}}" hint-placeholder-val="{{ true }}"><div class="pbar" style="margin-top: 4px"><div style="{{today.bar}}"></div></div></sc-if>
+    </div>
+    <div class="body">
+      <sc-if value="{{start.show}}" hint-placeholder-val="{{ false }}">
+        <div class="start"><b style="font-size: 17px">{{start.title}}</b><p style="margin: 0; color: #3d423f">{{start.text}}</p><button class="btn" onClick="{{start.act}}">{{start.btn}}</button></div>
+      </sc-if>
+      <sc-if value="{{today.hasLife}}" hint-placeholder-val="{{ true }}">
+      <h2 class="h2">Keep life running</h2>
+      <div>
+        <sc-for list="{{today.life}}" as="t" hint-placeholder-count="2">
+          <div class="task"><button class="chk" onClick="{{t.toggle}}" aria-pressed="{{t.pressed}}" aria-label="{{t.checkLabel}}" disabled="{{t.cantCheck}}"><span style="{{t.circle}}"></span></button><button class="topen" onClick="{{t.open}}"><span class="tcol"><span style="{{t.titleStyle}}">{{t.title}}</span><span class="sub">{{t.sub}}</span></span><span class="sub">{{t.when}}</span><span aria-hidden="true" style="color: #b4b8b5">›</span></button></div>
+        </sc-for>
+      </div>
+      </sc-if>
+      <sc-if value="{{today.hasForward}}" hint-placeholder-val="{{ true }}">
+      <h2 class="h2">Move forward</h2>
+      <div>
+        <sc-for list="{{today.forward}}" as="t" hint-placeholder-count="2">
+          <div class="task"><button class="chk" onClick="{{t.toggle}}" aria-pressed="{{t.pressed}}" aria-label="{{t.checkLabel}}" disabled="{{t.cantCheck}}"><span style="{{t.circle}}"></span></button><button class="topen" onClick="{{t.open}}"><span class="tcol"><span style="{{t.titleStyle}}">{{t.title}}</span><span class="sub">{{t.sub}}</span></span><span class="sub">{{t.when}}</span><span aria-hidden="true" style="color: #b4b8b5">›</span></button></div>
+        </sc-for>
+      </div>
+      </sc-if>
+      <sc-if value="{{today.empty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0">Nothing planned today. The day is yours.</p></sc-if>
+      <sc-if value="{{today.notEmpty}}" hint-placeholder-val="{{ true }}"><h2 class="h2">Free time</h2>
+      <p style="margin: 0">The rest is yours.</p></sc-if>
+      <sc-if value="{{today.hasNext}}" hint-placeholder-val="{{ true }}">
+        <button class="lnk" style="border-top: 1px solid #eeefee; margin-top: 8px; padding-top: 6px; width: 100%; justify-content: space-between" onClick="{{go.coming}}"><span><span class="muted">Coming up:</span> {{today.next}}</span><span>›</span></button>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <!-- WEEK -->
+  <sc-if value="{{s.week}}" hint-placeholder-val="{{ false }}">
+    <div class="top">
+      <div class="row">
+        <button class="lnk" aria-label="Previous week" style="width: 44px; justify-content: center; font-size: 24px" onClick="{{week.prev}}">‹</button>
+        <div style="text-align: center"><h1 class="h1" style="font-size: 20px">{{week.title}}</h1><p class="muted" style="margin: 0; font-size: 15px">{{week.range}}</p></div>
+        <button class="lnk" aria-label="Following week" style="width: 44px; justify-content: center; font-size: 24px" onClick="{{week.next}}">›</button>
+      </div>
+      <sc-if value="{{week.hasCounts}}" hint-placeholder-val="{{ true }}">
+      <sc-if value="{{week.isExpected}}" hint-placeholder-val="{{ false }}"><p class="sub" style="margin: 0; font-size: 13px">Expected, from your goals and recurring items</p></sc-if>
+      <div class="row" style="gap: 10px">
+        <p class="cnt"><span class="dg"></span><b>{{week.goals}} for {{week.goalCount}} goals</b> · <span class="du"></span><b>{{week.upkeep}} upkeep</b> · <span class="ds"></span><b>{{week.set}} set</b></p>
+        <span class="meter" role="img" aria-label="{{week.meterLabel}}" style="width: 64px"><span style="{{week.segG}}"></span><span style="{{week.segU}}"></span><span style="{{week.segS}}"></span></span>
+      </div>
+      </sc-if>
+      <div class="row">
+        <sc-if value="{{week.notThis}}" hint-placeholder-val="{{ false }}"><button class="lnk" onClick="{{week.backToThis}}">This week</button></sc-if>
+        <sc-if value="{{week.showPlanLink}}" hint-placeholder-val="{{ true }}"><button class="lnk" onClick="{{week.planLinkAct}}">{{week.planLinkText}}</button></sc-if>
+        <span></span>
+        <button class="lnk" onClick="{{go.coming}}">Coming up ›</button>
+      </div>
+    </div>
+    <div class="body">
+<sc-if value="{{start.show}}" hint-placeholder-val="{{ false }}"><p class="note" style="display: flex; flex-direction: column; gap: 2px">Your weeks fill from your goals. <button class="lnk" style="min-height: 36px" onClick="{{start.act}}">{{start.btn}}&nbsp;›</button></p></sc-if>
+      <sc-if value="{{week.showFutureNote}}" hint-placeholder-val="{{ false }}">
+        <div class="note" style="display: flex; flex-direction: column; gap: 8px"><span>{{week.futureNote}}</span>
+          <sc-if value="{{week.canPlanHere}}" hint-placeholder-val="{{ true }}"><button class="btn" style="min-height: 44px; font-size: 16px" onClick="{{week.plan}}">Plan next week</button></sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{week.showPlannedNote}}" hint-placeholder-val="{{ false }}"><p class="note">{{week.plannedNote}}</p></sc-if>
+      <sc-if value="{{week.showProgress}}" hint-placeholder-val="{{ true }}">
+        <h2 class="h2">Progress</h2>
+        <sc-for list="{{week.progress}}" as="g" hint-placeholder-count="3">
+          <div><div class="row"><span>{{g.label}}</span><span class="muted" style="font-size: 15px">{{g.count}}</span></div><div class="pbar" style="margin-top: 3px"><div style="{{g.bar}}"></div></div></div>
+        </sc-for>
+        <p class="sub" style="margin: 0">{{week.pacing}}</p>
+      </sc-if>
+      <h2 class="h2">Days</h2>
+      <div>
+        <sc-for list="{{week.days}}" as="d" hint-placeholder-count="7">
+          <button class="drow" style="{{d.style}}" onClick="{{d.open}}">
+            <span style="font-weight: 600">{{d.name}}</span>
+            <span class="ellip">{{d.text}}</span>
+            <span style="display: flex; align-items: center; gap: 6px">
+              <span class="sub">{{d.status}}</span>
+              <sc-if value="{{d.hasBar}}" hint-placeholder-val="{{ true }}">
+                <span class="meter" role="img" aria-label="{{d.meterLabel}}" style="width: 40px; height: 8px"><span style="{{d.g}}"></span><span style="{{d.u}}"></span><span style="{{d.s}}"></span></span>
+              </sc-if>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+      <sc-if value="{{week.showReplan}}" hint-placeholder-val="{{ false }}"><button class="lnk" style="margin-top: -6px" onClick="{{week.openReplan}}">{{week.replanText}}</button></sc-if>
+      <sc-if value="{{week.showBank}}" hint-placeholder-val="{{ true }}">
+        <h2 class="h2">{{week.bankTitle}}</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{week.bank}}" as="b" hint-placeholder-count="1"><button class="chip" style="min-height: 44px; cursor: pointer; color: #1f2421" onClick="{{b.open}}">{{b.title}}</button></sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{week.showWrap}}" hint-placeholder-val="{{ false }}">
+        <div style="border-top: 1px solid #eeefee; padding-top: 6px"><button class="lnk" onClick="{{week.openWrap}}">Wrap up this week</button><p class="sub" style="margin: 0">Whenever you like. If you don’t, it closes on its own when Sunday ends.</p></div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <!-- DAY -->
+  <sc-if value="{{s.day}}" hint-placeholder-val="{{ false }}">
+    <div class="top">
+      <button class="lnk" style="align-self: flex-start" onClick="{{day.back}}">{{day.backLabel}}</button>
+      <div class="row" style="align-items: baseline"><h1 class="h1">{{day.title}}</h1><span class="muted" style="font-size: 15px">{{day.doneText}}</span></div>
+    </div>
+    <div class="body">
+      <sc-if value="{{day.hasNote}}" hint-placeholder-val="{{ false }}"><p class="note">{{day.note}}</p></sc-if>
+      <div>
+        <sc-for list="{{day.tasks}}" as="t" hint-placeholder-count="2">
+          <div class="task"><button class="chk" onClick="{{t.toggle}}" aria-pressed="{{t.pressed}}" aria-label="{{t.checkLabel}}" disabled="{{t.cantCheck}}"><span style="{{t.circle}}"></span></button><button class="topen" onClick="{{t.open}}"><span class="tcol"><span style="{{t.titleStyle}}">{{t.title}}</span><span class="sub">{{t.sub}}</span></span><span class="sub">{{t.when}}</span><span aria-hidden="true" style="color: #b4b8b5">›</span></button></div>
+        </sc-for>
+      </div>
+      <sc-for list="{{day.fixed}}" as="f" hint-placeholder-count="1">
+        <div class="row" style="padding: 6px 0; border-bottom: 1px solid #eeefee"><span><span class="du"></span>{{f.title}}</span><span class="sub">{{f.rule}}</span></div>
+      </sc-for>
+      <sc-for list="{{day.marks}}" as="m" hint-placeholder-count="1">
+        <button class="lnk" style="width: 100%; justify-content: space-between; color: #1f2421; border-bottom: 1px solid #eeefee" onClick="{{m.open}}"><span><span class="dr"></span>{{m.title}}</span><span class="sub">{{m.sub}} ›</span></button>
+      </sc-for>
+      <sc-if value="{{day.empty}}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0">Nothing set to this day yet.</p></sc-if>
+      <button class="lnk" onClick="{{day.seeWeek}}">See this week ›</button>
+    </div>
+  </sc-if>
+
+  <!-- COMING UP -->
+  <sc-if value="{{s.coming}}" hint-placeholder-val="{{ false }}">
+    <div class="top">
+      <button class="lnk" style="align-self: flex-start" onClick="{{coming.back}}">{{coming.backLabel}}</button>
+      <h1 class="h1">Coming up</h1>
+      <p class="muted" style="margin: 0; font-size: 15px">The next 12 weeks, starting next week</p>
+    </div>
+    <div style="padding: 4px 16px 24px">
+      <ul class="list">
+        <sc-for list="{{coming.weeks}}" as="w" hint-placeholder-count="12">
+          <li style="border-bottom: 1px solid #e6e8e6">
+            <button onClick="{{w.toggle}}" aria-expanded="{{w.expanded}}" style="width: 100%; border: none; background: none; padding: 10px 0; font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px">
+              <span style="display: flex; align-items: center; gap: 8px">
+                <span style="font-weight: 600; white-space: nowrap; flex: none">{{w.title}}</span>
+                <span style="{{w.markStyle}}"><span class="dr" style="margin-right: 4px"></span>{{w.markText}}</span>
+                <span class="meter" role="img" aria-label="{{w.meterLabel}}" style="width: 64px; margin-left: auto"><span style="{{w.segG}}"></span><span style="{{w.segU}}"></span><span style="{{w.segS}}"></span></span>
+                <span aria-hidden="true" style="flex: none; width: 12px; color: #8d918e; text-align: center">{{w.chevron}}</span>
+              </span>
+              <span class="cnt"><span class="dg"></span><b>{{w.goals}} for {{w.goalCount}} goals</b> · <span class="du"></span><b>{{w.upkeep}} upkeep</b> · <span class="ds"></span><b>{{w.set}} set</b></span>
+            </button>
+            <sc-if value="{{w.open}}" hint-placeholder-val="{{ false }}">
+              <div style="padding: 0 0 8px">
+                <sc-for list="{{w.items}}" as="it" hint-placeholder-count="2">
+                  <button onClick="{{it.open}}" style="{{it.rowStyle}}">
+                    <span style="font-size: 14px; font-weight: 600; color: #3d423f; line-height: 24px">{{it.dateText}}</span>
+                    <span aria-hidden="true" style="{{it.dot}}"></span>
+                    <span style="display: flex; flex-direction: column"><span>{{it.title}}</span><span class="sub">{{it.kind}}</span></span>
+                    <span aria-hidden="true" style="color: #8d918e; align-self: center">›</span>
+                  </button>
+                </sc-for>
+                <sc-if value="{{w.empty}}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 4px 0; font-size: 15px">Nothing set to a day</p></sc-if>
+                <button class="lnk" style="min-height: 40px; font-size: 15px" onClick="{{w.seeWeek}}">See the week ›</button>
+              </div>
+            </sc-if>
+          </li>
+        </sc-for>
+      </ul>
+    </div>
+  </sc-if>
+
+  <!-- ASPIRATIONS TAB -->
+  <sc-if value="{{s.asps}}" hint-placeholder-val="{{ false }}">
+    <div class="top" style="flex-direction: row; justify-content: space-between; align-items: center; border-bottom: none">
+      <h1 class="h1">Aspirations</h1>
+      <button class="lnk" aria-label="Settings" style="width: 44px; justify-content: center; color: #5f6461" onClick="{{go.settings}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg></button>
+    </div>
+    <div class="body" style="gap: 14px">
+<sc-if value="{{start.show}}" hint-placeholder-val="{{ false }}">
+        <div class="start"><b style="font-size: 17px">{{start.title}}</b><p style="margin: 0; color: #3d423f">{{start.text}}</p><button class="btn" onClick="{{start.act}}">{{start.btn}}</button></div>
+      </sc-if>
+      <sc-for list="{{asps}}" as="a" hint-placeholder-count="2">
+        <div class="card">
+          <button onClick="{{a.open}}" style="width: 100%; border: none; background: none; font: inherit; color: inherit; text-align: left; padding: 14px 14px 10px; cursor: pointer; display: flex; flex-direction: column; gap: 2px">
+            <span class="row"><b style="font-size: 18px">{{a.name}}</b><span class="muted">›</span></span>
+            <span class="sub" style="color: #3d423f">{{a.why}}</span>
+            <span class="row" style="margin-top: 6px; gap: 10px"><span class="pbar" style="flex: 1"><span style="{{a.bar}}"></span></span><span class="sub">{{a.week}}</span></span>
+          </button>
+          <div style="border-top: 1px solid #eeefee">
+            <sc-for list="{{a.goals}}" as="g" hint-placeholder-count="2">
+              <button class="row" onClick="{{g.open}}" style="width: 100%; min-height: 44px; padding: 0 14px; border: none; background: none; font: inherit; color: inherit; cursor: pointer"><span>{{g.label}}</span><span class="sub">{{g.progress}}</span></button>
+            </sc-for>
+          </div>
+          <p class="sub" style="margin: 0; padding: 0 14px 12px">{{a.recurring}}</p>
+        </div>
+      </sc-for>
+      <div class="row" style="min-height: 44px; border-bottom: 1px solid #eeefee"><span>Keep life running</span><span class="sub">{{lifeCount}} ›</span></div>
+      <sc-if value="{{hasAsps}}" hint-placeholder-val="{{ true }}"><p class="sub" style="margin: 0">In order of priority. Add one with +.</p></sc-if>
+    </div>
+  </sc-if>
+
+  <!-- ASPIRATION PAGE -->
+  <sc-if value="{{s.asp}}" hint-placeholder-val="{{ false }}">
+    <div class="top">
+      <div class="row"><button class="lnk" onClick="{{go.asps}}">‹ Aspirations</button><span class="muted" style="font-size: 15px">Aspiration</span></div>
+      <h1 class="h1">{{asp.name}}</h1>
+      <p style="margin: 0; color: #3d423f">{{asp.why}}</p>
+    </div>
+    <div class="body">
+      <div><div class="row"><h2 class="h2" style="margin: 0">This week</h2><span class="sub">{{asp.week}}</span></div><div class="pbar" style="margin-top: 4px; height: 8px"><div style="{{asp.bar}}"></div></div></div>
+      <h2 class="h2">Goals</h2>
+      <sc-for list="{{asp.goals}}" as="g" hint-placeholder-count="2">
+        <button class="card" onClick="{{g.open}}" style="width: 100%; background: #fff; font: inherit; color: inherit; text-align: left; padding: 10px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 2px">
+          <span class="row" style="align-items: baseline"><b>{{g.label}}</b><span class="sub">{{g.progress}}</span></span>
+          <span class="sub" style="color: #3d423f">{{g.line}}</span>
+        </button>
+      </sc-for>
+      <h2 class="h2">Recurring</h2>
+      <sc-for list="{{asp.recurring}}" as="r" hint-placeholder-count="1"><div class="row" style="padding: 6px 0; border-bottom: 1px solid #eeefee"><span>{{r.name}}</span><span class="sub">{{r.rule}}</span></div></sc-for>
+      <div class="row" style="margin-top: 6px">
+        <div><h2 class="h2" style="margin: 0">Priority</h2><p style="margin: 0">{{asp.priority}}</p></div>
+        <div style="display: flex; gap: 8px">
+          <button aria-label="Move up" onClick="{{asp.up}}" style="{{asp.upStyle}}">↑</button>
+          <button aria-label="Move down" onClick="{{asp.down}}" style="{{asp.downStyle}}">↓</button>
+        </div>
+      </div>
+      <div style="display: flex; gap: 20px"><button class="lnk" onClick="{{say.edit}}">Edit name and why</button><button class="lnk" onClick="{{say.retire}}">Retire</button></div>
+    </div>
+  </sc-if>
+
+  <!-- GOAL DETAIL -->
+  <sc-if value="{{s.goal}}" hint-placeholder-val="{{ false }}">
+    <div class="top">
+      <div class="row"><button class="lnk" onClick="{{goal.back}}">{{goal.backLabel}}</button><span style="display: flex; align-items: center; gap: 14px"><span class="muted" style="font-size: 15px">{{goal.type}}</span><button class="lnk" onClick="{{goal.edit}}">Edit</button></span></div>
+      <h1 class="h1">{{goal.label}}</h1>
+      <p style="margin: 0">{{goal.line}}</p>
+      <sc-if value="{{goal.showAsp}}" hint-placeholder-val="{{ true }}"><button class="lnk" style="min-height: 32px; align-self: flex-start" onClick="{{goal.openAsp}}">{{goal.asp}}&nbsp;›</button></sc-if>
+    </div>
+    <div class="body">
+      <sc-if value="{{goal.isOneOff}}" hint-placeholder-val="{{ false }}">
+        <div class="row"><h2 class="h2" style="margin: 0">Steps</h2><span class="sub">{{goal.stepsText}}</span></div>
+        <div>
+          <sc-for list="{{goal.steps}}" as="t" hint-placeholder-count="4">
+            <div class="task"><button class="chk" onClick="{{t.toggle}}" aria-pressed="{{t.pressed}}" aria-label="{{t.checkLabel}}" disabled="{{t.cantCheck}}"><span style="{{t.circle}}"></span></button><button class="topen" onClick="{{t.open}}"><span class="tcol"><span style="{{t.titleStyle}}">{{t.title}}</span><span class="sub">{{t.sub}}</span></span><span aria-hidden="true" style="color: #b4b8b5">›</span></button></div>
+          </sc-for>
+        </div>
+        <button class="lnk" onClick="{{goal.addStep}}">+ Add step</button>
+        <p class="sub" style="margin: 0">{{goal.deadlineText}}</p>
+      </sc-if>
+      <sc-if value="{{goal.notOneOff}}" hint-placeholder-val="{{ true }}">
+      <div class="row"><h2 class="h2" style="margin: 0">{{goal.timelineTitle}}</h2><span class="sub">{{goal.hitText}}</span></div>
+      <div>
+        <sc-for list="{{goal.rows}}" as="r" hint-placeholder-count="4">
+          <div style="display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 10px">
+            <div style="display: flex; flex-direction: column; align-items: center"><div style="height: 24px; display: flex; align-items: center"><div style="{{r.dot}}"></div></div><div style="{{r.rail}}"></div></div>
+            <sc-if value="{{r.isFold}}" hint-placeholder-val="{{ false }}"><button class="lnk" style="margin: -10px 0 6px; font-size: 14px" onClick="{{goal.expand}}">{{r.text}}</button></sc-if>
+            <sc-if value="{{r.isRow}}" hint-placeholder-val="{{ true }}">
+              <button onClick="{{r.open}}" style="{{r.card}}"><span class="row" style="align-items: baseline"><span class="sub" style="{{r.whenStyle}}">{{r.when}}</span><span style="{{r.statusStyle}}">{{r.status}}</span></span><span>{{r.line}}</span></button>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: 20px; margin-left: 38px"><button class="lnk" onClick="{{goal.addMs}}">{{goal.addText}}</button><sc-if value="{{goal.canToggle}}" hint-placeholder-val="{{ false }}"><button class="lnk" onClick="{{goal.toggleAll}}">{{goal.toggleText}}</button></sc-if></div>
+      <div><h2 class="h2">Weekly target</h2><div class="row"><span>{{goal.target}}</span><button class="lnk" onClick="{{say.edit}}">Edit</button></div></div>
+      <div class="row"><div><h2 class="h2">Next check-in</h2><p style="margin: 0">{{goal.next}}</p></div><button class="btn" style="width: auto; min-height: 44px; padding: 0 16px; font-size: 16px; border-radius: 10px" onClick="{{say.checkin}}">Check in</button></div>
+      </sc-if>
+      <div style="display: flex; gap: 20px"><button class="lnk" onClick="{{say.pause}}">Pause</button><button class="lnk" onClick="{{say.end}}">End goal</button></div>
+    </div>
+  </sc-if>
+
+  <!-- SETTINGS -->
+  <sc-if value="{{s.settings}}" hint-placeholder-val="{{ false }}">
+    <div class="top"><button class="lnk" style="align-self: flex-start" onClick="{{go.asps}}">‹ Aspirations</button><h1 class="h1">Settings</h1></div>
+    <div class="body">
+      <h2 class="h2">Intensity</h2>
+      <div class="seg" role="group" aria-label="Intensity">
+        <sc-for list="{{settings.intensities}}" as="i" hint-placeholder-count="3"><button aria-pressed="{{i.on}}" onClick="{{i.pick}}">{{i.label}}</button></sc-for>
+      </div>
+      <p class="sub" style="margin: 0">Sets how full days are and how much is free. A day reaches full at {{settings.cap}} things.</p>
+      <p class="sub" style="margin: 0; padding: 6px 0 10px; border-bottom: 1px solid #eeefee">Weeks start on Monday.</p>
+      <label class="lbl" style="padding: 6px 0 10px; border-bottom: 1px solid #eeefee"><span>If I haven’t planned next week, plan it</span>
+        <select class="field" value="{{settings.autoPlan}}" onChange="{{settings.setAutoPlan}}"><option value="mon">When the week starts (Monday)</option><option value="sun">Sunday evening</option><option value="sat">Saturday morning</option><option value="fri">Friday evening</option></select>
+        <span class="sub">You can always plan it earlier yourself, from Week.</span></label>
+      <h2 class="h2">Account</h2>
+      <div class="row" style="padding: 10px 0; border-bottom: 1px solid #eeefee"><span>Signed in as</span><span class="muted">Jan</span></div>
+      <button class="lnk" onClick="{{openSignOut}}">Sign out</button>
+    </div>
+  </sc-if>
+
+</div>
+
+<nav class="tabs" aria-label="Screens">
+  <button class="tab" aria-current="{{tabs.today}}" onClick="{{go.today}}">Today</button>
+  <button class="tab" aria-current="{{tabs.week}}" onClick="{{go.thisWeek}}">Week</button>
+  <button class="plus" aria-label="Add" onClick="{{openAdd}}"><span>+</span></button>
+  <button class="tab" aria-current="{{tabs.asps}}" onClick="{{go.asps}}">Aspirations</button>
+</nav>
+</sc-if>
+
+<!-- ============ ADD SHEET ============ -->
+<sc-if value="{{add.open}}" hint-placeholder-val="{{ false }}">
+  <button class="dim" aria-label="Close" onClick="{{add.close}}"></button>
+  <div class="sheet" role="dialog" aria-label="Add" style="top: 56px; overflow-y: auto">
+    <div class="grab"></div>
+    <div class="row"><h2 style="margin: 0; font-size: 20px">{{add.heading}}</h2><button class="lnk" onClick="{{add.close}}">Close</button></div>
+    <sc-if value="{{add.showTabs}}" hint-placeholder-val="{{ true }}">
+    <div class="seg" style="border-radius: 999px; flex: none">
+      <sc-for list="{{add.tabs}}" as="t" hint-placeholder-count="4"><button aria-pressed="{{t.on}}" onClick="{{t.pick}}" style="min-height: 36px; font-size: 14px">{{t.label}}</button></sc-for>
+    </div>
+    </sc-if>
+    <sc-if value="{{add.isStepMode}}" hint-placeholder-val="{{ false }}"><p class="sub" style="margin: -6px 0 0">For {{add.stepGoal}}. The sheet stays open for the next one.</p></sc-if>
+
+    <!-- Task -->
+    <sc-if value="{{add.isTask}}" hint-placeholder-val="{{ true }}">
+      <label class="lbl"><span class="sub">What</span><input class="field" type="text" placeholder="Dentist cleaning" value="{{add.title}}" onChange="{{add.setTitle}}"></label>
+      <div class="lbl"><span class="sub">When</span>
+        <div class="seg" role="group" aria-label="When"><sc-for list="{{add.whens}}" as="w" hint-placeholder-count="3"><button aria-pressed="{{w.on}}" onClick="{{w.pick}}">{{w.label}}</button></sc-for></div>
+      </div>
+      <sc-if value="{{add.onDay}}" hint-placeholder-val="{{ false }}">
+        <label class="lbl"><span class="sub">Day</span><input class="field" type="date" min="2026-11-21" max="2027-02-14" value="{{add.date}}" onChange="{{add.setDate}}"></label>
+      </sc-if>
+      <sc-if value="{{add.showTime}}" hint-placeholder-val="{{ true }}">
+        <label class="lbl"><span class="sub">Time (optional)</span>
+          <select class="field" value="{{add.time}}" onChange="{{add.setTime}}"><option value="">No time</option><option value="by 7 a.m.">by 7 a.m.</option><option value="by 9 a.m.">by 9 a.m.</option><option value="at 9:00 a.m.">at 9:00 a.m.</option><option value="at 12:00 p.m.">at 12:00 p.m.</option><option value="at 3:00 p.m.">at 3:00 p.m.</option><option value="at 4:30 p.m.">at 4:30 p.m.</option><option value="at 6 p.m.">at 6 p.m.</option><option value="by 9 p.m.">by 9 p.m.</option></select>
+        </label>
+      </sc-if>
+      <sc-if value="{{add.showDue}}" hint-placeholder-val="{{ false }}">
+        <label class="lbl"><span class="sub">Due by (optional)</span><input class="field" type="date" min="2026-11-21" max="2027-02-14" value="{{add.due}}" onChange="{{add.setDue}}"></label>
+      </sc-if>
+      <p class="sub" style="margin: 0">{{add.whenNote}}</p>
+      <sc-if value="{{add.showGoalChips}}" hint-placeholder-val="{{ true }}">
+      <div class="lbl"><span class="sub">For a goal (optional)</span>
+        <div class="chips"><sc-for list="{{add.goalChips}}" as="c" hint-placeholder-count="3"><button class="chip" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+      </div>
+      </sc-if>
+      <button class="btn" disabled="{{add.disabled}}" onClick="{{add.save}}">Save</button>
+    </sc-if>
+
+    <!-- Aspiration -->
+    <sc-if value="{{add.aspForm}}" hint-placeholder-val="{{ false }}">
+      <label class="lbl"><span class="sub">Name</span><input class="field" type="text" placeholder="Be fit" value="{{add.aname}}" onChange="{{add.setAname}}"></label>
+      <label class="lbl"><span class="sub">What would this give you? (optional)</span><textarea class="field" style="min-height: 84px; padding: 10px 12px; resize: none" placeholder="Keep up with my kids, and ski for decades" onChange="{{add.setAwhy}}">{{add.awhy}}</textarea></label>
+      <p class="sub" style="margin: 0">Who you want to be, or what you want your life to have. You’ll add goals under it next.</p>
+      <button class="btn" disabled="{{add.aspDisabled}}" onClick="{{add.saveAsp}}">Save</button>
+    </sc-if>
+    <sc-if value="{{add.aspSaved}}" hint-placeholder-val="{{ false }}">
+      <p style="margin: 0; font-size: 18px"><b>{{add.savedName}}</b> is saved.</p>
+      <p class="sub" style="margin: 0">Next, a goal: something you can measure on the way there.</p>
+      <div class="row"><button class="lnk" onClick="{{add.close}}">Done</button><button class="btn" style="width: auto; padding: 0 20px" onClick="{{add.goalForSaved}}">Add a goal for this</button></div>
+    </sc-if>
+
+    <!-- Goal -->
+    <sc-if value="{{add.isGoal}}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{add.noType}}" hint-placeholder-val="{{ true }}">
+        <span class="sub">What kind of goal?</span>
+        <sc-for list="{{add.types}}" as="ty" hint-placeholder-count="3">
+          <button class="card" onClick="{{ty.pick}}" style="width: 100%; background: #fff; font: inherit; color: inherit; text-align: left; padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 2px"><b>{{ty.label}}</b><span class="sub">{{ty.desc}}</span></button>
+        </sc-for>
+      </sc-if>
+      <sc-if value="{{add.hasType}}" hint-placeholder-val="{{ false }}">
+        <div class="seg" role="group" aria-label="Kind of goal" style="flex: none"><sc-for list="{{add.types}}" as="ty" hint-placeholder-count="3"><button aria-pressed="{{ty.on}}" onClick="{{ty.pick}}">{{ty.label}}</button></sc-for></div>
+        <p class="sub" style="margin: -6px 0 0">{{add.typeDesc}}</p>
+        <label class="lbl"><span class="sub">Goal</span><input class="field" type="text" placeholder="{{add.ph.goal}}" value="{{add.gtitle}}" onChange="{{add.setGtitle}}"></label>
+        <label class="lbl"><span class="sub">{{add.lineLabel}}</span><input class="field" type="text" placeholder="{{add.ph.line}}" value="{{add.gline}}" onChange="{{add.setGline}}"></label>
+        <div class="lbl"><span class="sub">What’s this for?</span>
+          <div class="chips"><sc-for list="{{add.aspChips}}" as="c" hint-placeholder-count="3"><button class="chip" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+        </div>
+        <sc-if value="{{add.showNow}}" hint-placeholder-val="{{ true }}"><label class="lbl"><span class="sub">{{add.nowLabel}}</span><input class="field" type="text" placeholder="{{add.ph.now}}" value="{{add.gnow}}" onChange="{{add.setGnow}}"></label></sc-if>
+        <sc-if value="{{add.isBuilding}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; gap: 10px">
+            <label class="lbl" style="width: 132px"><span class="sub" style="white-space: nowrap">How many a week</span><input class="field" type="number" min="1" max="14" value="{{add.gcount}}" onChange="{{add.setGcount}}"></label>
+            <label class="lbl" style="flex: 1"><span class="sub">Of what</span><input class="field" type="text" placeholder="{{add.ph.unit}}" value="{{add.gunit}}" onChange="{{add.setGunit}}"></label>
+          </div>
+        </sc-if>
+        <label class="lbl"><span class="sub">Deadline (optional)</span><input class="field" type="date" value="{{add.gdeadline}}" onChange="{{add.setGdeadline}}"></label>
+        <button class="btn" disabled="{{add.goalDisabled}}" onClick="{{add.saveGoal}}">Save</button>
+      </sc-if>
+    </sc-if>
+
+    <sc-if value="{{add.isRecurring}}" hint-placeholder-val="{{ false }}">
+      <p class="note">Recurring works as it does in the app; it isn’t part of this prototype.</p>
+    </sc-if>
+  </div>
+</sc-if>
+
+<!-- ============ TASK SHEET (one sheet for every task, every page) ============ -->
+<sc-if value="{{ts.open}}" hint-placeholder-val="{{ false }}">
+  <button class="dim" aria-label="Close" onClick="{{ts.close}}"></button>
+  <div class="sheet" role="dialog" aria-label="Task">
+    <div class="grab"></div>
+    <div class="row"><span class="sub">{{ts.kindLabel}}</span><button class="lnk" onClick="{{ts.close}}">Cancel</button></div>
+    <div style="display: flex; align-items: center; gap: 4px">
+      <button class="chk" onClick="{{ts.toggleDone}}" aria-pressed="{{ts.pressed}}" aria-label="{{ts.checkLabel}}" disabled="{{ts.cantCheck}}"><span style="{{ts.circle}}"></span></button>
+      <input class="field" type="text" aria-label="Name" value="{{ts.title}}" onChange="{{ts.setTitle}}" style="font-size: 18px; font-weight: 600">
+    </div>
+    <sc-if value="{{ts.hasGoal}}" hint-placeholder-val="{{ true }}"><button class="lnk" style="min-height: 36px; margin-top: -8px" onClick="{{ts.openGoal}}">{{ts.origin}}&nbsp;›</button></sc-if>
+    <sc-if value="{{ts.plainOrigin}}" hint-placeholder-val="{{ false }}"><p class="sub" style="margin: -8px 0 0">{{ts.origin}}</p></sc-if>
+    <sc-if value="{{ts.isPast}}" hint-placeholder-val="{{ false }}"><p class="note">This day has passed. Tick it off if you did it.</p></sc-if>
+    <sc-if value="{{ts.isFixed}}" hint-placeholder-val="{{ false }}"><p class="sub" style="margin: -6px 0 0">{{ts.fixedNote}}</p></sc-if>
+    <sc-if value="{{ts.canPlace}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 6px"><span class="sub">When</span>
+        <div class="seg" role="group" aria-label="When"><sc-for list="{{ts.whens}}" as="w" hint-placeholder-count="2"><button aria-pressed="{{w.on}}" onClick="{{w.pick}}">{{w.label}}</button></sc-for></div>
+      </div>
+      <sc-if value="{{ts.onDay}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; gap: 10px">
+          <label style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span class="sub">Day</span><input class="field" type="date" min="{{ts.dmin}}" max="{{ts.dmax}}" value="{{ts.date}}" onChange="{{ts.setDate}}"></label>
+          <label style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span class="sub">Time (optional)</span>
+            <select class="field" value="{{ts.time}}" onChange="{{ts.setTime}}"><option value="">No time</option><option value="by 7 a.m.">by 7 a.m.</option><option value="at 8:00 a.m.">at 8:00 a.m.</option><option value="at 9:00 a.m.">at 9:00 a.m.</option><option value="at 12:00 p.m.">at 12:00 p.m.</option><option value="at 3:00 p.m.">at 3:00 p.m.</option><option value="at 4:30 p.m.">at 4:30 p.m.</option><option value="at 6 p.m.">at 6 p.m.</option></select>
+          </label>
+        </div>
+      </sc-if>
+    </sc-if>
+    <sc-if value="{{ts.isStep}}" hint-placeholder-val="{{ false }}">
+      <div class="row"><div><span class="sub">Order</span><p style="margin: 0">{{ts.posText}}</p></div>
+        <div style="display: flex; gap: 8px"><button aria-label="Move earlier" onClick="{{ts.up}}" style="{{ts.upStyle}}">↑</button><button aria-label="Move later" onClick="{{ts.down}}" style="{{ts.downStyle}}">↓</button></div></div>
+    </sc-if>
+    <sc-if value="{{ts.swapping}}" hint-placeholder-val="{{ false }}">
+      <p class="sub" style="margin: 0">Do one of these instead. This one goes back to the bank.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ts.bank}}" as="b" hint-placeholder-count="1"><button class="chip" style="min-height: 44px; cursor: pointer; color: #1f2421" onClick="{{b.pick}}">{{b.title}}</button></sc-for></div>
+    </sc-if>
+    <sc-if value="{{ts.showActions}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-wrap: wrap; column-gap: 20px">
+        <sc-if value="{{ts.canSwap}}" hint-placeholder-val="{{ true }}"><button class="lnk" onClick="{{ts.startSwap}}">Swap</button></sc-if>
+        <button class="lnk" onClick="{{ts.remove}}">{{ts.removeLabel}}</button>
+        <sc-if value="{{ts.canDelete}}" hint-placeholder-val="{{ false }}"><button class="lnk" style="color: #8a3b2e" onClick="{{ts.del}}">Delete (made by mistake)</button></sc-if>
+      </div>
+    </sc-if>
+    <button class="btn" onClick="{{ts.save}}">Save</button>
+  </div>
+</sc-if>
+
+<!-- ============ EDIT GOAL SHEET ============ -->
+<sc-if value="{{ge.open}}" hint-placeholder-val="{{ false }}">
+  <button class="dim" aria-label="Close" onClick="{{ge.close}}"></button>
+  <div class="sheet" role="dialog" aria-label="Edit goal" style="top: 56px; overflow-y: auto">
+    <div class="grab"></div>
+    <div class="row"><h2 style="margin: 0; font-size: 20px">Edit goal</h2><button class="lnk" onClick="{{ge.close}}">Cancel</button></div>
+    <label style="display: flex; flex-direction: column; gap: 4px"><span class="sub">Goal</span><input class="field" type="text" value="{{ge.label}}" onChange="{{ge.setLabel}}"></label>
+    <label style="display: flex; flex-direction: column; gap: 4px"><span class="sub">{{ge.lineLabel}}</span><input class="field" type="text" value="{{ge.line}}" onChange="{{ge.setLine}}"></label>
+    <label style="display: flex; flex-direction: column; gap: 4px"><span class="sub">What’s this for?</span><select class="field" value="{{ge.asp}}" onChange="{{ge.setAsp}}"><option value="fit">Be fit</option><option value="builder">Be a builder</option></select></label>
+    <sc-if value="{{ge.hasStart}}" hint-placeholder-val="{{ true }}"><label style="display: flex; flex-direction: column; gap: 4px"><span class="sub">Where you started</span><input class="field" type="text" value="{{ge.started}}" onChange="{{ge.setStarted}}"></label></sc-if>
+    <label style="display: flex; flex-direction: column; gap: 4px"><span class="sub">Deadline (optional)</span><input class="field" type="date" value="{{ge.deadline}}" onChange="{{ge.setDeadline}}"></label>
+    <p class="sub" style="margin: 0">{{ge.typeNote}}</p>
+    <button class="btn" onClick="{{ge.save}}">Save</button>
+  </div>
+</sc-if>
+
+<!-- ============ MILESTONE / STEP SHEET ============ -->
+<sc-if value="{{me.open}}" hint-placeholder-val="{{ false }}">
+  <button class="dim" aria-label="Close" onClick="{{me.close}}"></button>
+  <div class="sheet" role="dialog" aria-label="{{me.heading}}">
+    <div class="grab"></div>
+    <div class="row"><h2 style="margin: 0; font-size: 20px">{{me.heading}}</h2><button class="lnk" onClick="{{me.close}}">Cancel</button></div>
+    <sc-if value="{{me.hasStatus}}" hint-placeholder-val="{{ false }}"><p class="sub" style="margin: -8px 0 0">{{me.statusText}}</p></sc-if>
+    <sc-if value="{{me.canCheckIn}}" hint-placeholder-val="{{ true }}"><button class="btn" style="background: #fff; color: #2f6f4f; border: 1.5px solid #2f6f4f; min-height: 46px; font-size: 16px" onClick="{{me.checkIn}}">{{me.checkText}}</button></sc-if>
+    <label style="display: flex; flex-direction: column; gap: 4px"><span class="sub">{{me.lineLabel}}</span><input class="field" type="text" value="{{me.line}}" onChange="{{me.setLine}}"></label>
+    <label style="display: flex; flex-direction: column; gap: 4px"><span class="sub">Date (optional)</span><input class="field" type="date" value="{{me.date}}" onChange="{{me.setDate}}"></label>
+    <sc-if value="{{me.hasHint}}" hint-placeholder-val="{{ true }}"><p class="sub" style="margin: -6px 0 0">{{me.hint}}</p></sc-if>
+    <sc-if value="{{me.canMove}}" hint-placeholder-val="{{ true }}">
+      <div class="row"><div><span class="sub">Order</span><p style="margin: 0">{{me.posText}}</p></div>
+        <div style="display: flex; gap: 8px"><button aria-label="Move earlier" onClick="{{me.up}}" style="{{me.upStyle}}">↑</button><button aria-label="Move later" onClick="{{me.down}}" style="{{me.downStyle}}">↓</button></div></div>
+    </sc-if>
+    <sc-if value="{{me.canDelete}}" hint-placeholder-val="{{ true }}"><button class="lnk" style="color: #8a3b2e" onClick="{{me.del}}">{{me.delText}}</button></sc-if>
+    <button class="btn" disabled="{{me.cantSave}}" onClick="{{me.save}}">Save</button>
+  </div>
+</sc-if>
+
+<!-- ============ RE-PLAN SHEET ============ -->
+<sc-if value="{{rp.open}}" hint-placeholder-val="{{ false }}">
+  <button class="dim" aria-label="Close" onClick="{{rp.cancel}}"></button>
+  <div class="sheet" role="dialog" aria-label="{{rp.title}}">
+    <div class="grab"></div>
+    <h2 style="margin: 0; font-size: 20px">{{rp.title}}</h2>
+    <p style="margin: 0">{{rp.text}}</p>
+    <p class="sub" style="margin: 0">Anything you put on a day yourself, fixed days like trash day, and anything done stay where they are. Nothing missed is added back.</p>
+    <sc-if value="{{rp.canToday}}" hint-placeholder-val="{{ true }}">
+      <div class="seg" role="group" aria-label="Which days"><sc-for list="{{rp.ranges}}" as="r" hint-placeholder-count="2"><button aria-pressed="{{r.on}}" onClick="{{r.pick}}">{{r.label}}</button></sc-for></div>
+    </sc-if>
+    <button class="btn" onClick="{{rp.confirm}}">Re-plan</button>
+    <button class="lnk" style="align-self: center" onClick="{{rp.cancel}}">Cancel</button>
+  </div>
+</sc-if>
+
+<!-- ============ WRAP UP SHEET ============ -->
+<sc-if value="{{wrap.open}}" hint-placeholder-val="{{ false }}">
+  <button class="dim" aria-label="Close" onClick="{{wrap.cancel}}"></button>
+  <div class="sheet" role="dialog" aria-label="Wrap up this week">
+    <div class="grab"></div>
+    <h2 style="margin: 0; font-size: 20px">Wrap up this week?</h2>
+    <p style="margin: 0">{{wrap.summary}}</p>
+    <p class="sub" style="margin: 0">{{wrap.carry}}</p>
+    <p class="sub" style="margin: 0">Next week becomes this week. This can’t be undone.</p>
+    <button class="btn" onClick="{{wrap.confirm}}">Wrap up this week</button>
+    <button class="lnk" style="align-self: center" onClick="{{wrap.cancel}}">Not yet</button>
+  </div>
+</sc-if>
+
+<!-- ============ SIGN OUT SHEET ============ -->
+<sc-if value="{{signOut.open}}" hint-placeholder-val="{{ false }}">
+  <button class="dim" aria-label="Close" onClick="{{signOut.cancel}}"></button>
+  <div class="sheet" role="dialog" aria-label="Sign out" style="background: #F7F7F4; color: #16213A">
+    <div class="grab"></div>
+    <h2 class="sg" style="margin: 0; font-size: 22px; font-weight: 600">Sign out of this iPhone?</h2>
+    <p style="margin: 0; color: #4A5468">This clears what’s stored on this phone. Your aspirations, goals and history stay safe on the server.</p>
+    <button class="btn" onClick="{{signOut.confirm}}">Sign out</button>
+    <button class="lnk" style="align-self: center" onClick="{{signOut.cancel}}">Cancel</button>
+  </div>
+</sc-if>
+
+<sc-if value="{{toast.show}}" hint-placeholder-val="{{ false }}">
+  <button class="toast" onClick="{{toast.close}}">{{toast.text}}</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      screen: 'signin', weekOff: 0, day: 5, dayFrom: 'week', comingFrom: 'week', goalId: 'strong', goalFrom: 'asps', aspId: 'fit',
+      open: { 1: true, 2: true }, intensity: 'normal', aspOrder: ['fit', 'builder'], showAll: false,
+      add: null, ts: null, ge: null, me: null, gx: {}, fresh: false, myAsps: [], myGoals: [], planned: false, plannedOn: '', rp: null, undo: null, wrapOpen: false, wrapped: false, autoPlan: 'mon', signOut: false, toast: '', tasks: this.seed(), nextId: 1000
+    };
+  }
+
+  seed() {
+    var id = 0, out = [];
+    var t = function (d, title, k, extra) { out.push(Object.assign({ id: ++id, d: d, w: null, t: title, k: k, done: false, time: '', sub: '', goal: null }, extra || {})); };
+    var done = { done: true };
+    // last week (days -7..-1)
+    t(-7, 'Laundry', 'u', done); t(-7, 'App build 1 h', 'g', { goal: 'app', done: true });
+    t(-6, 'Take out the trash', 'u', { done: true, time: 'by 7 a.m.' }); t(-6, 'Lift: squat day', 'g', { goal: 'lift', done: true });
+    t(-5, 'App build 1 h', 'g', { goal: 'app', done: true }); t(-5, 'Run 5k', 'g', { goal: 'run', done: true });
+    t(-4, 'Lift: bench day', 'g', { goal: 'lift', done: true }); t(-4, 'Groceries', 'u');
+    t(-3, 'App build 2 h', 'g', { goal: 'app', done: true }); t(-3, 'Meal prep', 'u', done);
+    t(-2, 'Lift: deadlift day', 'g', { goal: 'lift', done: true }); t(-2, 'Run 8k', 'g', { goal: 'run', done: true }); t(-2, 'Call the dentist', 's');
+    // this week (0..6), today = 5 (Saturday)
+    t(0, 'Laundry', 'u', done); t(0, 'App build 1 h', 'g', { goal: 'app', done: true });
+    t(1, 'Take out the trash', 'u', { done: true, time: 'by 7 a.m.' }); t(1, 'Pay rent', 'u', done); t(1, 'Lift: squat day', 'g', { goal: 'lift', done: true });
+    t(2, 'App build 1 h', 'g', { goal: 'app', done: true }); t(2, 'Run 5k', 'g', { goal: 'run', done: true });
+    t(3, 'Lift: bench day', 'g', { goal: 'lift', done: true }); t(3, 'Groceries', 'u', done);
+    t(4, 'App build 2 h', 'g', { goal: 'app', done: true }); t(4, 'Call insurance', 's');
+    t(5, 'Recycling out', 'u', done); t(5, 'Clean the bathroom', 'u'); t(5, 'Lift: deadlift day', 'g', { goal: 'lift', time: 'at 6 p.m.' }); t(5, 'Run 8k', 'g', { goal: 'run' });
+    t(6, 'App build 1 h', 'g', { goal: 'app' }); t(6, 'Meal prep', 'u');
+    out.push({ id: ++id, d: null, w: 0, t: 'Fix the bike tire', k: 's', done: false, time: '', sub: '', goal: null });
+    // set to future days
+    t(9, 'Haircut', 's', { time: 'at 4:30 p.m.' });
+    t(11, 'Pay the ski trip deposit', 's', { goal: 'ski', step: 1, ord: 3 });
+    t(-4, 'Pick the dates', 's', { goal: 'ski', step: 1, ord: 1, done: true });
+    t(2, 'Book the condo', 's', { goal: 'ski', step: 1, ord: 2, done: true });
+    out.push({ id: ++id, d: null, w: 0, t: 'Buy lift passes', k: 's', done: false, time: '', sub: '', goal: 'ski', step: 1, ord: 4 });
+    out.push({ id: ++id, d: null, w: null, t: 'Pack the car', k: 's', done: false, time: '', sub: '', goal: 'ski', step: 1, ord: 5 });
+    t(15, 'Renew passport', 's', { sub: 'Due' });
+    t(21, 'Pay the electric bill', 's', { sub: 'Due' });
+    t(8, 'Clean the fish tank', 's');
+    t(26, 'Dentist cleaning', 's', { time: 'at 3:00 p.m.' });
+    t(35, 'Pick up passport', 's', { sub: 'Due' });
+    t(59, 'Car service', 's', { time: 'at 8:00 a.m.' });
+    t(74, 'File taxes: gather documents', 's', { sub: 'Due' });
+    return out;
+  }
+
+  renderVals() {
+    var self = this, S = this.state;
+    var DAY = 864e5, BASE = Date.UTC(2026, 10, 16), TODAY = 5;
+    var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    var WDL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    var dt = function (d) { return new Date(BASE + d * DAY); };
+    var md = function (d) { var x = dt(d); return MON[x.getUTCMonth()] + ' ' + x.getUTCDate(); };
+    var wi = function (d) { return ((d % 7) + 7) % 7; };
+    var weekOf = function (d) { return Math.floor(d / 7); };
+    var range = function (w) { var a = dt(w * 7), b = dt(w * 7 + 6); return MON[a.getUTCMonth()] + ' ' + a.getUTCDate() + '–' + (a.getUTCMonth() === b.getUTCMonth() ? '' : MON[b.getUTCMonth()] + ' ') + b.getUTCDate(); };
+    var C = ['#1E4E8C', '#4F86C6', '#A9C5E8'];
+    var seg = function (n, cap, c) { return 'display: block; height: 100%; width: ' + Math.max(0, Math.min(100, n / cap * 100)) + '%; background: ' + c; };
+    var green = function (p) { return 'display: block; width: ' + Math.min(100, p) + '%; height: 100%; min-height: 6px; border-radius: 999px; background: #2f6f4f'; };
+    var set = function (o) { self.setState(o); };
+    var cap = { easing: 3, normal: 4, hard: 6 }[S.intensity];
+    var GO = { lift: ['Be strong', 'Be fit'], run: ['Have endurance', 'Be fit'], look: ['Look good', 'Be fit'], ski: ['Plan the ski trip', 'Be fit'], app: ['Build the app', 'Be a builder'] };
+    var aspNameOf = function (id) { if (id === 'fit') return 'Be fit'; if (id === 'builder') return 'Be a builder'; var m = S.myAsps.filter(function (a) { return a.id === id; })[0]; return m ? m.name : ''; };
+    var goName = function (key) { if (GO[key]) return GO[key]; var g = S.myGoals.filter(function (x) { return 'my:' + x.id === key; })[0]; return g ? [g.label, aspNameOf(g.aspId) || 'No aspiration'] : ['', '']; };
+    var tasks = S.tasks;
+    var onDay = function (d) { return tasks.filter(function (t) { return t.d === d; }); };
+    var inWeek = function (w) { return tasks.filter(function (t) { return t.d === null ? t.w === w : weekOf(t.d) === w; }); };
+    var hours = function (t) { var m = /(\d+) h/.exec(t.t); return m ? +m[1] : 1; };
+
+    var MARKS = [
+      { d: 13, t: 'Check in: Have endurance', sub: 'Milestone 3 of 4', goal: 'endure' },
+      { d: 17, t: 'Check in: Look good', sub: 'Milestone 1 of 3', goal: 'look' },
+      { d: 21, t: 'Check in: Be strong', sub: 'Milestone · week 12', goal: 'strong' },
+      { d: 29, t: 'Check in: Build the app', sub: 'Milestone 3 of 5', goal: 'app' },
+      { d: 67, t: 'Deadline: Plan the ski trip', sub: 'One-off deadline', goal: 'ski', deadline: true },
+      { d: 54, t: 'Check in: Be strong', sub: 'Milestone · week 16', goal: 'strong' },
+      { d: 79, t: 'Check in: Have endurance', sub: 'Milestone 4 of 4', goal: 'endure' }
+    ];
+    var fixedOn = function (d) {
+      var out = [];
+      if (S.fresh) return out;
+      if (wi(d) === 1) out.push({ title: 'Take out the trash', rule: 'Every Tuesday' });
+      if (wi(d) === 3) out.push({ title: 'Hockey', rule: 'Every Thursday' });
+      if (dt(d).getUTCDate() === 1) out.push({ title: 'Pay rent', rule: 'Monthly on the 1st' });
+      return out;
+    };
+    var iso = function (d) { return dt(d).toISOString().slice(0, 10); };
+    var fromIso = function (s) { var p = s.split('-'); return Math.round((Date.UTC(+p[0], +p[1] - 1, +p[2]) - BASE) / DAY); };
+    var GID = { lift: 'strong', run: 'endure', look: 'look', ski: 'ski', app: 'app' };
+    var GKEY = { strong: 'lift', endure: 'run', look: 'look', ski: 'ski', app: 'app' };
+    var MK = S.fresh ? [] : MARKS;
+    var showToast = function (text) { set({ toast: text }); setTimeout(function () { if (self.state.toast === text) self.setState({ toast: '' }); }, 4000); };
+
+    var go = {
+      signin: function () { set({ screen: 'signin' }); },
+      code: function () { set({ screen: 'code' }); },
+      passkey: function () { set({ screen: 'passkey' }); },
+      today: function () { set({ screen: 'today' }); },
+      janToday: function () { set({ screen: 'today', fresh: false, tasks: self.seed(), myAsps: [], myGoals: [], gx: {}, planned: false, wrapped: false }); },
+      newToday: function () { set({ screen: 'today', fresh: true, tasks: [], myAsps: [], myGoals: [], gx: {}, planned: false, wrapped: false }); },
+      thisWeek: function () { set({ screen: 'week', weekOff: 0 }); },
+      coming: function () { set({ screen: 'coming', comingFrom: S.screen === 'today' ? 'today' : 'week', open: { 1: true, 2: true } }); },
+      asps: function () { set({ screen: 'asps' }); },
+      settings: function () { set({ screen: 'settings' }); }
+    };
+    var openDay = function (d, from) { return function () { set({ screen: 'day', day: d, dayFrom: from }); }; };
+    var openGoal = function (id, from) { return function () { set({ screen: 'goal', goalId: id, goalFrom: from, showAll: false }); }; };
+
+    var taskRow = function (t) {
+      var can = t.step ? (t.d === null || t.d <= TODAY) : (t.d !== null && t.d <= TODAY);
+      var g = t.goal ? goName(t.goal) : null;
+      var sub = t.step ? 'Step · ' + (g ? g[0] : '') : g ? g[0] + ' · ' + g[1] : t.sub;
+      if (!t.done && t.d !== null && t.d < TODAY) sub = (weekOf(t.d) < 0 ? 'Moved on to the next week · ' : '') + 'tap if you did it';
+      return {
+        title: t.t, sub: sub, when: t.time, pressed: t.done ? 'true' : 'false',
+        checkLabel: (t.done ? 'Mark not done: ' : 'Mark done: ') + t.t, cantCheck: !can,
+        open: function () { set({ ts: { id: t.id, title: t.t, when: t.d !== null ? 'day' : t.w === null ? 'later' : 'bank', date: iso(t.d === null ? TODAY : t.d), time: t.time, swapping: false } }); },
+        circle: 'width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; flex: none; ' + (t.done ? 'background: #2f6f4f' : can ? 'border: 2px solid #8d918e' : 'border: 2px dashed #c9ccc9'),
+        titleStyle: t.done ? 'color: #8d918e; text-decoration: line-through' : '',
+        toggle: function () { if (!can) return; set({ tasks: self.state.tasks.map(function (x) { return x.id === t.id ? Object.assign({}, x, { done: !x.done }) : x; }) }); }
+      };
+    };
+    var sortT = function (a, b) { return (a.time ? 0 : 1) - (b.time ? 0 : 1); };
+
+    // ---------- Today
+    var todays = onDay(TODAY).slice().sort(sortT);
+    var tDone = todays.filter(function (t) { return t.done; }).length;
+    var nextSet = tasks.filter(function (t) { return t.k === 's' && t.d !== null && t.d > TODAY; }).sort(function (a, b) { return a.d - b.d; })[0];
+    var today = {
+      title: 'Today · ' + WDL[wi(TODAY)], doneText: todays.length ? tDone + ' of ' + todays.length + ' done' : '', bar: green(todays.length ? tDone / todays.length * 100 : 0),
+      life: todays.filter(function (t) { return t.k !== 'g' && !t.goal; }).map(taskRow),
+      forward: todays.filter(function (t) { return t.k === 'g' || !!t.goal; }).map(taskRow),
+      hasLife: todays.some(function (t) { return t.k !== 'g' && !t.goal; }), hasForward: todays.some(function (t) { return t.k === 'g' || !!t.goal; }),
+      empty: todays.length === 0, notEmpty: todays.length > 0,
+      hasNext: !!nextSet, next: nextSet ? nextSet.t + ' · ' + WD[wi(nextSet.d)] + (nextSet.time ? ' ' + nextSet.time : '') : ''
+    };
+
+    // ---------- Counts
+    var expected = function (w) {
+      if (S.fresh) { var bs = S.myGoals.filter(function (g) { return g.type === 'Building'; }); return { goals: bs.reduce(function (n, g) { return n + g.count; }, 0), goalCount: bs.length, upkeep: 0 }; }
+      var upkeep = 5 + (w % 2 === 0 ? 1 : 0);
+      for (var i = 0; i < 7; i++) if (dt(w * 7 + i).getUTCDate() === 1) upkeep++;
+      return { goals: 9, goalCount: 3, upkeep: upkeep };
+    };
+    var countsFor = function (w) {
+      var ts = inWeek(w);
+      var setN = ts.filter(function (t) { return t.k === 's'; }).length;
+      if (w <= 0 || (w === 1 && S.planned)) {
+        var gs = ts.filter(function (t) { return t.k === 'g'; });
+        var ids = {}; gs.forEach(function (t) { ids[t.goal] = 1; });
+        return { goals: gs.length, goalCount: Object.keys(ids).length, upkeep: ts.filter(function (t) { return t.k === 'u'; }).length, set: setN };
+      }
+      var e = expected(w); e.set = setN; return e;
+    };
+    var meter = function (c, scale) {
+      return {
+        segG: seg(c.goals, scale, C[0]), segU: seg(c.upkeep, scale, C[1]), segS: seg(c.set, scale, C[2]),
+        meterLabel: 'About ' + (c.goals + c.upkeep + c.set) + ' things, against a typical week of ' + scale
+      };
+    };
+
+    // ---------- Plan next week (any day) and wrap up (separately)
+    var planNext = function () {
+      var nid = self.state.nextId, add = [];
+      var put = function (d, title, k, extra) { add.push(Object.assign({ id: nid++, d: d, w: null, t: title, k: k, done: false, time: '', sub: '', goal: null }, extra || {})); };
+      if (S.fresh) {
+        S.myGoals.filter(function (g) { return g.type === 'Building'; }).forEach(function (g) {
+          for (var q = 0; q < g.count; q++) put(7 + Math.floor(q * 7 / g.count), (g.unit ? g.unit.replace(/s$/, '') : 'Session').replace(/^./, function (c) { return c.toUpperCase(); }), 'g', { goal: 'my:' + g.id });
+        });
+      } else {
+        put(7, 'Laundry', 'u'); put(7, 'Lift: squat day', 'g', { goal: 'lift' });
+        put(8, 'Take out the trash', 'u', { time: 'by 7 a.m.' }); put(8, 'App build 1 h', 'g', { goal: 'app' });
+        put(9, 'Lift: bench day', 'g', { goal: 'lift' }); put(9, 'Run 5k', 'g', { goal: 'run' });
+        put(10, 'Hockey', 'u', { time: 'at 6 p.m.' }); put(10, 'App build 2 h', 'g', { goal: 'app' });
+        put(11, 'Lift: deadlift day', 'g', { goal: 'lift' }); put(11, 'Groceries', 'u');
+        put(12, 'Run 8k', 'g', { goal: 'run' }); put(12, 'App build 2 h', 'g', { goal: 'app' });
+        put(13, 'Meal prep', 'u'); put(13, 'App build 2 h', 'g', { goal: 'app' });
+      }
+      set({ tasks: self.state.tasks.concat(add), nextId: nid, planned: true, plannedOn: WDL[wi(TODAY)] + ', ' + md(TODAY), weekOff: 1, screen: 'week' });
+      showToast('Next week is planned. Its recurring work is on its days.');
+    };
+    var undone = function () { return inWeek(0).filter(function (t) { return !t.done && (t.d === null || t.d <= 6); }); };
+    var wrap = {
+      open: S.wrapOpen,
+      summary: (function () { var ts = inWeek(0).filter(function (t) { return t.d !== null; }), dn = ts.filter(function (t) { return t.done; }).length; return dn + ' of ' + ts.length + ' done this week.'; })(),
+      carry: (function () { var u = undone(), mine = u.filter(function (t) { return t.k === 's' || /trash|rent/i.test(t.t); }).length, lapse = u.length - mine;
+        return (mine ? mine + (mine === 1 ? ' thing you added moves' : ' things you added move') + ' to next week’s bank.' : 'Nothing you added is left.') + (lapse ? ' ' + lapse + (lapse === 1 ? ' session or recurring task' : ' sessions and recurring tasks') + ' just lapse; next week has its own.' : ''); })(),
+      cancel: function () { set({ wrapOpen: false }); },
+      confirm: function () { set({ wrapOpen: false, wrapped: true }); showToast('Wrapped up. In the app, next week becomes this week now.'); }
+    };
+
+    // ---------- Re-plan (on request only): re-spreads what the app placed, from tomorrow (or today) to the week's end
+    var FIXED = /trash|rent|hockey|recycling/i;
+    var replanWeek = function (wk, fromD) {
+      var all = self.state.tasks, lo = Math.max(wk * 7, fromD), hi = wk * 7 + 6;
+      var eligible = function (t) { return t.d !== null && t.d >= lo && t.d <= hi && !t.done && !t.moved && (t.k === 'g' || (t.k === 'u' && !FIXED.test(t.t))); };
+      var load = {}; for (var d = lo; d <= hi; d++) load[d] = 0;
+      all.forEach(function (t) { if (t.d !== null && t.d >= lo && t.d <= hi) load[t.d]++; });
+      var bySrc = {}; all.forEach(function (t) { if (eligible(t)) { var k = t.goal || t.t; (bySrc[k] = bySrc[k] || []).push(t); } });
+      // Least movement: a task keeps its day unless that day already has a task from the same source,
+      // or is at least two fuller than the emptiest day it could go to. Day caps count what stays put.
+      var newDay = {}, moved = 0, used = {};
+      var queue = all.filter(eligible).sort(function (a, b) { return load[b.d] - load[a.d] || a.d - b.d; });
+      queue.forEach(function (t) {
+        load[t.d]--;
+        var k = t.goal || t.t, u = used[k] = used[k] || {}, best = null;
+        for (var d2 = lo; d2 <= hi; d2++) if (!u[d2] && (best === null || load[d2] < load[best])) best = d2;
+        if (best === null) { newDay[t.id] = 'bank'; moved++; return; }
+        var keep = !u[t.d] && load[t.d] <= load[best] + 1;
+        var day = keep ? t.d : best;
+        u[day] = 1; load[day]++; newDay[t.id] = day; if (day !== t.d) moved++;
+      });
+      var next = all.map(function (t) { if (!(t.id in newDay)) return t; return newDay[t.id] === 'bank' ? Object.assign({}, t, { d: null, w: wk }) : Object.assign({}, t, { d: newDay[t.id] }); });
+      return { tasks: next, moved: moved };
+    };
+    var RP = S.rp, rp = { open: !!RP };
+    if (RP) {
+      var rpFrom = RP.wk === 0 ? (RP.today ? TODAY : TODAY + 1) : RP.wk * 7;
+      Object.assign(rp, {
+        title: RP.wk === 0 ? 'Re-plan the rest of this week?' : 'Re-plan next week?',
+        text: 'Places the goal sessions and recurring tasks the app put on ' + (RP.wk === 0 ? 'the days left' : 'next week') + ' again, the same way it plans a week.',
+        canToday: RP.wk === 0,
+        ranges: [[false, 'From tomorrow'], [true, 'Include today']].map(function (x) { return { label: x[1], on: !!RP.today === x[0] ? 'true' : 'false', pick: function () { set({ rp: Object.assign({}, self.state.rp, { today: x[0] }) }); } }; }),
+        cancel: function () { set({ rp: null }); },
+        confirm: function () {
+          var r = replanWeek(RP.wk, rpFrom);
+          set({ rp: null, undo: self.state.tasks, tasks: r.tasks });
+          showToast(r.moved ? 'Re-planned: ' + r.moved + (r.moved === 1 ? ' task' : ' tasks') + ' moved. Tap to undo.' : 'Re-planned. Nothing needed to move.');
+        }
+      });
+    }
+
+    var hasRecurring = !S.fresh || S.myGoals.some(function (g) { return g.type === 'Building'; });
+    var hasAhead = function (wk) { var lo = wk === 0 ? TODAY : wk * 7; return tasks.some(function (t) { return t.d !== null && t.d >= lo && t.d <= wk * 7 + 6 && !t.done && !t.moved && (t.k === 'g' || (t.k === 'u' && !FIXED.test(t.t))); }); };
+    // ---------- Week
+    var w = S.weekOff, wc = countsFor(w), wts = inWeek(w);
+    var prog = function (key, label, target, unit) {
+      var n = wts.filter(function (t) { return t.goal === key && t.done; }).reduce(function (s, t) { return s + (unit ? hours(t) : 1); }, 0);
+      return { label: label, count: n + ' of ' + target + (unit || ''), bar: green(n / target * 100) };
+    };
+    var days = [];
+    for (var i = 0; i < 7; i++) (function (d) {
+      var isToday = d === TODAY, past = d < TODAY;
+      var style = isToday ? 'background: #eef5f1; border-radius: 8px; padding: 0 8px;' : (past ? 'color: #6b706d;' : '');
+      if (w <= 0 || (w === 1 && S.planned)) {
+        var ts = onDay(d), all = ts.length && ts.every(function (t) { return t.done; });
+        var n = function (k) { return ts.filter(function (t) { return t.k === k; }).length; };
+        days.push({
+          name: WD[i], text: (function () { var it = ts.map(function (t) { return t.t; }).concat(MK.filter(function (m) { return m.d === d; }).map(function (m) { return m.t; })); return it.length ? it.join(' · ') : 'Free day'; })(), style: style,
+          status: all ? 'done' : (ts.length >= cap ? 'Full' : ''), hasBar: ts.length > 0,
+          g: seg(n('g'), cap, C[0]), u: seg(n('u'), cap, C[1]), s: seg(n('s'), cap, C[2]),
+          meterLabel: ts.length + ' things, against a full day of ' + cap, open: openDay(d, 'week')
+        });
+      } else {
+        var items = onDay(d).map(function (t) { return t.t + (t.time ? ' ' + t.time : ''); })
+          .concat(fixedOn(d).map(function (f) { return f.title; }))
+          .concat(MK.filter(function (m) { return m.d === d; }).map(function (m) { return m.t; }));
+        days.push({ name: WD[i], text: items.length ? items.join(' · ') : 'Nothing set yet', style: '', status: '', hasBar: false, g: '', u: '', s: '', meterLabel: '', open: openDay(d, 'week') });
+      }
+    })(w * 7 + i);
+    var bankTs = w === 0 ? tasks.filter(function (t) { return t.d === null && t.w === 0 && !t.done; }) : [];
+    var week = Object.assign({
+      title: w === 0 ? 'This week' : w === -1 ? 'Last week' : w === 1 ? 'Next week' : 'Week of ' + md(w * 7),
+      range: range(w), goals: wc.goals, goalCount: wc.goalCount, upkeep: wc.upkeep, set: wc.set,
+      notThis: w !== 0, isFuture: w >= 1, showProgress: w <= 0 && (!S.fresh || S.myGoals.some(function (g) { return g.type === 'Building'; })),
+      progress: (S.fresh ? [] : [prog('lift', 'Lift · Be strong', 3), prog('run', 'Run · Have endurance', 2), prog('app', 'App build · Build the app', 7, ' h')]).concat(S.myGoals.filter(function (g) { return g.type === 'Building'; }).map(function (g) { return prog('my:' + g.id, g.label, g.count); })),
+      pacing: w === 0 ? '2 days left · on pace' : 'How the week went',
+      days: days, showBank: w === 0, bankTitle: 'Bank · ' + bankTs.length + ' not on a day', bank: bankTs.map(function (t) { return { title: t.t, open: taskRow(t).open }; }),
+      prev: function () { if (S.weekOff > -2) set({ weekOff: S.weekOff - 1 }); },
+      next: function () { if (S.weekOff < 12) set({ weekOff: S.weekOff + 1 }); },
+      backToThis: function () { set({ weekOff: 0 }); },
+      showPlanLink: w === 0 && !S.wrapped && hasRecurring, planLinkText: S.planned ? 'Next week ›' : 'Plan next week ›',
+      planLinkAct: S.planned ? function () { set({ weekOff: 1 }); } : planNext,
+      showFutureNote: w >= 1 && !(w === 1 && S.planned), canPlanHere: w === 1 && !S.planned && hasRecurring,
+      futureNote: w === 1 ? 'Only what’s set to a day shows here so far. Plan it whenever you like, today included; if you don’t, it’s planned when the week starts.' : 'Only what’s set to a day shows here. Recurring work is placed when you plan this week, or when it starts.',
+      plan: planNext,
+      showPlannedNote: w === 1 && S.planned, plannedNote: 'Planned ' + S.plannedOn + '. Move anything you like. Anything you added that’s still undone this week joins the bank when the week turns.',
+      isExpected: w >= 1 && !(w === 1 && S.planned), hasCounts: !(S.fresh && wc.goals + wc.upkeep + wc.set === 0),
+      showReplan: ((w === 0 && !S.wrapped) || (w === 1 && S.planned)) && hasAhead(w), replanText: w === 0 ? 'Re-plan the rest of this week' : 'Re-plan next week',
+      openReplan: function () { set({ rp: { wk: S.weekOff, today: false } }); },
+      showWrap: w === 0 && S.planned && !S.wrapped, openWrap: function () { set({ wrapOpen: true }); }
+    }, meter(wc, 25));
+
+    // ---------- Day
+    var d = S.day, dts = onDay(d).slice().sort(sortT), future = d > 6;
+    var dDone = dts.filter(function (t) { return t.done; }).length;
+    var day = {
+      backLabel: S.dayFrom === 'coming' ? '‹ Coming up' : '‹ Week',
+      back: function () { set({ screen: S.dayFrom === 'coming' ? 'coming' : 'week' }); },
+      title: d === TODAY ? 'Today · ' + WDL[wi(d)] : WDL[wi(d)] + ' · ' + md(d),
+      doneText: !future && dts.length ? dDone + ' of ' + dts.length + ' done' : '',
+      hasNote: d < TODAY || future,
+      note: d < TODAY ? 'This day has passed. You can still tick off what you did.' : (weekOf(d) === 1 && S.planned) ? 'Next week is planned. Move anything you like.' : weekOf(d) === 1 ? 'Only what’s set so far. Recurring work is placed when you plan next week, or when it starts.' : 'Only what’s set so far. Recurring work is placed when you plan that week, or when it starts.',
+      tasks: dts.map(taskRow),
+      fixed: future && !(weekOf(d) === 1 && S.planned) ? fixedOn(d) : [],
+      marks: MK.filter(function (m) { return m.d === d; }).map(function (m) { return { title: m.t, sub: m.sub, open: openGoal(m.goal, 'day') }; }),
+      empty: future && !dts.length && !fixedOn(d).length && !MK.some(function (m) { return m.d === d; }),
+      seeWeek: function () { set({ screen: 'week', weekOff: weekOf(d) }); }
+    };
+
+    // ---------- Coming up
+    var weeks = [];
+    for (var k = 1; k <= 12; k++) (function (wk) {
+      var c = countsFor(wk), open = !!S.open[wk];
+      var items = tasks.filter(function (t) { return t.k === 's' && t.d !== null && weekOf(t.d) === wk; })
+        .map(function (t) { return { d: t.d, title: t.t, kind: t.step ? 'Step · ' + goName(t.goal)[0] : (t.time || t.sub || 'Set to this day'), mark: false }; })
+        .concat(MK.filter(function (m) { return weekOf(m.d) === wk; }).map(function (m) { return { d: m.d, title: m.t, kind: m.sub + ' · opens the goal', mark: true, goal: m.goal }; }))
+        .sort(function (a, b) { return a.d - b.d; });
+      var checks = items.filter(function (x) { return x.mark && !/deadline/.test(x.kind); }).length;
+      var dls = items.filter(function (x) { return x.mark && /deadline/.test(x.kind); }).length;
+      var parts = [];
+      if (checks) parts.push(checks + (checks === 1 ? ' check-in' : ' check-ins'));
+      if (dls) parts.push(dls + (dls === 1 ? ' deadline' : ' deadlines'));
+      var markText = parts.join(' · ');
+      weeks.push(Object.assign({
+        title: range(wk), goals: c.goals, goalCount: c.goalCount, upkeep: c.upkeep, set: c.set,
+        markText: markText, markStyle: markText ? 'font-size: 13px; color: #3d423f; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis' : 'display: none',
+        open: open, expanded: open ? 'true' : 'false', chevron: open ? '▾' : '▸', empty: items.length === 0,
+        toggle: function () { var o = Object.assign({}, self.state.open); o[wk] = !o[wk]; set({ open: o }); },
+        seeWeek: function () { set({ screen: 'week', weekOff: wk }); },
+        items: items.map(function (it, i2, arr) {
+          var prev = i2 > 0 && arr[i2 - 1].d === it.d, nxt = i2 < arr.length - 1 && arr[i2 + 1].d === it.d;
+          return {
+            dateText: prev ? '' : WD[wi(it.d)] + ' ' + dt(it.d).getUTCDate(), title: it.title, kind: it.kind,
+            dot: 'display: block; width: 8px; height: 8px; border-radius: 50%; box-sizing: border-box; margin-top: 8px; ' + (it.mark ? 'border: 1.5px solid ' + C[1] : 'background: ' + C[2]),
+            rowStyle: 'display: grid; grid-template-columns: 62px 10px minmax(0, 1fr) 16px; gap: 8px; align-items: start; width: 100%; border: none; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; padding: ' + (prev ? '2px' : '8px') + ' 0 ' + (nxt ? '2px' : '8px') + '; border-bottom: ' + (nxt ? 'none' : '1px solid #eeefee'),
+            open: it.mark ? openGoal(it.goal, 'coming') : openDay(it.d, 'coming')
+          };
+        })
+      }, meter(c, 25)));
+    })(k);
+    var coming = { weeks: weeks, backLabel: S.comingFrom === 'today' ? '‹ Today' : '‹ Week', back: function () { set({ screen: S.comingFrom === 'today' ? 'today' : 'week' }); } };
+
+    // ---------- Aspirations
+    var w0 = inWeek(0);
+    var doneOf = function (key, byHours) { return w0.filter(function (t) { return t.goal === key && t.done; }).reduce(function (s, t) { return s + (byHours ? hours(t) : 1); }, 0); };
+    var skiSteps = tasks.filter(function (t) { return t.goal === 'ski' && t.step; });
+    var GOALS = {
+      strong: { label: 'Be strong', line: 'Bench 175, squat 350, deadlift 400', asp: 'fit', type: 'Building', progress: 'Milestone 1 of 6', started: 'Bench 145, squat 275, deadlift 315', target: '3 lifting sessions', next: 'Wk 8 · Nov 9 (not yet)',
+        ms: [['Start · Sep 14', 'Bench 145, squat 275, deadlift 315', 'start'], ['Wk 4 · Oct 12', 'Bench 150, squat 285, deadlift 325', 'hit'], ['Wk 8 · Nov 9', 'Bench 155, squat 300, deadlift 345', 'notYet'], ['Wk 12 · Dec 7', 'Bench 160, squat 315, deadlift 360', 'up'], ['Wk 16 · Jan 9', 'Bench 165, squat 325, deadlift 375', 'up'], ['Wk 20 · Feb 1', 'Bench 170, squat 340, deadlift 390', 'up'], ['Goal · Mar 1', 'Bench 175, squat 350, deadlift 400', 'goal']] },
+      endure: { label: 'Have endurance', line: 'Run 10k in under 50 minutes', asp: 'fit', type: 'Building', progress: 'Milestone 2 of 4', started: '10k in 58 minutes', target: '2 runs', next: 'Sun, Nov 29',
+        ms: [['Start · Sep 7', '10k in 58 minutes', 'start'], ['Oct 4', '10k in 56 minutes', 'hit'], ['Nov 1', '10k in 54 minutes', 'hit'], ['Nov 29', '10k in 52 minutes', 'next'], ['Goal · Feb 3', '10k in under 50 minutes', 'goal']] },
+      look: { label: 'Look good', line: 'Body fat at 15%', asp: 'fit', type: 'Building', progress: 'Milestone 0 of 3', started: '21%', target: 'No weekly target yet', next: 'Thu, Dec 3',
+        ms: [['Start · Nov 2', '21%', 'start'], ['Dec 3', '19%', 'next'], ['Jan 14', '17%', 'up'], ['Goal', '15%', 'goal']] },
+      app: { label: 'Build the app', line: 'Use it daily for a month', asp: 'builder', type: 'Building', progress: 'Milestone 2 of 5', started: 'An idea', target: '7 hours a week', next: 'Dec 15',
+        ms: [['Start · Oct 1', 'An idea', 'start'], ['Oct 20', 'Problem and concept written', 'hit'], ['Nov 9', 'Core flows designed', 'hit'], ['Dec 15', 'Prototype in daily use', 'next'], ['Jan 31', 'Solid enough to rely on', 'up'], ['Goal · Mar 1', 'Use it daily for a month', 'goal']] },
+      ski: { label: 'Plan the ski trip', line: 'Booked and packed', asp: 'fit', type: 'One-off', progress: skiSteps.filter(function (t) { return t.done; }).length + ' of ' + skiSteps.length + ' steps', started: '', target: '', next: '', deadline: 'Jan 22', ms: [] }
+    };
+    var gOf = function (id) { return Object.assign({}, GOALS[id], S.gx[id] || {}); };
+    var goalsOf = function (aid) { return ['strong', 'endure', 'look', 'ski', 'app'].filter(function (g) { return gOf(g).asp === aid; }); };
+    var ASP = {
+      fit: { name: 'Be fit', why: 'So I can keep skiing, biking and playing hockey at a high level for decades.', short: 'Ski, bike and play hockey at a high level for decades', goals: ['strong', 'endure', 'look', 'ski'],
+        recurring: [{ name: 'Stretch', rule: '3 times a week' }, { name: 'Hockey', rule: 'Every Thursday' }], n: doneOf('lift') + doneOf('run'), of: 5, unit: '' },
+      builder: { name: 'Be a builder', why: 'See problems and build solutions.', short: 'See problems and build solutions', goals: ['app'], recurring: [], n: doneOf('app', true), of: 7, unit: ' hours' }
+    };
+    var myGoalsFor = function (aid) { return S.myGoals.filter(function (g) { return g.aspId === aid; }).map(function (g) { return { label: g.label, progress: g.type === 'One-off' ? 'No steps yet' : 'No milestones yet', open: function () { showToast('A new goal’s page looks like the others.'); } }; }); };
+    var asps = (S.fresh ? [] : S.aspOrder).map(function (id) {
+      var a = ASP[id];
+      return {
+        name: a.name, why: a.short, bar: green(a.n / a.of * 100), week: a.n + ' of ' + a.of + a.unit + ' this week',
+        open: function () { set({ screen: 'asp', aspId: id }); },
+        goals: goalsOf(id).map(function (g) { return { label: gOf(g).label, progress: gOf(g).progress, open: openGoal(g, 'asps') }; }).concat(myGoalsFor(id)),
+        recurring: a.recurring.length ? a.recurring.length + ' recurring: ' + a.recurring.map(function (r) { return r.name; }).join(', ') : 'No recurring items'
+      };
+    });
+    asps = asps.concat(S.myAsps.map(function (a) {
+      return { name: a.name, why: a.why, bar: green(0), week: '', open: function () { showToast('An aspiration’s page looks like the others.'); }, goals: myGoalsFor(a.id), recurring: 'No recurring items' };
+    }));
+    var A = ASP[S.aspId], pos = S.aspOrder.indexOf(S.aspId), nA = S.aspOrder.length;
+    var move = function (dir) { return function () { var o = S.aspOrder.slice(), j = pos + dir; if (j < 0 || j >= nA) return; o[pos] = o[j]; o[j] = S.aspId; set({ aspOrder: o }); }; };
+    var arrow = function (on) { return 'width: 44px; height: 44px; border-radius: 10px; font: inherit; font-size: 18px; cursor: pointer; ' + (on ? 'border: 1px solid #cfd2cf; background: #fff; color: #2f6f4f' : 'border: 1px solid #e3e4e3; background: #f6f7f6; color: #b4b8b5'); };
+    var asp = {
+      name: A.name, why: A.why, bar: green(A.n / A.of * 100), week: A.n + ' of ' + A.of + A.unit,
+      goals: goalsOf(S.aspId).map(function (g) { return { label: gOf(g).label, progress: gOf(g).progress, line: gOf(g).line, open: openGoal(g, 'asp') }; }),
+      recurring: A.recurring.length ? A.recurring : [{ name: 'No recurring items', rule: '' }],
+      priority: ['1st', '2nd', '3rd'][pos] + ' of ' + nA + ' aspirations', up: move(-1), down: move(1), upStyle: arrow(pos > 0), downStyle: arrow(pos < nA - 1)
+    };
+
+    // ---------- Goal detail (condensed timeline past four milestones)
+    var G = gOf(S.goalId), oneOff = G.type === 'One-off';
+    var dots = { start: 'width: 12px; height: 12px; border-radius: 50%; background: #2f6f4f', hit: 'width: 18px; height: 18px; border-radius: 50%; background: #2f6f4f', notYet: 'width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 2px solid #8a5a12', next: 'width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; background: #d6e9de; border: 3px solid #2f6f4f', up: 'width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 2px solid #b4b8b5', goal: 'width: 20px; height: 20px; box-sizing: border-box; border-radius: 4px; transform: rotate(45deg); border: 2px solid #1f2421', fold: 'width: 6px; height: 6px; border-radius: 50%; background: #b4b8b5; box-shadow: 0 -9px 0 #b4b8b5, 0 9px 0 #b4b8b5' };
+    var stTxt = { start: 'Baseline', hit: 'Hit', notYet: 'Not yet', next: 'Next', up: '', goal: 'Goal' };
+    var stSty = { hit: 'font-size: 13px; font-weight: 600; color: #2f6f4f', notYet: 'font-size: 13px; font-weight: 600; color: #8a5a12', next: 'font-size: 12px; font-weight: 600; color: #1f4f37; background: #d6e9de; border-radius: 999px; padding: 0 8px' };
+    var nextOf = function (arr) { for (var i = 0; i < arr.length; i++) if (['start', 'hit'].indexOf(arr[i][2]) < 0) return i; return arr.length - 1; };
+    var nextIdx = nextOf(G.ms);
+    var mk = function (m, idx, last) {
+      var isNx = idx === nextIdx && m[2] !== 'goal';
+      return { isRow: true, isFold: false, when: m[0], line: m[1], open: openMs(idx), status: isNx ? (m[2] === 'notYet' ? 'Not yet · Next' : 'Next') : stTxt[m[2]], statusStyle: isNx ? stSty.next : (stSty[m[2]] || 'font-size: 13px; color: #5f6461'), dot: isNx ? dots.next : dots[m[2]],
+        whenStyle: isNx ? 'font-weight: 600; color: #1f2421' : '',
+        rail: last ? 'flex: 1; width: 2px' : 'flex: 1; width: 2px; min-height: 14px; background: ' + (m[2] === 'hit' || m[2] === 'start' ? '#2f6f4f' : '#dfe1df'),
+        card: 'display: flex; flex-direction: column; width: 100%; border: none; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; padding: 0 0 16px;' + (isNx ? ' background: #f1f7f3; border-radius: 10px; padding: 8px 10px; margin: -6px 0 10px -4px;' : '') };
+    };
+    var fold = function (text, doneRail) { return { isRow: false, isFold: true, text: text, dot: dots.fold, rail: 'flex: 1; width: 2px; min-height: 12px; background: ' + (doneRail ? '#2f6f4f' : '#dfe1df') }; };
+
+    // ---------- Editing a goal and its milestones
+    var MONI = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+    var whenIso = function (str) { var m = /(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d+)/.exec(str || ''); if (!m) return ''; var mo = MONI[m[1]], y = mo >= 8 ? 2026 : 2027; return new Date(Date.UTC(y, mo, +m[2])).toISOString().slice(0, 10); };
+    var isoLabel = function (v) { return v ? md(fromIso(v)) : ''; };
+    var normMs = function (arr, isOne) {
+      var seen = false;
+      return arr.map(function (m, i) {
+        var st = m[2];
+        if (st === 'notYet') seen = true;
+        if (st === 'next' || st === 'up') { st = seen ? 'up' : 'next'; seen = true; }
+        return [isOne ? (st === 'goal' ? 'Step ' + (i + 1) : 'Step ' + (i + 1)) : m[0], m[1], st];
+      });
+    };
+    // A timeline: dated milestones in date order; undated ones keep the place the person gave them.
+    var byDate = function (arr) {
+      var first = arr[0] && arr[0][2] === 'start' ? 1 : 0, last = arr[arr.length - 1] && arr[arr.length - 1][2] === 'goal' ? arr.length - 1 : arr.length;
+      var mid = arr.slice(first, last), dated = mid.filter(function (m) { return whenIso(m[0]); }).sort(function (a, b) { return whenIso(a[0]) < whenIso(b[0]) ? -1 : 1; });
+      var k = 0, sorted = mid.map(function (m) { return whenIso(m[0]) ? dated[k++] : m; });
+      return arr.slice(0, first).concat(sorted, arr.slice(last));
+    };
+    var saveMs = function (gid, arr) { var gx = Object.assign({}, self.state.gx); gx[gid] = Object.assign({}, gx[gid] || {}, { ms: arr }); return gx; };
+    var ORD = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th'];
+    var openMs = function (idx) {
+      return function () {
+        var g = gOf(S.goalId), m = g.ms[idx];
+        if (m[2] === 'start' || m[2] === 'goal' && g.type !== 'One-off') { openGoalEdit(); return; }
+        set({ me: { idx: idx, pos: idx, line: m[1], date: whenIso(m[0]) } });
+      };
+    };
+    var openGoalEdit = function () {
+      var g = gOf(S.goalId), last = g.ms[g.ms.length - 1];
+      set({ ge: { label: g.label, line: g.line, asp: g.asp, started: g.started, deadline: g.type === 'One-off' ? whenIso(g.deadline) : last && last[2] === 'goal' ? whenIso(last[0]) : '' } });
+    };
+    var ms = G.ms, condense = ms.length - 1 > 4 && !S.showAll, rows;
+    if (!condense) rows = ms.map(function (m, i3) { return mk(m, i3, i3 === ms.length - 1); });
+    else {
+      var keep = {}, lastPast = -1, nextI = -1;
+      ms.forEach(function (m, i3) { if (m[2] === 'hit' || m[2] === 'notYet') lastPast = i3; if (m[2] === 'notYet') keep[i3] = 1; }); nextI = nextIdx;
+      keep[lastPast] = 1; keep[nextI] = 1; keep[ms.length - 1] = 1;
+      rows = []; var run = [];
+      var flush = function (i3) { if (!run.length) return; var past = run.every(function (j) { return ms[j][2] === 'start' || ms[j][2] === 'hit'; }); rows.push(fold(past ? (run.length === 1 ? 'Start' : 'Start and ' + (run.length - 1) + ' hit') : run.length + ' more: ' + run.map(function (j) { return ms[j][0].split(' · ')[0]; }).join(', '), past)); run = []; };
+      ms.forEach(function (m, i3) { if (keep[i3]) { flush(i3); rows.push(mk(m, i3, i3 === ms.length - 1)); } else run.push(i3); });
+    }
+    var hitN = ms.filter(function (m) { return m[2] === 'hit'; }).length;
+    var goal = {
+      label: G.label, line: G.line, type: G.type, asp: ASP[G.asp].name, started: G.started, target: G.target, next: G.next,
+      timelineTitle: G.type === 'One-off' ? 'Steps' : 'Milestones', hitText: hitN + ' of ' + (ms.length - (G.type === 'One-off' ? 0 : 1)) + (G.type === 'One-off' ? ' done' : ' hit'),
+      rows: rows, canToggle: ms.length - 1 > 4, toggleText: S.showAll ? 'Show less' : 'Show all ' + (ms.length - 1),
+      toggleAll: function () { set({ showAll: !S.showAll }); }, expand: function () { set({ showAll: true }); },
+      backLabel: S.goalFrom === 'asp' ? '‹ ' + ASP[G.asp].name : S.goalFrom === 'coming' ? '‹ Coming up' : S.goalFrom === 'day' ? '‹ Back' : '‹ Aspirations',
+      back: function () { set({ screen: S.goalFrom === 'day' ? 'day' : S.goalFrom }); },
+      openAsp: function () { set({ screen: 'asp', aspId: G.asp }); },
+      isOneOff: oneOff, notOneOff: !oneOff,
+      steps: tasks.filter(function (t) { return t.goal === S.goalId && t.step; }).sort(function (a, b) { return a.ord - b.ord; }).map(function (t) {
+        var r = taskRow(t); r.sub = t.done ? 'Done' : t.d !== null ? WD[wi(t.d)] + ', ' + md(t.d) + (t.time ? ' ' + t.time : '') : t.w === 0 ? 'In this week’s bank' : 'Not in a week yet'; return r; }),
+      stepsText: (function () { var st = tasks.filter(function (t) { return t.goal === S.goalId && t.step; }); return st.length ? st.filter(function (t) { return t.done; }).length + ' of ' + st.length + ' done' : 'No steps yet'; })(),
+      deadlineText: G.deadline ? 'Deadline: ' + G.deadline + (/Jan|Feb|Mar|Apr|May|Jun|Jul|Aug/.test(G.deadline) ? ', 2027' : '') : 'No deadline',
+      addStep: function () { set({ add: Object.assign({}, blankAdd, { tab: 'Task', goal: GKEY[S.goalId] || S.goalId, when: 'later', step: true }) }); },
+      showAsp: S.goalFrom !== 'asp', edit: openGoalEdit, addText: oneOff ? '+ Add step' : '+ Add milestone',
+      addMs: function () { var n = G.ms.length, last = G.ms[n - 1]; var at = !oneOff && last && last[2] === 'goal' ? n - 1 : n; set({ me: { idx: -1, pos: at, line: '', date: '' } }); }
+    };
+
+    // Edit goal sheet
+    var GE = S.ge, ge = { open: !!GE };
+    if (GE) {
+      var upG = function (o) { set({ ge: Object.assign({}, self.state.ge, o) }); };
+      Object.assign(ge, {
+        label: GE.label, line: GE.line, asp: GE.asp, started: GE.started, deadline: GE.deadline, hasStart: !oneOff,
+        lineLabel: oneOff ? 'Done when' : 'How you’ll know you’ve got there',
+        typeNote: G.type + ' goal. To change the type, end this goal and start a new one; its history stays.',
+        setLabel: function (e) { upG({ label: e.target.value }); }, setLine: function (e) { upG({ line: e.target.value }); },
+        setAsp: function (e) { upG({ asp: e.target.value }); }, setStarted: function (e) { upG({ started: e.target.value }); },
+        setDeadline: function (e) { upG({ deadline: e.target.value }); },
+        close: function () { set({ ge: null }); },
+        save: function () {
+          var a = self.state.ge, g = gOf(S.goalId), arr = g.ms.slice();
+          var n = arr.length - 1;
+          if (!oneOff && arr[n] && arr[n][2] === 'goal') arr[n] = [a.deadline ? 'Goal · ' + isoLabel(a.deadline) : 'Goal', a.line, 'goal'];
+          if (!oneOff && arr[0] && arr[0][2] === 'start') arr[0] = [arr[0][0], a.started, 'start'];
+          var gx = Object.assign({}, self.state.gx);
+          gx[S.goalId] = Object.assign({}, gx[S.goalId] || {}, { label: a.label.trim() || g.label, line: a.line, asp: a.asp, started: a.started, ms: arr }, oneOff ? { deadline: isoLabel(a.deadline) } : {});
+          set({ ge: null, gx: gx }); showToast(a.asp !== g.asp ? 'Saved. It now sits under ' + ASP[a.asp].name + '.' : 'Saved.');
+        }
+      });
+    }
+
+    // Milestone / step sheet
+    var ME = S.me, me = { open: !!ME };
+    if (ME) {
+      var upM = function (o) { set({ me: Object.assign({}, self.state.me, o) }); };
+      var isNew = ME.idx < 0, cur = isNew ? null : G.ms[ME.idx], st = cur ? cur[2] : 'up';
+      var lo = !oneOff && G.ms[0] && G.ms[0][2] === 'start' ? 1 : 0;
+      var hi = !oneOff && G.ms[G.ms.length - 1][2] === 'goal' ? G.ms.length - 2 : G.ms.length - 1;
+      if (isNew) hi = hi + 1;
+      var word = oneOff ? 'Step' : 'Milestone';
+      Object.assign(me, {
+        heading: isNew ? 'New ' + word.toLowerCase() : word + ' ' + ME.pos + ' of ' + (G.ms.length - 1),
+        hasStatus: !isNew && (st === 'hit' || st === 'notYet'), statusText: st === 'hit' ? (oneOff ? 'Done' : 'Hit') : 'Not yet at the last check-in. It stays Next until it’s hit.',
+        canCheckIn: !isNew && ME.idx === nextIdx, checkText: oneOff ? 'Mark done' : 'Check in',
+        checkIn: function () { set({ me: null }); showToast(oneOff ? 'Marking a step done works as it does in the app.' : 'Check in opens here: Hit it, or Not yet.'); },
+        lineLabel: oneOff ? 'Step' : 'Measurable line', line: ME.line, date: ME.date,
+        setLine: function (e) { upM({ line: e.target.value }); }, setDate: function (e) { upM({ date: e.target.value }); },
+        hasHint: !oneOff, hint: ME.date ? 'Milestones run in date order.' : 'No date: choose where it sits on the timeline.',
+        canMove: hi > lo && (oneOff || !ME.date), posText: ORD[ME.pos - lo] + ' of ' + (hi - lo + 1),
+        up: function () { if (self.state.me.pos > lo) upM({ pos: self.state.me.pos - 1 }); },
+        down: function () { if (self.state.me.pos < hi) upM({ pos: self.state.me.pos + 1 }); },
+        upStyle: arrow(ME.pos > lo), downStyle: arrow(ME.pos < hi),
+        canDelete: !isNew, delText: 'Delete ' + word.toLowerCase(),
+        del: function () { var arr = G.ms.filter(function (x, i) { return i !== ME.idx; }); set({ me: null, gx: saveMs(S.goalId, normMs(arr, oneOff)) }); showToast(word + ' deleted.'); },
+        cantSave: !ME.line.trim(),
+        close: function () { set({ me: null }); },
+        save: function () {
+          var a = self.state.me, arr = G.ms.slice(), item = [oneOff ? '' : (a.date ? isoLabel(a.date) : 'No date'), a.line.trim(), st];
+          if (a.idx >= 0) arr.splice(a.idx, 1);
+          arr.splice(a.pos, 0, item);
+          if (!oneOff) arr = byDate(arr);
+          set({ me: null, gx: saveMs(S.goalId, normMs(arr, oneOff)) }); showToast(isNew ? word + ' added.' : 'Saved.');
+        }
+      });
+    }
+
+
+    // ---------- Task sheet: one sheet for every task, opened by tapping its name
+    var TS = S.ts, ts = { open: !!TS };
+    var tsT = TS ? tasks.filter(function (x) { return x.id === TS.id; })[0] : null;
+    if (TS && tsT) {
+      var tk = tsT.k, isPast = tsT.d !== null && tsT.d < TODAY, canChk = tsT.d !== null && tsT.d <= TODAY;
+      var gName = tsT.goal ? goName(tsT.goal)[0] : '';
+      var upd = function (o) { set({ ts: Object.assign({}, self.state.ts, o) }); };
+      var patchTask = function (id, o) { return self.state.tasks.map(function (x) { return x.id === id ? Object.assign({}, x, o) : x; }); };
+      var bankOthers = tasks.filter(function (x) { return x.d === null && x.w === 0 && !x.done && x.id !== tsT.id; });
+      var inThisWeek = tsT.d !== null && tsT.d >= TODAY && weekOf(tsT.d) === 0;
+      var isFixed = tk === 'u' && FIXED.test(tsT.t);
+      var ORD2 = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th'];
+      var stepSibs = tsT.step ? tasks.filter(function (x) { return x.goal === tsT.goal && x.step; }) : [];
+      var moveStep = function (dir) {
+        var o = tsT.ord, n2 = o + dir; if (n2 < 1 || n2 > stepSibs.length) return;
+        set({ tasks: self.state.tasks.map(function (x) { if (x.goal === tsT.goal && x.step) { if (x.ord === o) return Object.assign({}, x, { ord: n2 }); if (x.ord === n2) return Object.assign({}, x, { ord: o }); } return x; }) });
+      };
+      if (tsT.step) canChk = tsT.d === null || tsT.d <= TODAY;
+      Object.assign(ts, {
+        kindLabel: tsT.step ? 'Step ' + tsT.ord + ' of ' + stepSibs.length : tk === 'g' ? 'Goal session' : tk === 'u' ? (isFixed ? 'Keep life running · fixed day' : 'Keep life running') : 'Added by you',
+        isStep: !!tsT.step, posText: ORD2[tsT.ord - 1] + ' of ' + stepSibs.length,
+        up: function () { moveStep(-1); }, down: function () { moveStep(1); },
+        upStyle: arrow(tsT.ord > 1), downStyle: arrow(tsT.ord < stepSibs.length),
+        isFixed: isFixed, fixedNote: isFixed ? 'Moves this week only; it stays on ' + WDL[wi(tsT.d)] + 's.' : '',
+        dmin: iso(isFixed ? Math.max(TODAY, weekOf(tsT.d) * 7) : TODAY), dmax: isFixed ? iso(weekOf(tsT.d) * 7 + 6) : '2027-02-14',
+        title: TS.title, setTitle: function (e) { upd({ title: e.target.value }); },
+        pressed: tsT.done ? 'true' : 'false', cantCheck: !canChk, checkLabel: (tsT.done ? 'Mark not done' : 'Mark done'),
+        circle: 'width: 26px; height: 26px; box-sizing: border-box; border-radius: 50%; flex: none; ' + (tsT.done ? 'background: #2f6f4f' : canChk ? 'border: 2px solid #8d918e' : 'border: 2px dashed #c9ccc9'),
+        toggleDone: function () { if (!canChk) return; set({ tasks: patchTask(tsT.id, { done: !tsT.done }) }); },
+        hasGoal: tk === 'g' || !!tsT.step, plainOrigin: tk !== 'g' && !tsT.step && !!tsT.sub && !/Due/.test(tsT.sub),
+        origin: tsT.step ? gName : tk === 'g' ? 'From ' + gName + '’s weekly target' : tsT.sub,
+        openGoal: function () { if (!GID[tsT.goal]) { set({ ts: null }); showToast('A new goal’s page looks like the others.'); return; } set({ ts: null, screen: 'goal', goalId: GID[tsT.goal], goalFrom: 'asps', showAll: false }); },
+        isPast: isPast, canPlace: !isPast, showActions: !isPast && !TS.swapping,
+        onDay: TS.when === 'day', date: TS.date, time: TS.time,
+        whens: (isFixed ? [['day', 'On a day']] : tsT.step ? [['day', 'On a day'], ['bank', 'In the bank'], ['later', 'Later']] : [['day', 'On a day'], ['bank', 'In the bank']]).map(function (x) { return { label: x[1], on: TS.when === x[0] ? 'true' : 'false', pick: function () { upd({ when: x[0] }); } }; }),
+        setDate: function (e) { upd({ date: e.target.value }); },
+        setTime: function (e) { upd({ time: e.target.value }); },
+        canSwap: inThisWeek && !isFixed && bankOthers.length > 0, swapping: TS.swapping,
+        startSwap: function () { upd({ swapping: true }); },
+        bank: bankOthers.map(function (b) { return { title: b.t, pick: function () {
+          set({ ts: null, tasks: self.state.tasks.map(function (x) {
+            if (x.id === b.id) return Object.assign({}, x, { d: tsT.d, w: null, time: tsT.time });
+            if (x.id === tsT.id) return Object.assign({}, x, { d: null, w: 0, time: '' });
+            return x; }) });
+          showToast('Swapped: ' + b.t + ' is on ' + WD[wi(tsT.d)] + '. ' + tsT.t + ' is back in the bank.'); } }; }),
+        removeLabel: tk === 's' ? 'Not doing it' : 'Not this time',
+        remove: function () { set({ ts: null, tasks: self.state.tasks.filter(function (x) { return x.id !== tsT.id; }) }); showToast(tk === 's' ? 'Removed. It stays in your history.' : 'Not this time. It stays in your history.'); },
+        canDelete: tk === 's',
+        del: function () { set({ ts: null, tasks: self.state.tasks.filter(function (x) { return x.id !== tsT.id; }) }); showToast('Deleted.'); },
+        close: function () { set({ ts: null }); },
+        save: function () {
+          var a = self.state.ts, o = { t: a.title.trim() || tsT.t }, msg = 'Saved.';
+          if (!isPast) {
+            if (a.when === 'bank') { o.d = null; o.w = 0; o.time = ''; if (tsT.d !== null) msg = 'Back in the bank.'; }
+            else if (a.when === 'later') { o.d = null; o.w = null; o.time = ''; msg = 'It waits on the goal for now.'; }
+            else {
+              var dd = Math.max(TODAY, fromIso(a.date)); if (isFixed) dd = Math.min(dd, weekOf(tsT.d) * 7 + 6); o.d = dd; o.w = null; o.time = a.time;
+              if (dd !== tsT.d) o.moved = true;
+              if (dd !== tsT.d) msg = dd === TODAY ? 'Moved to today.' : 'Moved to ' + WD[wi(dd)] + ', ' + md(dd) + '.';
+            }
+          }
+          set({ ts: null, tasks: patchTask(tsT.id, o) }); showToast(msg);
+        }
+      });
+    } else ts.open = false;
+
+    // ---------- Settings
+    var settings = {
+      cap: cap, autoPlan: S.autoPlan, setAutoPlan: function (e) { set({ autoPlan: e.target.value }); },
+      intensities: [['easing', 'Easing off'], ['normal', 'Normal'], ['hard', 'Going hard']].map(function (x) { return { label: x[1], on: S.intensity === x[0] ? 'true' : 'false', pick: function () { set({ intensity: x[0] }); } }; })
+    };
+
+    // ---------- Add sheet: opens on what the page implies; one time control; goal forms per type
+    var A2 = S.add;
+    var add = { open: !!A2 };
+    var upA = function (o) { set({ add: Object.assign({}, self.state.add, o) }); };
+    var allAsps = (S.fresh ? [] : [['fit', 'Be fit'], ['builder', 'Be a builder']]).concat(S.myAsps.map(function (a) { return [a.id, a.name]; }));
+    var allGoals = (S.fresh ? [] : [['lift', 'Be strong'], ['run', 'Have endurance'], ['look', 'Look good'], ['ski', 'Plan the ski trip'], ['app', 'Build the app']]).concat(S.myGoals.map(function (g) { return ['my:' + g.id, g.label]; }));
+    var TYPES = {
+      Building: { desc: 'Get better at something, week by week: lift more, run faster, save more.', ph: { goal: 'Run 10k in under 50 minutes', line: 'A 10k in under 50:00', now: '10k in 58 minutes', unit: 'runs' }, lineLabel: 'How you’ll know you’ve got there', nowLabel: 'Where are you now? (optional)' },
+      Quitting: { desc: 'Stop a habit and keep it stopped.', ph: { goal: 'No phone in bed', line: 'A month of nights without it', now: 'Most nights', unit: '' }, lineLabel: 'How you’ll know you’ve got there', nowLabel: 'How often now? (optional)' },
+      'One-off': { desc: 'Finish something once: a trip, a project, a move.', ph: { goal: 'Family trip to Yellowstone', line: 'Home, with the photos', now: '', unit: '' }, lineLabel: 'Done when', nowLabel: '' }
+    };
+    if (A2) {
+      var T = TYPES[A2.gtype] || TYPES.Building;
+      var unitOne = function (u) { u = (u || '').trim(); if (!u) return 'Session'; if (/s$/.test(u) && !/ss$/.test(u)) u = u.slice(0, -1); return u.charAt(0).toUpperCase() + u.slice(1); };
+      Object.assign(add, {
+        tabs: ['Task', 'Goal', 'Aspiration', 'Recurring'].map(function (t) { return { label: t, on: A2.tab === t ? 'true' : 'false', pick: function () { upA({ tab: t, savedAsp: null }); } }; }),
+        isTask: A2.tab === 'Task', isGoal: A2.tab === 'Goal', isRecurring: A2.tab === 'Recurring',
+        aspForm: A2.tab === 'Aspiration' && !A2.savedAsp, aspSaved: A2.tab === 'Aspiration' && !!A2.savedAsp,
+        close: function () { set({ add: null }); },
+        // task
+        title: A2.title, date: A2.date, time: A2.time, due: A2.due, onDay: A2.when === 'day', showTime: A2.when !== 'bank' && A2.when !== 'later', showDue: A2.when === 'bank',
+        whenNote: A2.when === 'later' ? 'It waits on the goal until you put it in a week or on a day.' : A2.when === 'bank' ? 'It waits in this week’s bank until you put it on a day.' : A2.when === 'day' ? 'It stays on that day, and the rest of the day is planned around it.' : 'It goes on today’s list.',
+        disabled: !A2.title.trim(),
+        heading: A2.step ? 'Add step' : 'Add', showTabs: !A2.step, isStepMode: !!A2.step, showGoalChips: !A2.step, stepGoal: A2.step ? goName(A2.goal)[0] : '',
+        whens: [['today', 'On today'], ['bank', 'In the bank'], ['day', 'On a day']].concat(A2.step ? [['later', 'Later']] : []).map(function (x) { return { label: x[1], on: A2.when === x[0] ? 'true' : 'false', pick: function () { upA({ when: x[0] }); } }; }),
+        goalChips: [['', 'None']].concat(allGoals).map(function (g) { return { label: g[1], on: (A2.goal || '') === g[0] ? 'true' : 'false', pick: function () { upA({ goal: g[0] }); } }; }),
+        setTitle: function (e) { upA({ title: e.target.value }); }, setDate: function (e) { upA({ date: e.target.value }); },
+        setTime: function (e) { upA({ time: e.target.value }); }, setDue: function (e) { upA({ due: e.target.value }); },
+        save: function () {
+          var a = self.state.add; if (!a.title.trim()) return;
+          var nt = { id: self.state.nextId, t: a.title.trim(), k: 's', done: false, time: '', sub: '', goal: a.goal || null, d: null, w: null }, msg;
+          if (a.step) { nt.step = 1; nt.ord = self.state.tasks.filter(function (x) { return x.goal === a.goal && x.step; }).length + 1; }
+          if (a.when === 'later') { msg = 'Step added.'; }
+          else if (a.when === 'today') { nt.d = TODAY; nt.time = a.time; msg = 'Added to today.'; }
+          else if (a.when === 'bank') { nt.w = 0; if (a.due) nt.sub = 'Due ' + md(fromIso(a.due)); msg = 'Added to this week’s bank.'; }
+          else { var dd = Math.max(TODAY, fromIso(a.date)); nt.d = dd; nt.time = a.time; msg = dd === TODAY ? 'Added to today.' : 'Set for ' + WD[wi(dd)] + ', ' + md(dd) + '.'; }
+          // Adding steps keeps the sheet open, field cleared, for the next one (review M7).
+          self.setState({ tasks: self.state.tasks.concat([nt]), nextId: self.state.nextId + 1, add: a.step ? Object.assign({}, a, { title: '' }) : null });
+          showToast(a.step ? 'Step added.' : msg);
+        },
+        // aspiration
+        aname: A2.aname, awhy: A2.awhy, aspDisabled: !A2.aname.trim(), savedName: A2.savedName || '',
+        setAname: function (e) { upA({ aname: e.target.value }); }, setAwhy: function (e) { upA({ awhy: e.target.value }); },
+        saveAsp: function () {
+          var a = self.state.add, id = 'a' + self.state.nextId;
+          set({ myAsps: self.state.myAsps.concat([{ id: id, name: a.aname.trim(), why: a.awhy.trim() }]), nextId: self.state.nextId + 1, add: Object.assign({}, a, { savedAsp: id, savedName: a.aname.trim() }) });
+        },
+        goalForSaved: function () { upA({ tab: 'Goal', asp: self.state.add.savedAsp, savedAsp: null, gtype: '' }); },
+        // goal
+        noType: !A2.gtype, hasType: !!A2.gtype, typeDesc: T.desc, ph: T.ph, lineLabel: T.lineLabel, nowLabel: T.nowLabel,
+        showNow: A2.gtype !== 'One-off', isBuilding: A2.gtype === 'Building',
+        types: ['Building', 'Quitting', 'One-off'].map(function (k) { return { label: k, desc: TYPES[k].desc, on: A2.gtype === k ? 'true' : 'false', pick: function () { upA({ gtype: k }); } }; }),
+        aspChips: allAsps.concat([['', 'None']]).map(function (x) { return { label: x[1], on: (A2.asp || '') === x[0] ? 'true' : 'false', pick: function () { upA({ asp: x[0] }); } }; }),
+        gtitle: A2.gtitle, gline: A2.gline, gnow: A2.gnow, gcount: A2.gcount, gunit: A2.gunit, gdeadline: A2.gdeadline,
+        setGtitle: function (e) { upA({ gtitle: e.target.value }); }, setGline: function (e) { upA({ gline: e.target.value }); },
+        setGnow: function (e) { upA({ gnow: e.target.value }); }, setGcount: function (e) { upA({ gcount: e.target.value }); },
+        setGunit: function (e) { upA({ gunit: e.target.value }); }, setGdeadline: function (e) { upA({ gdeadline: e.target.value }); },
+        goalDisabled: !A2.gtitle.trim() || !A2.gline.trim() || (A2.gtype === 'Building' && !(+A2.gcount > 0)),
+        saveGoal: function () {
+          var a = self.state.add, id = 'g' + self.state.nextId, n = Math.max(1, Math.min(14, +a.gcount || 0));
+          var g = { id: id, type: a.gtype, label: a.gtitle.trim(), line: a.gline.trim(), aspId: a.asp || '', count: a.gtype === 'Building' ? n : 0, unit: a.gunit.trim() };
+          var newTasks = [], msg = 'Saved. Add milestones when you’re ready.', nid = self.state.nextId + 1;
+          if (a.gtype === 'Building') {
+            // Rule C1: at most one session per day. Mid-week, only what fits in the days left is placed.
+            var left = 7 - TODAY, placed = Math.min(n, left), name = unitOne(a.gunit);
+            for (var q = 0; q < placed; q++) newTasks.push({ id: nid++, d: TODAY + Math.floor(q * left / placed), w: null, t: name, k: 'g', done: false, time: '', sub: '', goal: 'my:' + id });
+            msg = placed === n ? 'Saved. ' + n + ' this week, one a day.' : 'Saved. ' + placed + ' of ' + n + ' fit in what’s left of this week, one a day. All ' + n + ' start Monday.';
+          }
+          set({ myGoals: self.state.myGoals.concat([g]), tasks: self.state.tasks.concat(newTasks), nextId: nid, add: null });
+          showToast(msg);
+        }
+      });
+    }
+
+    var scr = S.screen;
+    // Add opens on what the page you're on implies; it never remembers the last tab.
+    var blankAdd = { step: false, tab: 'Task', when: 'bank', title: '', date: iso(TODAY + 2), time: '', due: '', goal: '', aname: '', awhy: '', savedAsp: null, savedName: '', gtype: '', asp: '', gtitle: '', gline: '', gnow: '', gcount: '3', gunit: '', gdeadline: '' };
+    var openAdd = function () {
+      var o = {};
+      if (S.fresh && !S.myAsps.length) o = { tab: 'Aspiration' };
+      else if (scr === 'today') o = { when: 'today' };
+      else if (scr === 'day') o = S.day < TODAY ? { when: 'today' } : S.day === TODAY ? { when: 'today' } : { when: 'day', date: iso(S.day) };
+      else if (scr === 'asp') o = { tab: 'Goal', asp: S.aspId };
+      else if (scr === 'goal') o = { goal: GKEY[S.goalId] || '' };
+      set({ add: Object.assign({}, blankAdd, o) });
+    };
+    var stage = S.fresh ? (!S.myAsps.length ? 'asp' : !S.myGoals.length ? 'goal' : '') : '';
+    var start = {
+      show: !!stage,
+      title: stage === 'asp' ? 'Start with what matters to you' : stage === 'goal' ? 'Next: a goal for ' + S.myAsps[0].name : '',
+      text: stage === 'asp' ? 'Name an aspiration: who you want to be, or what you want your life to have. Goals go under it, and your days fill from them.' : 'A goal is something you can measure on the way there. Its weekly target is what fills your days.',
+      btn: stage === 'asp' ? 'Name your first aspiration' : 'Add a goal',
+      act: function () { set({ add: Object.assign({}, blankAdd, stage === 'asp' ? { tab: 'Aspiration' } : { tab: 'Goal', asp: S.myAsps[0] ? S.myAsps[0].id : '' }) }); }
+    };
+    var inApp = ['today', 'week', 'day', 'coming', 'asps', 'asp', 'goal', 'settings'].indexOf(scr) >= 0;
+    var tabOf = { today: 'today', week: 'week', day: 'week', coming: 'week', asps: 'asps', asp: 'asps', goal: 'asps', settings: 'asps' }[scr];
+    if (scr === 'coming' && S.comingFrom === 'today') tabOf = 'today';
+    var say = function (what) { return function () { showToast(what + ' works as it does in the app; it isn’t part of this prototype.'); }; };
+
+    return {
+      s: { signin: scr === 'signin', code: scr === 'code', passkey: scr === 'passkey', app: inApp, today: scr === 'today', week: scr === 'week', day: scr === 'day', coming: scr === 'coming', asps: scr === 'asps', asp: scr === 'asp', goal: scr === 'goal', settings: scr === 'settings' },
+      tabs: { today: tabOf === 'today' ? 'page' : 'false', week: tabOf === 'week' ? 'page' : 'false', asps: tabOf === 'asps' ? 'page' : 'false' },
+      go: go, today: today, week: week, day: day, coming: coming, asps: asps, asp: asp, goal: goal, ge: ge, me: me, wrap: wrap, rp: rp, settings: settings, add: add, ts: ts,
+      say: { edit: say('Editing'), retire: say('Retiring'), checkin: say('Checking in'), pause: say('Pausing'), end: say('Ending a goal') },
+      openAdd: openAdd, start: start, lifeCount: S.fresh ? 'None yet' : '6 recurring', hasAsps: asps.length > 0,
+      openSignOut: function () { set({ signOut: true }); },
+      signOut: { open: S.signOut, cancel: function () { set({ signOut: false }); }, confirm: function () { set({ signOut: false, screen: 'signin' }); } },
+      toast: { show: !!S.toast, text: S.toast, close: function () { if (S.undo && /undo/.test(S.toast)) { set({ tasks: S.undo, undo: null, toast: '' }); showToast('Undone.'); } else set({ toast: '' }); } }
+    };
+  }
+}
+</script>
+</body>
+</html>
