@@ -20,12 +20,12 @@ Flow 2 and the goal parts of flow 7: adding goals, the goal page, the weekly tar
 
 ### GOAL-04 A building goal with a count target
 - **Do:** "Be strong: bench 175, squat 350"; What's this for? "Be fit"; Where are you now? "bench 145, squat 275"; target **Count**, 3, "lifting sessions". Save.
-- **Expect:** the sheet closes and the goal's page opens: "Saved. Add milestones when you're ready." The page shows the label, the line, "Be fit ›", the type, Started at "bench 145, squat 275", the target "3 lifting sessions", "This week: 0 of 3 lifting sessions", **Pause · End goal** and a quiet **Delete goal** last.
+- **Expect:** the sheet closes and the goal's page opens: "Saved. Add milestones when you're ready." The page shows the label, the line, "Be fit ›", the type, Started at "bench 145, squat 275", the target "3 lifting sessions", "This week: 0 of 3 lifting sessions", **Pause · End goal** and a quiet **Delete goal** last. (On Saturday or Sunday fewer than 3 fit, and it says so, as in GOAL-04b.)
 - **Then:** Week shows its sessions, each "Lifting session", placed on days, today included, at most one a day for the days left this week, spread evenly.
 
 ### GOAL-04b Started late in the week
 - **Do:** only if today is Friday, Saturday or Sunday: add "Swim: a mile without stopping", target **Count**, 5, "swims". Save.
-- **Expect:** Week shows one "Swim" session on each day from today to Sunday (3, 2 or 1), never two on a day, and none in the bank. "Be strong"'s sessions haven't moved.
+- **Expect:** the goal's page opens on "Saved. 3 of 5 fit in what's left of this week, one a day. All 5 start Monday." (2 of 5 on Saturday, 1 of 5 on Sunday) and reads "This week: 0 of 5 swims · 3 fit in what's left" (… 2 fit, … 1 fits); read again later in the week, it still says so. Week shows one "Swim" session on each day from today to Sunday (3, 2 or 1), never two on a day, and none in the bank. "Be strong"'s sessions haven't moved.
 
 ### GOAL-05 A building goal with an amount target
 - **Do:** add "Run: 10k under 50 min", under "Be fit", baseline "5k", target **Amount**: 25 miles over 4 sessions.
@@ -45,7 +45,7 @@ Flow 2 and the goal parts of flow 7: adding goals, the goal page, the weekly tar
 
 ### GOAL-09 Change the weekly target
 - **Do:** on "Be strong", edit the target from 3 to 4.
-- **Expect:** "This week: 0 of 4"; Week gains one session on a day after today (if a day is left), and nothing already on a day moves. (From Sunday 6 p.m. it reads "From next week: 4 lifting sessions" instead; see `11-needs-time.md`.)
+- **Expect:** "This week: 0 of 4"; Week gains one session on a day after today (if a day is left), and nothing already on a day moves. If the days left can't hold the fourth, it says "Saved. 3 of 4 fit in what's left of this week, one a day. All 4 start Monday." and the page adds "· 3 fit in what's left". (From Sunday 6 p.m. it reads "From next week: 4 lifting sessions" instead; see `11-needs-time.md`.)
 
 ### GOAL-10 Pause and resume
 - **Do:** on "Be strong", **Pause**. Look at Today and Week. Then **Resume**.

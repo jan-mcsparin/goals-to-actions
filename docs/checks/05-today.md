@@ -17,7 +17,7 @@ Flows 4 and 5 on the Today screen. A fresh user. Run it before about 9 p.m., so 
 - **Expect:** the header shows the day, "0 of N done" and a progress bar. Timed tasks first, in time order ("at <time>"), then the untimed ones; **Free time** closes the day.
 
 ### TODAY-03 Each task says what it serves
-- **Expect:** "Book a gym class" shows "Be strong · Be fit"; "Call the bank" and "Fill out my ballot" show nothing. A session of "Be strong" shows "Be fit" alone under it, not the goal again; on Week's bank too. A session of a goal with no aspiration shows nothing under it.
+- **Expect:** "Book a gym class" shows "Be strong · Be fit"; "Call the bank" and "Fill out my ballot" show nothing. A "Lifting session" of "Be strong" shows "Be strong · Be fit"; on Week's bank too. A "Run: 10k" session, titled with its goal (an amount target), shows "Be fit" alone, not the goal again. A session of a goal with no aspiration shows the goal alone, or nothing when it's titled with the goal.
 
 ### TODAY-04 The header stays pinned
 - **Do:** with enough tasks to scroll, scroll down.
