@@ -39,9 +39,9 @@ Front end:
 2. Wrap up visible on Week whenever next week is open, with its current confirmation.
 3. Settings: the optional time, under Week starts.
 
-## Open questions
+## Decided
 
-- **Wrapping up mid-week** (leaving on a trip Thursday): is it allowed, and if so what do the remaining days of the old week show? Suggestion: allow it once next week is open; unfinished work rolls into next week's bank, and the leftover days keep only what the person put there.
+- **Wrapping up mid-week** (leaving on a trip Thursday): decided by Jan, 2026-12-04. Yes, once next week is open. What carries over goes to next week's bank as usual, and the leftover days of the old week keep only what the person puts there.
 
 ## Related, from the 2026-12-04 design review
 

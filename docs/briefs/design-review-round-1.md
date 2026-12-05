@@ -20,7 +20,7 @@
   - the name, editable (for a goal session or recurring task, changes that one task only);
   - where it came from: a goal session links to its goal ("From Be strong's weekly target");
   - **When:** On a day (day + optional time) or In the bank. "Move to another day" and "Back to bank" are just changes here;
-  - **Swap:** only for a task this week while the bank has something; pick the replacement inside the sheet, and this one goes to the bank;
+  - **Swap:** for a task on today or a later day this week while the bank has something; pick the replacement inside the sheet, and this one goes to the bank;
   - **Not this time** (goal sessions, recurring tasks) or **Not doing it** (tasks you added, steps). Both drop the task and keep it in history. Not "skip": in flows.md and rule 5, skipping still means Back to bank;
   - **Delete (made by mistake):** tasks you added and steps only. Generated tasks get Not this time, never Delete;
   - **Save** applies; a toast says where it went ("Moved to Wed, Nov 25.").
@@ -79,7 +79,7 @@ Screens for `plan-next-week-any-day.md`; its rules stand.
 - Next week before planning shows its counts as expected, labelled "Expected, from your goals and recurring items" (review M8). After planning they're real and the label goes; the two agree when nothing changed.
 - Next week before planning: "Only what's set to a day shows here so far. Plan it whenever you like, today included; if you don't, it's planned when the week starts." + **Plan next week**.
 - After planning: next week shows its placed recurring work with day bars; a note "Planned <day>. Move anything you like. Anything you added that's still undone this week joins the bank when the week turns." Its days read "Next week is planned. Move anything you like." Before planning, a day in next week reads "Only what's set so far. Recurring work is placed when you plan next week, or when it starts."
-- **Wrap up this week** appears at the bottom of this week once next week is planned, with "Whenever you like. If you don't, it closes on its own when Sunday ends." Its sheet says how the week went ("11 of 17 done"), what carries over and what lapses, and "can't be undone"; **Not yet** cancels.
+- **Wrap up this week** appears at the bottom of this week once next week is planned, any day of the week, with "Whenever you like. If you don't, it closes on its own when Sunday ends." Its sheet says how the week went ("11 of 17 done"), what carries over and what lapses, and "can't be undone"; **Not yet** cancels.
 - **Plan next week is on Week only**, not on Coming up or Today, so nothing prompts.
 - Settings: "If I haven't planned next week, plan it": when the week starts (default), Sunday evening, Saturday morning, Friday evening; "You can always plan it earlier yourself, from Week." Under intensity, "Weeks start on Monday." as plain text, not a row that looks changeable (review L8).
 
@@ -140,10 +140,12 @@ Front end:
 
 Order: API 1 first (it's a bug). Then A (API 2 + FE 1), since three high issues and D depend on the sheet. Then B, C, D, F in any order; E last.
 
-## Open questions
+## Decided
 
-- Swap from a task on a future day: allowed against this week's bank, or only this week? (Prototype: this week only.)
-- Wrapping up mid-week (before Sunday): allowed once next week is planned? What do the leftover days show? (From `plan-next-week-any-day.md`.)
+Both decided by Jan, 2026-12-04:
+
+- **Swap from a task on a future day:** yes, against this week's bank. (The prototype offers it this week only; build it for future days too.)
+- **Wrapping up mid-week (before Sunday):** yes, once next week is planned. What carries over goes to next week's bank as usual, and the leftover days of this week keep only what the person puts there. (From `plan-next-week-any-day.md`.)
 
 ## Not in this
 
