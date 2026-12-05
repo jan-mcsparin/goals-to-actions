@@ -20,7 +20,7 @@
   - the name, editable (for a goal session or recurring task, changes that one task only);
   - where it came from: a goal session links to its goal ("From Be strong's weekly target");
   - **When:** On a day (day + optional time) or In the bank. "Move to another day" and "Back to bank" are just changes here;
-  - **Swap:** for a task on today or a later day this week while the bank has something; pick the replacement inside the sheet, and this one goes to the bank;
+  - **Swap:** for a task on today or any later day, next week included, while this week's bank has something; pick the replacement inside the sheet, and this one goes to the bank;
   - **Not this time** (goal sessions, recurring tasks) or **Not doing it** (tasks you added, steps). Both drop the task and keep it in history. Not "skip": in flows.md and rule 5, skipping still means Back to bank;
   - **Delete (made by mistake):** tasks you added and steps only. Generated tasks get Not this time, never Delete;
   - **Save** applies; a toast says where it went ("Moved to Wed, Nov 25.").
@@ -144,7 +144,7 @@ Order: API 1 first (it's a bug). Then A (API 2 + FE 1), since three high issues 
 
 Both decided by Jan, 2026-12-04:
 
-- **Swap from a task on a future day:** yes, against this week's bank. (The prototype offers it this week only; build it for future days too.)
+- **Swap from a task on a future day:** yes, including a task in next week once it's planned, against this week's bank. (The prototype offers it this week only.)
 - **Wrapping up mid-week (before Sunday):** yes, once next week is planned. What carries over goes to next week's bank as usual, and the leftover days of this week keep only what the person puts there. (From `plan-next-week-any-day.md`.)
 
 ## Not in this
