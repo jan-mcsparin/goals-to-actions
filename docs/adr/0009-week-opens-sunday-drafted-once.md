@@ -47,5 +47,4 @@ From the brief [plan next week on any day](../briefs/plan-next-week-any-day.md) 
 - **Two weeks can be open for most of a week,** not only on Sunday evening. Everything that already acts on both open weeks (a pause, a new task, a recurring change, a target change) keeps doing so.
 
 - **A target change takes effect in the current week,** even once next week is open (Jan, 2026-12-04). The earlier rule, "so Sunday night's score doesn't move", would freeze this week's target for days.
-
-Still to settle in API #76's spec (`api/specs/plan-next-week.md`): what the old week's remaining days hold after a mid-week wrap-up.
+- **After a mid-week wrap-up, the new week reaches back** over the old week's remaining days (Jan, 2026-12-04): a task put on one of them belongs to the new current week and counts there. No action should leave the app unusable for a stretch of days. This changes the rule that a row's day is in its week (`data-model.md`); API #76's spec says how.
