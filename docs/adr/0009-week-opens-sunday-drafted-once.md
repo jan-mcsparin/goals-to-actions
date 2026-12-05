@@ -1,6 +1,6 @@
 # ADR-009: A week opens on Sunday evening and is drafted once
 
-**Date:** 2026-11-16 · **Status:** Accepted; the draft narrowed by ADR-013
+**Date:** 2026-11-16 · **Status:** Accepted; the draft narrowed by ADR-013; opening on request, revisited 2026-12-04
 
 ## Context
 
@@ -36,3 +36,14 @@ ADR-006 and ADR-008 left open when a week is filled and when the planner runs. W
 ## Revisited 2026-11-19: only recurring work is placed
 
 [ADR-013](0013-place-only-recurring-work.md) narrows the draft. When a week opens, the app places only its recurring work; tasks now due, a one-off goal's steps and carry-overs wait in the bank. Later arrivals that are recurring work are placed on days after today; carry-overs go to the bank. Lowering intensity no longer lifts anything off a day. Opening, closing, wrapping up and the two markers are unchanged.
+
+## Revisited 2026-12-04: next week opens when the person asks
+
+From the brief [plan next week on any day](../briefs/plan-next-week-any-day.md) (Jan, 2026-12-04). A fixed time turned out to be a gate: some weeks Jan wants to settle next week on Friday, some on Sunday night. The principle: a time in the app is a default, never a gate. Prompts stay timed; capabilities don't.
+
+- **Next week opens when the person plans it,** from Week, on any day of the current week. Opening is the same as before: its recurring work is placed once (ADR-013), and this week is untouched.
+- **If they never do, it opens when the week starts,** on the first request on or after its Monday. The Sunday 6 p.m. opening goes. A setting can open it earlier on its own: Friday evening, Saturday morning or Sunday evening.
+- **Wrap-up is allowed whenever next week is open,** mid-week included (Jan, 2026-12-04). Unchanged otherwise: never required, never prompted, and carry-overs arrive when the week closes.
+- **Two weeks can be open for most of a week,** not only on Sunday evening. Everything that already acts on both open weeks (a pause, a new task, a recurring change, a target change) keeps doing so.
+
+Still to settle in API #76's spec (`api/specs/plan-next-week.md`): whether a target change still waits for next week once next week is open (recommended: no, it takes effect in the current week), and what the old week's remaining days hold after a mid-week wrap-up (recommended: the new week reaches back to them).
