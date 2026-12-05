@@ -1,6 +1,6 @@
 # Brief: plan next week on any day
 
-**Status:** from claude.ai, 2026-12-04. Not built. No issues or specs yet.
+**Status:** from claude.ai, 2026-12-04. Issues made 2026-12-04: API [#76](https://github.com/jan-mcsparin/goals-to-actions-api/issues/76) (plan next week), front end [#118](https://github.com/jan-mcsparin/goals-to-actions-web-frontend/issues/118) (Week, wrap up, setting). No specs yet. Not built.
 **Changes:** ADR-009 (the week opens Sunday at 6 p.m.) and product rules 1 and 5. Needs an ADR amendment.
 **Screens:** part D of `design-review-round-1.md`, and the "Goals to Actions prototype" canvas.
 
