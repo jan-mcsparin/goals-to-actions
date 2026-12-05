@@ -20,8 +20,8 @@ Flows 3, 4 and 8 on the Week screen, and Settings. A fresh user. A few checks ne
 - **Expect:** "Bank · 2 not on a day" (or the count there is), with "Fix the gate" and "Buy stamps" as chips.
 
 ### WEEK-05 Place from the bank
-- **Do:** tap "Fix the gate", pick a day after today.
-- **Expect:** the picker offers today and later days only, and ends with **Delete (made by mistake)**. Placed, it shows on that day and leaves the bank.
+- **Do:** tap "Fix the gate": its task sheet opens. **When** → **On a day**, a day after today, **Save**.
+- **Expect:** the same sheet as on Today, with no Swap and no tick; the day allows today on; **Not doing it**, then **Delete (made by mistake)** last. Saved, it shows on that day, leaves the bank, and "Moved to <Day, Mon D>." shows.
 
 ### WEEK-06 Open a day
 - **Do:** tap that day.

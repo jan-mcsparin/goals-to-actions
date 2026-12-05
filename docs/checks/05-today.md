@@ -2,7 +2,7 @@
 
 Flows 4 and 5 on the Today screen. A fresh user. Run it before about 9 p.m., so later times today are still ahead.
 
-**Unit tests:** API `test_tasks`, `test_check_off`, `test_task_moves`, `test_week_read`, `test_task_progress`; front end `screens/Day.test.tsx`, `domain/today.test.ts`, `domain/tasks.test.ts`, `hooks/useDay.test.tsx`, `storage/viewPreference.test.ts`.
+**Unit tests:** API `test_tasks`, `test_check_off`, `test_task_moves`, `test_week_read`, `test_task_progress`; front end `screens/Day.test.tsx`, `domain/today.test.ts`, `domain/tasks.test.ts`, `hooks/useDay.test.tsx`, `storage/viewPreference.test.ts`, `domain/taskSheet.test.ts`, `components/TaskSheet.test.tsx`.
 
 **Setup:**
 - Aspiration "Be fit"; building goal "Be strong: bench 175" under it, 3 lifting sessions; building goal "Run: 10k" under it, 25 miles over 4 sessions.
@@ -48,16 +48,28 @@ Flows 4 and 5 on the Today screen. A fresh user. Run it before about 9 p.m., so 
 - **Expect:** it joins today; it's gone from the bank on Week.
 
 ### TODAY-11 Back to bank
-- **Do:** "Return library book" ⋯ → **Back to bank**.
-- **Expect:** it leaves today and is in the bank. Nothing else on the day moves, and the freed place isn't refilled.
+- **Do:** tap the name "Return library book": its sheet opens. **When** → **In the bank**, **Save**.
+- **Expect:** tapping the name never checks it off. It leaves today and is in the bank, and "In this week's bank." shows. Nothing else on the day moves, and the freed place isn't refilled.
 
 ### TODAY-12 Swap
-- **Do:** a task's ⋯ → **Swap**, pick a bank task.
-- **Expect:** the bank task takes its place on today; the swapped one goes to the bank.
+- **Do:** a task's sheet → **Swap**, pick a bank task from the list.
+- **Expect:** it swaps at once, the sheet closes, and "Swapped: <task> is on <day>." shows. The bank task takes its place on today; the swapped one goes to the bank.
 
-### TODAY-13 The ⋯ menu
-- **Do:** open ⋯ on a goal session, on "Call the bank" (added by hand), and look at a done task.
-- **Expect:** a session: Back to bank, Swap, then **Delete (made by mistake)** last. "Call the bank": also **Move to another day** and **Remove (not doing it)** before Delete. A done task has no menu.
+### TODAY-13 The task sheet
+- **Do:** open the sheet of a goal session, of "Call the bank" (added by hand), and of a done task.
+- **Expect:** no ⋯ on any row. A session: "Goal session" at the top, "From Be strong's weekly target ›" (opens the goal page, with "‹ Today" back), **When**, **Swap**, **Not this time**, no Delete. "Call the bank": "Added by you", **Swap**, **Not doing it**, then **Delete (made by mistake)** last, in plain text. A done task: its circle to untick, nothing else. **Save** stays off until something changed.
+
+### TODAY-13a Rename and set a time
+- **Do:** "Fill out my ballot"'s sheet: rename it "Mail my ballot", set a time, choose **by**, **Save**.
+- **Expect:** the row shows the new name and its time at once, and "Saved." shows. Offline, the same shows at once and is sent when back.
+
+### TODAY-13b Move to another day
+- **Do:** "Call the bank"'s sheet: **Day** → three days ahead, **Save**.
+- **Expect:** it leaves today, and "Moved to <Day, Mon D>." shows. Any day from today on, in any week, is allowed for a task you added; a goal session or recurring task can move within its week only.
+
+### TODAY-13c Not this time and Not doing it
+- **Do:** a goal session's sheet → **Not this time**; then a task you added → **Not doing it**.
+- **Expect:** each asks once: "Not this time for “<task>”? It stays in your history, and nothing counts against you." (or "Not doing “<task>”? …"), **Cancel** first. Confirmed, it's gone from today. It needs a connection.
 
 ### TODAY-14 Add from Today
 - **Do:** **+** from Today, Task tab.

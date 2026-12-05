@@ -46,7 +46,7 @@ These need the clock to reach a moment (Sunday 6 p.m., Monday, two weeks later) 
 
 ### TIME-09 A past day
 - **Do:** open a past day with an unfinished task.
-- **Expect:** "This day has passed. You can still tick off what you did." at the top; every task that was on it. Unfinished: "Moved on to the next week · tap if you did it" (rolled over) or "Tap if you did it" (lapsed). No ⋯ menu, no Pull from bank, no Swap.
+- **Expect:** "This day has passed. You can still tick off what you did." at the top; every task that was on it. Unfinished: "Moved on to the next week · tap if you did it" (rolled over) or "Tap if you did it" (lapsed). A task's name opens its sheet to tick it only, with "This day has passed. Tick it off if you did it."; no Pull from bank, no Swap.
 
 ### TIME-10 A late check-off
 - **Do:** tick a rolled-over task on its past day.

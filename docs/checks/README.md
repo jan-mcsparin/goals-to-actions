@@ -14,7 +14,7 @@ Each file is one run: it starts with a fresh user, and its checks build on each 
 | [02-goals.md](02-goals.md) | Adding goals of each type, the goal page, target, pause, end, reach | 2, 7 |
 | [03-milestones.md](03-milestones.md) | Milestones, check-ins, not yet, the timeline | 2, 6 |
 | [04-recurring.md](04-recurring.md) | Recurring items, Keep life running, editing an item | 3 |
-| [05-today.md](05-today.md) | Today: the day in order, check off, values, by goal, the ⋯ menu | 4, 5 |
+| [05-today.md](05-today.md) | Today: the day in order, check off, values, by goal, the task sheet | 4, 5 |
 | [06-week.md](06-week.md) | Week: progress, days, the bank, full, intensity | 3, 4, 8 |
 | [07-later-weeks.md](07-later-weeks.md) | On a day, any week ahead, move and remove, Coming up, fullness | 9 |
 | [08-quitting-and-one-off.md](08-quitting-and-one-off.md) | A quitting goal's days, a one-off goal's steps | 2 |
