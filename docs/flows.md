@@ -128,6 +128,7 @@ Whenever you want to look, plus a check-in at each milestone. It shows improveme
 1. **Per goal:** this week's pacing, milestones hit, and how far you've come from your baseline. On the goal's page:
    - **Where you started:** the baseline on the timeline's Start row, and "Latest" (the most recent check-in result) under the header. Nothing is calculated, since both are free text.
    - **The timeline** runs from Start through each milestone to the goal itself, with "1 of 6 hit" beside it. Each milestone shows its week ("Wk 9 · Nov 30"; the week the goal starts is Wk 1), or "No date".
+   - **Order:** milestones already checked in come first, in the order they were checked in. After them, the upcoming ones run in date order: a dated one sorts into place when it's added or its date changes, and nothing else moves. An undated one sits where you put it, among the upcoming ones, so it can come before a dated one and become Next. Only an undated upcoming milestone can be moved by hand.
    - **Next** is the first milestone that isn't hit. One marked "not yet" stays Next until it's hit, so a check-in never passes over a milestone. Once every milestone is hit, the goal is Next.
 2. **Overall:** each aspiration with its goals, so you can see the whole picture at a glance.
 3. **Milestone check-in:** whenever you choose, tap Check in under Next check-in: "How did it go?", an optional result, then **Hit it** or **Not yet**. Milestones are checked in in order, so only Next can be. Each check-in is kept, so results have a history. A one-off goal has no check-ins: its steps are tasks, checked off like any other.
@@ -136,7 +137,8 @@ Whenever you want to look, plus a check-in at each milestone. It shows improveme
 Branches:
 
 - **Not yet:** the milestone is marked not yet with your result, and it stays Next. A card on the goal's page leads with progress since your baseline ("You started at … Now: …"), then offers: **keep the date**, **move it**, or **adjust the milestone** (its line and date). Each puts it back to upcoming. The card stays until you pick one, and never appears anywhere else.
-- **Moving a date pushes the later ones out:** whenever a milestone's date moves later, whether through **move it** or **adjust the milestone**, every later milestone with a date moves by the same number of days, never past the goal's deadline (one that would lands on the deadline). Undated ones stay undated, and moving a date earlier pulls nothing in.
+- **Moving a date pushes the later ones out, after a not yet only:** when **move it** or **adjust the milestone** moves a not-yet milestone's date later, every later milestone with a date moves by the same number of days, never past the goal's deadline (one that would lands on the deadline). The milestone stays Next. Undated ones stay undated, and moving a date earlier pulls nothing in.
+- **Editing a milestone** (its line or date, from its sheet) changes only that milestone: its status stays, no other date moves, and an upcoming one with a new date sorts into place. A not-yet one stays Next; a hit one stays where it is.
 - **A milestone's date passes:** nothing changes by itself, and there's no badge. It reads like any other date until you check in.
 - **No date on the milestone:** Next check-in reads "Whenever you choose."
 
@@ -217,6 +219,7 @@ Settled questions (kept so the reasoning isn't lost):
 - Decided: the app asks "Still matter?" once a task has been carried over for two weeks, however many times it moved. Saying no drops it, with no penalty; ignoring the question just lets it keep rolling over.
 - Decided: no review prompts, and no Review on a goal either (Nov 10). Changing a goal is something you do when you want to, from its page.
 - Decided: a not-yet milestone stays Next until it's hit; a check-in never passes over one. Moving its date later pushes the later dated milestones out by as much, capped at the deadline (Nov 10).
+- Decided: upcoming milestones run in date order, with undated ones placed by hand among them; a plain edit pushes no other date, only Move and Adjust after a not yet do (Dec 7, API #73).
 - Decided: a one-off goal's steps can be done in any order (Nov 10). They are tasks, not milestones (Nov 13, replacing the Nov 10 decision that they were milestones marked on the goal's page).
 - Decided: a reached goal counts complete, with milestones never checked in shown as passed on the way, and can be reopened (Nov 11).
 - Decided: a goal whose aspiration is retired can be resumed on its own; it shows under Other goals until the aspiration is brought back (Nov 10).

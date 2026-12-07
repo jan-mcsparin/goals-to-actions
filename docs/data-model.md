@@ -111,7 +111,7 @@ Building and quitting goals only.
 | Field | Notes |
 | --- | --- |
 | Goal | Required. |
-| Position | The order they're checked in. Dates are optional, so order can't come from them. |
+| Position | The timeline order. Milestones checked in (hit, or the one not yet) come first, in the order they were checked in; then the upcoming ones, where a dated one is placed by its date when its date is set and an undated one where the person puts it. Stored, not sorted at read time, so nothing moves without an edit. |
 | Measurable line | Text. |
 | Target date | A day, optional, between the goal's start and its deadline. |
 | Status | Upcoming, hit or not yet. |
