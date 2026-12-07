@@ -2,7 +2,7 @@
 
 Flows 2 (step 5) and 6: milestones, checking in, Not yet, moving dates, the timeline. A fresh user.
 
-**Unit tests:** API `test_milestones`, `test_milestones_table`, `test_check_ins`, `test_check_ins_table`, `test_goal_reads`; front end `screens/GoalDetail.test.tsx`, `domain/goalDetail.test.ts`, `storage/timelinePreference.test.ts`.
+**Unit tests:** API `test_milestones`, `test_milestone_order`, `test_milestones_table`, `test_check_ins`, `test_check_ins_table`, `test_goal_reads`; front end `screens/GoalDetail.test.tsx`, `components/MilestoneSheet.test.tsx`, `hooks/useGoal.test.tsx`, `domain/goalDetail.test.ts`, `domain/milestoneSheet.test.ts`, `storage/timelinePreference.test.ts`.
 
 **Setup:** aspiration "Be fit"; building goal "Be strong: bench 175" under it, baseline "bench 145", 3 sessions, deadline 120 days ahead.
 
@@ -11,15 +11,15 @@ Flows 2 (step 5) and 6: milestones, checking in, Not yet, moving dates, the time
 - **Expect:** the timeline runs Start → the goal, "0 of 1" hit; Next check-in is the goal itself.
 
 ### MS-02 Add milestones
-- **Do:** **Add milestone** three times: "bench 155" 21 days ahead, "bench 165" 49 days ahead, "bench 170" with no date.
-- **Expect:** each shows on the timeline with its week ("Wk 4 · <date>"; the goal's start week is Wk 1) or "No date". "0 of 4 hit". Next is "bench 155". A date after the deadline isn't accepted.
+- **Do:** **+ Add milestone** three times, in this order: "bench 165" 49 days ahead, "bench 170" with no date, "bench 155" 21 days ahead. Each opens a sheet headed "New milestone".
+- **Expect:** the sheet closes once each is saved. They run in date order whatever order they were added: "bench 155", "bench 165", then "bench 170". Each shows on the timeline with its week ("Wk 4 · <date>"; the goal's start week is Wk 1) or "No date". "0 of 4 hit". Next is "bench 155". A date after the deadline isn't accepted.
 
 ### MS-03 Next check-in
-- **Expect:** Next check-in names "bench 155" with its date and a **Check in** button. For the undated one, when it's Next, it reads "Whenever you choose."
+- **Expect:** Next check-in names "bench 155" with its date and a **Check in** button. For the undated one, when it's Next, it reads "Whenever you choose" (no full stop).
 
 ### MS-04 A milestone row
-- **Do:** tap the "bench 155" row; then the "bench 165" row.
-- **Expect:** "bench 155" (Next) opens a sheet with **Check in** and **Delete milestone**. "bench 165" offers only **Delete milestone**: only Next can be checked in.
+- **Do:** tap the "bench 155" row; **Cancel**; then the "bench 165" row; then the "bench 170" row.
+- **Expect:** "bench 155" (Next) opens "Milestone 1 of 4" with **Check in** first, its line and date, "Milestones run in date order.", **Delete milestone** and **Save**. "bench 165" has no Check in: only Next can be checked in. "bench 170" (no date) reads "No date: choose where it sits on the timeline." and shows **Order** "3rd of 3" with ↑ on and ↓ off.
 
 ### MS-05 Hit it
 - **Do:** Check in on "bench 155": "How did it go?", result "bench 157", **Hit it**.
@@ -34,7 +34,7 @@ Flows 2 (step 5) and 6: milestones, checking in, Not yet, moving dates, the time
 - **Expect:** the card is still there, and only on this page.
 
 ### MS-08 Move the date pushes later ones out
-- **Do:** give "bench 170" a date 70 days ahead first (Adjust it from its row, if offered, or delete and re-add). Then on the card, **Move the date** of "bench 165" 14 days later.
+- **Do:** give "bench 170" a date 70 days ahead first, from its row's sheet. Then on the card, **Move the date** of "bench 165" 14 days later.
 - **Expect:** "bench 165" moves 14 days later and "bench 170" moves 14 days later too. The card goes; "bench 165" is upcoming again.
 
 ### MS-09 Capped at the deadline
@@ -60,3 +60,15 @@ Flows 2 (step 5) and 6: milestones, checking in, Not yet, moving dates, the time
 ### MS-14 Delete a milestone
 - **Do:** a milestone's row → **Delete milestone**.
 - **Expect:** asks once ("Delete this milestone? Its check-ins go with it."), **Cancel** first. Confirmed, it's gone and the count follows.
+
+### MS-15 Edit a date from the sheet
+- **Do:** on a goal with "bench 155" (21 days ahead), "bench 165" (49 days) and "bench 170" (70 days), all upcoming, open "bench 170" and change its date to 35 days ahead; Save.
+- **Expect:** the sheet closes; "bench 170" now sits between "bench 155" and "bench 165", and their dates haven't moved.
+
+### MS-16 Order an undated milestone
+- **Do:** **+ Add milestone** "bench 150", no date. Before saving, tap ↑ until it's off.
+- **Expect:** Order starts at the last place and moves up one place per tap; ↑ turns off just below any hit or not-yet milestone (or at "1st" when there's none). Typing a date hides Order; clearing it shows Order again. Saved without a date, it sits where Order put it, and if it's now first among the upcoming ones (with no not-yet before it) it's Next.
+
+### MS-17 Edit a not-yet milestone
+- **Do:** Not yet on Next, then open its row and change its line; Save.
+- **Expect:** the row still reads **Not yet · Next**, the not-yet card stays (until Keep, Move or Adjust), and no other date moves.
