@@ -2,7 +2,7 @@
 
 Flow 2 and the goal parts of flow 7: adding goals, the goal page, the weekly target, pause, end, reach, Keep it going. Milestones are in `03-milestones.md`; quitting and one-off goals' own records in `08-quitting-and-one-off.md`. A fresh user.
 
-**Unit tests:** API `test_goals`, `test_goals_table`, `test_goal_reads`, `test_goal_status`, `test_goal_sessions`, `test_goal_tasks`, `test_task_progress`; front end `screens/GoalDetail.test.tsx`, `components/AddSheet.test.tsx`, `domain/goalDetail.test.ts`, `domain/targets.test.ts`, `hooks/useGoal.test.tsx`.
+**Unit tests:** API `test_goals`, `test_goals_table`, `test_goal_reads`, `test_goal_status`, `test_goal_sessions`, `test_goal_tasks`, `test_task_progress`; front end `screens/GoalDetail.test.tsx`, `components/AddSheet.test.tsx`, `domain/goalDetail.test.ts`, `domain/goalEdit.test.ts`, `components/EditGoalSheet.test.tsx`, `domain/targets.test.ts`, `hooks/useGoal.test.tsx`.
 
 **Setup:** add the aspiration "Be fit".
 
@@ -20,7 +20,7 @@ Flow 2 and the goal parts of flow 7: adding goals, the goal page, the weekly tar
 
 ### GOAL-04 A building goal with a count target
 - **Do:** "Be strong: bench 175, squat 350"; What's this for? "Be fit"; Where are you now? "bench 145, squat 275"; target **Count**, 3, "lifting sessions". Save.
-- **Expect:** the sheet closes and the goal's page opens: "Saved. Add milestones when you're ready." The page shows the label, the line, "Be fit ›", the type, Started at "bench 145, squat 275", the target "3 lifting sessions", "This week: 0 of 3 lifting sessions", **Pause · End goal** and a quiet **Delete goal** last. (On Saturday or Sunday fewer than 3 fit, and it says so, as in GOAL-04b.)
+- **Expect:** the sheet closes and the goal's page opens: "Saved. Add milestones when you're ready." The page shows the label, the line, "Be fit ›", the type with **Edit**, "bench 145, squat 275" on the timeline's Start row (no "Started at" line), the target "3 lifting sessions", "This week: 0 of 3 lifting sessions", **Pause · End goal** and a quiet **Delete goal** last. (On Saturday or Sunday fewer than 3 fit, and it says so, as in GOAL-04b.)
 - **Then:** Week shows its sessions, each "Lifting session", placed on days, today included, at most one a day for the days left this week, spread evenly.
 
 ### GOAL-04b Started late in the week
@@ -80,5 +80,11 @@ Flow 2 and the goal parts of flow 7: adding goals, the goal page, the weekly tar
 - **Expect:** active again; Reached and What's next are gone.
 
 ### GOAL-17 Aspiration link
-- **Do:** on a goal page, tap "Be fit ›", then back.
-- **Expect:** the aspiration opens. Its back is "‹ Aspirations" (back is one level, by where a screen sits, not a history).
+- **Do:** open "Be strong" from Today or the Aspirations tab, tap "Be fit ›", then back. Then open "Be strong" from Be fit's page.
+- **Expect:** the aspiration opens. Its back is "‹ Aspirations" (back is one level, by where a screen sits, not a history). Opened from Be fit's page, back reads "‹ Be fit" and there's no "Be fit ›" link under the line.
+
+### GOAL-18 Edit a goal
+- **Setup:** add the aspiration "Verification: Be calm".
+- **Do:** on "Be strong", tap **Edit** beside the type. Rename it "Be stronger", pick "Verification: Be calm" under What's this for?, change Where you started to "bench 150, squat 280". Save. Then tap the timeline's Start row, and Cancel; tap the Goal row.
+- **Expect:** the sheet opens filled in, ends with "Building goal. To change the type, end this goal and start a new one; its history stays.", and offers no type. After Save the page reads "Be stronger", "Verification: Be calm ›" and the Start row "bench 150, squat 280"; its sessions on Week keep going. The Start and Goal rows each open the same sheet. A deadline before the latest milestone's date can't be picked.
+- **Then:** a one-off goal's sheet asks **Done when** and has no Where you started; a reached goal's page has Edit too.
