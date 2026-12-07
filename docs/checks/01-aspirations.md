@@ -2,18 +2,18 @@
 
 Flow 1, and the Aspirations tab and aspiration page (`../screens/README.md`). A fresh user (`README.md`, "Running a file").
 
-**Unit tests:** API `test_aspirations`, `test_aspirations_table`; front end `screens/Aspirations.test.tsx`, `screens/Aspiration.test.tsx`, `domain/aspiration.test.ts`, `domain/aspirations.test.ts`, `hooks/useAspiration.test.tsx`.
+**Unit tests:** API `test_aspirations`, `test_aspirations_table`; front end `screens/Aspirations.test.tsx`, `domain/startStep.test.ts`, `screens/loading.test.tsx`, `screens/Aspiration.test.tsx`, `domain/aspiration.test.ts`, `domain/aspirations.test.ts`, `hooks/useAspiration.test.tsx`.
 
 ### ASP-01 An empty start
 - **Do:** open the Aspirations tab.
-- **Expect:** no aspiration cards; "Nothing here yet. Start with one sentence: a goal, or who you want to be."; Keep life running is a row; the gear is in the header. Nothing asks to set anything up. (The footer hint, "In order of priority. The first comes first when goals compete for time. Add one with +.", shows once there's an aspiration.)
+- **Expect:** no aspiration cards; a card, "Start with what matters to you", with **Name your first aspiration**; Keep life running is a row; the gear is in the header. Nothing else asks to set anything up. (The footer hint, "In order of priority. The first comes first when goals compete for time. Add one with +.", shows once there's an aspiration.)
 
 ### ASP-02 Add an aspiration with a why
 - **Do:** tap **+**, the **Aspiration** tab. Name "Be fit", why "so I can keep skiing for decades". Save.
-- **Expect:** Save is off until the name is filled. After saving, the sheet stays open on "Saved." with **Add a goal for this** and **Done**. Done closes it, and the tab shows a "Be fit" card with its why.
+- **Expect:** Save is off until the name is filled. After saving, the sheet stays open on "**Be fit** is saved." and "Next, a goal: something you can measure on the way there.", with **Done** and **Add a goal for this**. Done closes it, and the tab shows a "Be fit" card with its why.
 
 ### ASP-03 Add a goal for this
-- **Do:** add an aspiration "Keep a calm home" with no why. On "Saved.", tap **Add a goal for this**.
+- **Do:** add an aspiration "Keep a calm home" with no why. On "**Keep a calm home** is saved.", tap **Add a goal for this**.
 - **Expect:** the sheet switches to the Goal tab, showing only the goal types. Pick **Building**: "Keep a calm home" is selected under What's this for?. Close it without saving.
 
 ### ASP-04 Priority order
@@ -53,3 +53,11 @@ Flow 1, and the Aspirations tab and aspiration page (`../screens/README.md`). A 
 ### ASP-12 Navigation follows the model
 - **Do:** from the tab, tap a goal row on a card; then tap a card's body.
 - **Expect:** a goal row goes straight to its goal page; the card opens the aspiration. Back from each returns where it came from.
+
+### ASP-13 A new account's first step
+- **Do:** as a fresh user, before anything else, open Today, Week and the Aspirations tab. On Today, tap **Name your first aspiration**; name it "Be fit"; tap **Done**. Look at the three screens again. Then from the card, **Add a goal**, and save a building goal.
+- **Expect:**
+  - **Before:** Today shows the "Start with what matters to you" card above "Nothing planned today. The day is yours.", with no "0 of 0 done" and no bar. The Aspirations tab shows the same card. Week shows "Your weeks fill from your goals." with **Name your first aspiration ›**, and no counts line or bar. The card's button opens Add on the Aspiration tab.
+  - **After the aspiration:** each reads "Next: a goal for Be fit" (Week: **Add a goal ›**), and **Add a goal** opens Add on the Goal tab with "Be fit" selected.
+  - **After the goal:** no card or line anywhere; Week's counts line is back.
+  - **Loading:** no screen opens blank; if a read is slow, the heading and "Loading…" show.

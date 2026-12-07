@@ -14,11 +14,11 @@ Aspirations and goals are set up rarely; after that, the bank, the daily plan, c
 
 Rare: on first use, or when something changes. It captures why you want what you want.
 
-1. Tap **+** and pick **Aspiration**, or create one while setting a goal (flow 2).
+1. Tap **+** and pick **Aspiration**, or create one while setting a goal (flow 2). On a new account, Today, Week and the Aspirations tab point here: **Name your first aspiration**, then, once there's one, **Add a goal** for it, until a goal exists.
 2. Write it in your own words: "Be fit."
 3. The app asks one question: "What would this give you?" Your answer becomes the why: "so I can keep skiing, biking and playing hockey at a high level for decades."
 4. It goes last in priority. Move it up on its page if it should come first when aspirations compete for time.
-5. Saved. The sheet stays open on "Saved." with **Add a goal for this**, which leads to flow 2 with the new aspiration selected, and **Done**.
+5. Saved. The sheet stays open on "**Be fit** is saved." with **Add a goal for this**, which leads to flow 2 with the new aspiration selected, and **Done**.
 
 Branches:
 
