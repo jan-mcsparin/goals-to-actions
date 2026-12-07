@@ -23,7 +23,7 @@ Flows 2 (step 5) and 6: milestones, checking in, Not yet, moving dates, the time
 
 ### MS-05 Hit it
 - **Do:** Check in on "bench 155": "How did it go?", result "bench 157", **Hit it**.
-- **Expect:** a short "Milestone hit: bench 155" line; Next moves to "bench 165" at once; "1 of 4 hit"; Latest reads "bench 157", beside Started at "bench 145".
+- **Expect:** a short "Milestone hit: bench 155" line; Next moves to "bench 165" at once; "1 of 4 hit"; Latest reads "bench 157", and the Start row still reads "bench 145".
 
 ### MS-06 Not yet
 - **Do:** Check in on "bench 165", result "bench 160", **Not yet**.

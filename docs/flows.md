@@ -53,6 +53,7 @@ Branches:
   - **The urge rating** is low, some or strong. It's offered beside the answer once a day is answered and can be ignored; it's never a prompt. Clearing the answer clears the rating too, so the day is back to unknown.
   - **Where:** a quiet row on Today (and any opened day up to today), and the goal's page, which shows the run ("12 days held") and the last 28 days to fill in or change.
   - **Reached** when you say so. The app can point out that the urge has stayed low for a while, but never marks the goal reached itself.
+- **Change it later:** Edit goal changes the name, how you'll know, what it's for, where you started and the deadline, on a goal in any state. The type never changes: end the goal and start a new one, and its history stays.
 - **One-off goal:** set an optional deadline and a short list of steps. The steps are tasks that belong to the goal ("Step 3 of 6" is tasks done out of the goal's tasks, leaving out any you dropped), done in any order, since steps rarely depend on each other. Checking one off on Today finishes the step; there's nothing to mark a second time. A step that takes several sittings stays one unchecked task until it's finished, or you split it. A step is in one of three places: on a day, in this week's bank, or **Later** (waiting on the goal, in no week), and the steps keep the order you give them. Later has no due date: sending a step Later clears it, since a dated step would join its due week by itself. New steps start on Later. A one-off goal has no milestones.
 
 ## Flow 3: Fill the task bank
@@ -125,7 +126,7 @@ Branches:
 Whenever you want to look, plus a check-in at each milestone. It shows improvement, not just effort.
 
 1. **Per goal:** this week's pacing, milestones hit, and how far you've come from your baseline. On the goal's page:
-   - **Where you started:** "Started at" (the baseline) and "Latest" (the most recent check-in result), side by side as text. Nothing is calculated, since both are free text.
+   - **Where you started:** the baseline on the timeline's Start row, and "Latest" (the most recent check-in result) under the header. Nothing is calculated, since both are free text.
    - **The timeline** runs from Start through each milestone to the goal itself, with "1 of 6 hit" beside it. Each milestone shows its week ("Wk 9 · Nov 30"; the week the goal starts is Wk 1), or "No date".
    - **Next** is the first milestone that isn't hit. One marked "not yet" stays Next until it's hit, so a check-in never passes over a milestone. Once every milestone is hit, the goal is Next.
 2. **Overall:** each aspiration with its goals, so you can see the whole picture at a glance.
