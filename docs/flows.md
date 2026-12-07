@@ -138,7 +138,7 @@ Branches:
 
 - **Not yet:** the milestone is marked not yet with your result, and it stays Next. A card on the goal's page leads with progress since your baseline ("You started at … Now: …"), then offers: **keep the date**, **move it**, or **adjust the milestone** (its line and date). Each puts it back to upcoming. The card stays until you pick one, and never appears anywhere else.
 - **Moving a date pushes the later ones out, after a not yet only:** when **move it** or **adjust the milestone** moves a not-yet milestone's date later, every later milestone with a date moves by the same number of days, never past the goal's deadline (one that would lands on the deadline). The milestone stays Next. Undated ones stay undated, and moving a date earlier pulls nothing in.
-- **Editing a milestone** (its line or date, from its sheet) changes only that milestone: its status stays, no other date moves, and an upcoming one with a new date sorts into place. A not-yet one stays Next; a hit one stays where it is.
+- **Editing a milestone:** tapping any milestone opens its sheet: its line and date, **Order** (↑ ↓) for an undated upcoming one, **Check in** on Next, and Delete. Saving changes only that milestone: its status stays, no other date moves, and an upcoming one with a new date sorts into place. A not-yet one stays Next (its row reads "Not yet · Next"); a hit one stays where it is. **+ Add milestone** opens the same sheet for a new one.
 - **A milestone's date passes:** nothing changes by itself, and there's no badge. It reads like any other date until you check in.
 - **No date on the milestone:** Next check-in reads "Whenever you choose."
 
