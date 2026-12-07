@@ -42,32 +42,44 @@ Flow 2's branches: a quitting goal's daily answer and urge, and a one-off goal's
 **Setup:** a one-off goal "Clear the garage: car fits inside", no aspiration, deadline 30 days ahead.
 
 ### ONE-01 The page
-- **Expect:** **Steps**, "0 of 0 done" and **+ Add step**. No milestone timeline, no Next check-in and no Not yet card (a one-off goal has no check-ins).
+- **Expect:** **Steps**, "No steps yet" and **+ Add step**. No milestone timeline, no Next check-in and no Not yet card (a one-off goal has no check-ins).
 
-### ONE-02 Add steps
-- **Do:** + Add step: "Empty the left wall" (no date); "Book a skip" due 10 days ahead (a later week); "Sell the bike" (no date).
-- **Expect:** in the order added; "0 of 3 done". Each says where it is: "Due <Wkd, Mon D>" for the one due in a later week; nothing for one waiting. (A step due this week goes straight to the bank and reads "In the bank".)
+### ONE-02 Add steps, one after another
+- **Do:** + Add step. Type "Empty the left wall", Save; "Book a skip", Save; then choose **In the bank**, type "Sell the bike", Save. Close.
+- **Expect:** the sheet reads "Add step", "For Clear the garage. The sheet stays open for the next one.", with no tabs and no goal to pick, and **When** on **Later** with "It waits on the goal until you put it in a week or on a day." After each Save it stays open: "Step added.", What empty and focused, When as it was. The page lists them in the order added, "0 of 3 done": "Not in a week yet" twice, then "In this week's bank".
 
-### ONE-03 Put a waiting step on a day
-- **Do:** tap "Empty the left wall" → **Put on a day**, today → **Put it there**.
-- **Expect:** it shows on Today, and on the goal page with today's date.
+### ONE-03 A step's sheet
+- **Do:** tap "Book a skip".
+- **Expect:** the task sheet, headed "Step 2 of 3", with no link to the goal and no Swap. **When** is On a day · In the bank · **Later**, on Later. **Order** reads "2nd of 3" with ↑ and ↓. **Not doing it** and **Delete (made by mistake)**.
 
-### ONE-04 Tick a step on Today
-- **Do:** check it off on Today. Open the goal.
-- **Expect:** "1 of 3 done", the step ticked. On Today its row shows "Clear the garage".
+### ONE-04 Order
+- **Do:** in that sheet, ↑.
+- **Expect:** it reads "1st of 3", and the page lists "Book a skip" first; ↑ is now off. Offline, it says it can't reorder offline and nothing moves.
 
-### ONE-05 Tick a step on the page
+### ONE-05 Put a waiting step on a day, and Later again
+- **Do:** open "Empty the left wall" → On a day, today → Save. Then open "Sell the bike" → Later → Save.
+- **Expect:** "Set for <Wkd, Mon D>."; it shows on Today, and on the page with today's date. "Sell the bike" reads "Not in a week yet" ("Saved for later."), and has left Week's bank. Both work offline and show at once.
+
+### ONE-06 Tick a step on Today
+- **Do:** check "Empty the left wall" off on Today. Open the goal.
+- **Expect:** "1 of 3 done", the step ticked and reading "Done". On Today its row shows "Clear the garage".
+
+### ONE-07 Tick a step on the page
 - **Do:** tick "Book a skip" on the goal page.
 - **Expect:** "2 of 3 done" at once. Steps can be done in any order.
 
-### ONE-06 The last step asks nothing
+### ONE-08 The last step asks nothing
 - **Do:** put "Sell the bike" on today and tick it.
 - **Expect:** "3 of 3 done", and nothing asks whether the goal is reached. Reaching it is End goal → I reached it.
 
-### ONE-07 Read-only when not active
-- **Do:** pause the goal.
-- **Expect:** steps read-only: no + Add step, no Put on a day; **Delete step** stays.
+### ONE-09 Read-only when not active
+- **Do:** pause the goal; tap a step.
+- **Expect:** steps read-only: no + Add step; the sheet offers no Save, When or Order; **Delete (made by mistake)** stays.
 
-### ONE-08 A step in a later week
+### ONE-10 A step in a later week
 - **Do:** resume; add a step and put it on a day in a later week.
 - **Expect:** it can't be ticked until that week starts.
+
+### ONE-11 A step from Today
+- **Do:** put a step on today; tap its name on Today.
+- **Expect:** the task sheet as for a task you added: "Added by you", "From Clear the garage ›", Swap when the bank has something; no Later and no Order.
