@@ -14,11 +14,11 @@ Flow 9 and `../briefs/scheduling-and-other-weeks.md`: On a day, ‹ › to later
 
 ### LATER-02 Set a task on a later day
 - **Do:** "Dentist cleaning", On a day 9 days ahead, at 3 p.m.
-- **Expect:** "Set for <Wkd, Mon D>." It shows on that day when the week is stepped to.
+- **Expect:** "Set for <Wkd, Mon D>." Tapping it opens that day, where it shows; it also shows there when the week is stepped to.
 
 ### LATER-03 On a day for today
 - **Do:** "Post the letter", On a day, today.
-- **Expect:** "Added to today." and it's on Today.
+- **Expect:** "Added to today." and it's on Today. Added from Week, tapping that line opens Today.
 
 ### LATER-04 Step forward
 - **Do:** Week, tap ›.
@@ -94,9 +94,12 @@ Run these last, on any day before Sunday: a wrap-up can't be undone.
 
 ### LATER-20 Wrap up mid-week
 - **Do:** with next week planned, Week, this week: scroll to the bottom.
-- **Expect:** a quiet **Wrap up this week** link with "Whenever you like. If you don't, it closes on its own when Sunday ends." Tap it: the sheet says "<n> of <m> done this week.", then how many unfinished things move to next week's bank (tasks you added and fixed-day items) and how many sessions and recurring tasks just lapse (or "Everything is done. Nothing to carry over."), and "Next week becomes this week. This can't be undone." **Not yet** closes it, nothing changed.
+- **Expect:** a quiet **Wrap up this week** link with "Whenever you like. If you don't, it closes on its own when Sunday ends." Tap it: the sheet says "<n> of <m> done this week.", then how many unfinished things move to next week's bank (tasks you added and fixed-day items) and how many sessions and recurring tasks just lapse (or "Everything is done. Nothing to carry over." only when nothing is left undone), and "Next week becomes this week. This can't be undone." **Not yet** closes it, nothing changed. On a Sunday evening with tasks undone it reads the same way, from the week as it is (L7).
 
 ### LATER-21 After a mid-week wrap-up
 - **Do:** **Wrap up this week**, and confirm.
 - **Expect:** This week is the week that was next, starting today: the range runs from today ("Nov 12–22"), today and the days left until Sunday come first, dated ("Thu 12"), and the days-left count includes them. Today shows today with Pull from bank and the new week's bank; check one off and add a task to today: both count for the new week. **Last week** is the week wrapped up, Monday to Sunday. A goal's page and Keep life running count the new week as this week; change a target: this week's count follows at once, and no "From next week" line shows anywhere. Close and reopen the app offline: Today opens on today, from the phone.
 
+### LATER-22 Dates in another year
+- **Do:** in December, step Week forward past New Year; open a day there and a goal or step dated next year.
+- **Expect:** a date shows its year only when it isn't this year's: "Week of Jan 4, 2027", "Jan 4–10, 2027", the week across New Year as "Dec 28–Jan 3, 2027", "Monday · Jan 4, 2027" on the day; dates this year have no year.
