@@ -34,8 +34,8 @@ Flow 9 and `../briefs/scheduling-and-other-weeks.md`: On a day, ‹ › to later
 
 ### LATER-07 Counts and the week bar
 - **Expect:** every week shows a counts line, "● <n> for 1 goal · ● <n> upkeep · ● <n> added", and a small bar. For a week not yet open the counts are expected ones: 3 sessions, the trash, 1 added in the dentist's week. Check-ins and deadlines aren't counted. The counts line doesn't wrap at 390 px.
-- **Then:** add recurring "Stretch", every Thursday, under Be fit (API #74).
-- **Expect:** on this week (if Thursday is still ahead, or once it's placed) and on a week not yet open, the first count goes up by 1 and upkeep doesn't. Then delete "Stretch" (made by mistake) so the later steps read as written.
+- **Then:** add recurring "Stretch", weekly on a weekday still ahead this week, under Be fit (API #74).
+- **Expect:** on this week and on a week not yet open, the first count goes up by 1 and upkeep doesn't. Then delete "Stretch" (made by mistake) so the later steps read as written.
 
 ### LATER-08 A day of a week not yet open
 - **Do:** open the dentist's day.
