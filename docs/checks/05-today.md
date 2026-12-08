@@ -65,7 +65,7 @@ Flows 4 and 5 on the Today screen. A fresh user. Run it before about 9 p.m., so 
 
 ### TODAY-13b Move to another day
 - **Do:** "Call the bank"'s sheet: **Day** → three days ahead, **Save**.
-- **Expect:** it leaves today, and "Moved to <Day, Mon D>." shows. Any day from today on, in any week, is allowed for a task you added; a goal session or recurring task can move within its week only.
+- **Expect:** it leaves today, and "Moved to <Day, Mon D>." shows; tapping it opens that day. Any day from today on, in any week, is allowed for a task you added; a goal session or recurring task can move within its week only.
 
 ### TODAY-13c Not this time and Not doing it
 - **Do:** a goal session's sheet → **Not this time**; then a task you added → **Not doing it**.

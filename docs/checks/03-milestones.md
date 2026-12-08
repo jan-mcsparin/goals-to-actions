@@ -27,7 +27,8 @@ Flows 2 (step 5) and 6: milestones, checking in, Not yet, moving dates, the time
 
 ### MS-06 Not yet
 - **Do:** Check in on "bench 165", result "bench 160", **Not yet**.
-- **Expect:** "bench 165" stays Next. A quiet card under Next check-in leads with progress since the baseline ("You started at bench 145. Now: bench 160" or similar), then **Keep the date · Move the date · Adjust the milestone**. Latest reads "bench 160". No shame words.
+- **Expect:** the sheet stays open: the form is gone, and in its place the progress since the baseline, quoting what was typed ("You started at “bench 145”. Now: “bench 160”."), then **Keep the date · Move the date · Adjust the milestone**. Close it. "bench 165" stays Next, and a quiet card under Next check-in shows the same. Latest reads "bench 160". No shame words.
+- **Then:** Not yet again, and **Move the date** in the sheet: the Move the date sheet opens in its place. Cancel; the card is still there.
 
 ### MS-07 The card stays until a choice
 - **Do:** leave the page and come back.

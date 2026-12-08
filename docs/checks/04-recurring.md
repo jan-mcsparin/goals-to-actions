@@ -31,7 +31,8 @@ Flow 3, step 3, and the Keep life running page. A fresh user. Name today's weekd
 
 ### REC-07 Keep life running
 - **Do:** add a task with no goal, "Fill out my ballot", to the bank. Open Aspirations → **Keep life running**.
-- **Expect:** the items with no aspiration, each with its repeat, and the not-done task with no goal with where it sits (a day, the bank, a later week, or "Later"). The tasks only show: no check-off or placing here.
+- **Expect:** the items with no aspiration, each with its repeat, then **+ Add recurring**, and the not-done task with no goal with where it sits (a day, the bank, a later week, or "Later").
+- **Then:** **+ Add recurring** opens Add on the Recurring tab with no aspiration; one saved shows here. Tap "Fill out my ballot": the task sheet, as on Week's bank. Put it on a day: its row reads that day at once, and "Moved to <Wkd, Mon D>." opens that day when tapped. Tick another task in its sheet: it leaves the list. **Not doing it** on a third, confirmed: it goes.
 
 ### REC-08 Edit an item's name
 - **Do:** tap "Laundry" → the edit sheet. Rename it "Wash clothes". Save.

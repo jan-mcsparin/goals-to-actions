@@ -17,7 +17,7 @@ Flow 2's branches: a quitting goal's daily answer and urge, and a one-off goal's
 
 ### QUIT-03 Answer, then rate
 - **Do:** tap **Held**.
-- **Expect:** the row shows the answer, and **Low · Some · Strong** beside it, all optional. Tap **Some**: chosen. Tap Some again: cleared.
+- **Expect:** the row shows the answer, and **Urge (optional)** with **Low · Some · Strong** beside it, all optional. Tap **Some**: chosen. Tap Some again: cleared.
 
 ### QUIT-04 Change and clear
 - **Do:** tap the answer.
