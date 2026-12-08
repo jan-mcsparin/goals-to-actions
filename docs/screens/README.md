@@ -110,7 +110,7 @@ Designed with Jan on Nov 21. **Add, On a day** (#79), **Week, any week** with it
 - **A past day** (built) can be opened and its unfinished tasks ticked off: "Moved on to the next week · tap if you did it".
 - **Add, On a day** (built): When is **On today · In the bank · On a day**; On a day takes a day and an optional time, and the task stays there. Goal sits below them, though the image leaves it out.
 - **Coming up** (built): the next 12 weeks, one two-line row each: range, check-in and deadline counts (hollow ring), fullness bar, ▸/▾; then "● 8 for 3 goals · ● 5 upkeep · ● 2 added". The first two weeks open; open weeks list dated things by day, opening their day or goal, then See the week ›. Back says "‹ Week" or "‹ Today" by where it was opened; a day or goal opened from it comes back to it. Read online only: offline it says "Coming up needs a connection. It'll show once you're back online."
-- **Fullness:** counts tasks by origin (goal sessions dark blue, upkeep mid blue, added by hand pale blue). Week bars against a typical week of 25; day bars against the intensity cap, so they agree with "Full". Check-ins and deadlines are never counted. The image says "set" for the third count; the label is "added".
+- **Fullness:** counts tasks by origin (goal work dark blue: goal sessions and recurring items under an aspiration; upkeep mid blue: recurring items under none; added by hand pale blue). With goal work but no goal sessions the line reads "3 for goals" (API #74). Week bars against a typical week of 25; day bars against the intensity cap, so they agree with "Full". Check-ins and deadlines are never counted. The image says "set" for the third count; the label is "added".
 
 ## Core loop
 
