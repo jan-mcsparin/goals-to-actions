@@ -45,7 +45,7 @@ Flow 2 and the goal parts of flow 7: adding goals, the goal page, the weekly tar
 
 ### GOAL-09 Change the weekly target
 - **Do:** on "Be strong", edit the target from 3 to 4.
-- **Expect:** "This week: 0 of 4"; Week gains one session on a day after today (if a day is left), and nothing already on a day moves. If the days left can't hold the fourth, it says "Saved. 3 of 4 fit in what's left of this week, one a day. All 4 start Monday." and the page adds "· 3 fit in what's left". (From Sunday 6 p.m. it reads "From next week: 4 lifting sessions" instead; see `11-needs-time.md`.)
+- **Expect:** "This week: 0 of 4"; Week gains one session on a day after today (if a day is left), and nothing already on a day moves. If the days left can't hold the fourth, it says "Saved. 3 of 4 fit in what's left of this week, one a day. All 4 start Monday." and the page adds "· 3 fit in what's left".
 
 ### GOAL-09b A deleted session leaves the count
 - **Do:** on "Be strong" (3 sessions, all placed), open one session on Week and **Delete (made by mistake)**. Open the goal's page.

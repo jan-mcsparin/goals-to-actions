@@ -1,6 +1,6 @@
 # ADR-009: A week opens on Sunday evening and is drafted once
 
-**Date:** 2026-11-16 · **Status:** Accepted; the draft narrowed by ADR-013; opening on request, revisited 2026-12-04
+**Date:** 2026-11-16 · **Status:** Accepted; the draft narrowed by ADR-013; opening on request, revisited 2026-12-04 and built 2026-12-07 (API #76)
 
 ## Context
 
@@ -39,10 +39,12 @@ ADR-006 and ADR-008 left open when a week is filled and when the planner runs. W
 
 ## Revisited 2026-12-04: next week opens when the person asks
 
+Accepted and built 2026-12-07 (API #76, spec `plan-next-week`). It replaces the Decision above where they differ: the Sunday 6 p.m. opening, wrap-up from Sunday evening, and target changes from next week.
+
 From the brief [plan next week on any day](../briefs/plan-next-week-any-day.md) (Jan, 2026-12-04). A fixed time turned out to be a gate: some weeks Jan wants to settle next week on Friday, some on Sunday night. The principle: a time in the app is a default, never a gate. Prompts stay timed; capabilities don't.
 
 - **Next week opens when the person plans it,** from Week, on any day of the current week. Opening is the same as before: its recurring work is placed once (ADR-013), and this week is untouched.
-- **If they never do, it opens when the week starts,** on the first request on or after its Monday. The Sunday 6 p.m. opening goes. A setting can open it earlier on its own: Friday evening, Saturday morning or Sunday evening.
+- **If they never do, it opens when the week starts,** on the first request on or after its Monday. The Sunday 6 p.m. opening goes. A setting can open it earlier on its own: Friday at 6 p.m., Saturday at 7 a.m. or Sunday at 6 p.m. (Jan, 2026-12-07).
 - **Wrap-up is allowed whenever next week is open,** mid-week included (Jan, 2026-12-04). Unchanged otherwise: never required, never prompted, and carry-overs arrive when the week closes.
 - **Two weeks can be open for most of a week,** not only on Sunday evening. Everything that already acts on both open weeks (a pause, a new task, a recurring change, a target change) keeps doing so.
 
