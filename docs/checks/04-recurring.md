@@ -8,14 +8,14 @@ Flow 3, step 3, and the Keep life running page. A fresh user. Name today's weekd
 
 ### REC-01 The Recurring form
 - **Do:** **+**, the **Recurring** tab.
-- **Expect:** a name, **Fixed day** or **Flexible**, and an optional aspiration. Fixed offers every week on a weekday, or every month on the 1st to the 28th. Flexible offers once a week, 2 to 6 times a week, every two weeks, once a month. No yearly, no "every N weeks", no time of day.
+- **Expect:** a name, **Fixed day** or **Flexible**, and an optional aspiration. Fixed day shows **Every week · Every month**, every week to start, with **On** and **Mon** to **Sun**, Monday on. Tapping Monday alone leaves it on. Every month shows **Day**: the 1st to the 30th, then **Last day**; the 29th or 30th shows "In shorter months, the last day." Flexible offers once a week, 2 to 6 times a week, every two weeks, once a month. No yearly, no "every N weeks", no time of day.
 
 ### REC-02 A fixed-day item due today
-- **Do:** "Water the plants", Fixed day, every **T**, no aspiration. Save.
+- **Do:** "Water the plants", Fixed day, every week on **T** alone (turn **T** on, then Monday off unless T is Monday), no aspiration. Save.
 - **Expect:** "Added. It will show up in the plan when it's next due." A task "Water the plants" is on today (Today and Week), with nothing under its title (upkeep shows no aspiration).
 
 ### REC-03 A fixed-day item later this week
-- **Do:** "Take out the trash", every **L**.
+- **Do:** "Take out the trash", every week on **L** alone.
 - **Expect:** a task on **L**, not in the bank.
 
 ### REC-04 A flexible item
@@ -28,6 +28,10 @@ Flow 3, step 3, and the Keep life running page. A fresh user. Name today's weekd
 
 ### REC-06 The repeat reads back
 - **Expect:** the rows read "Every <T>", "Every <L>", "Once a week" (or as the app words it), "3 times a week". Add a monthly item on the 1st: "Monthly on the 1st".
+
+### REC-06a Several weekdays, and the last day of the month
+- **Do:** "Recycling", every week on **T** and **L**. Then "Pay the card", every month, **Last day**.
+- **Expect:** the rows read "Every <T> and <L>" and "Monthly on the last day". "Recycling" has a task on today and one on **L**, each checked off on its own. On Week, step to the week holding this month's last day: "Pay the card" is listed on that day (Nov 30 in November, Feb 28 in February). Edit "Recycling" to **L** alone: today's task goes if it's still open, and the **L** task stays; done, today's stays done. Then delete both (made by mistake) so the later steps read as written.
 
 ### REC-07 Keep life running
 - **Do:** add a task with no goal, "Fill out my ballot", to the bank. Open Aspirations → **Keep life running**.

@@ -162,8 +162,8 @@ Maintenance, or a practice kept up. Each creates tasks.
 | Name | |
 | Aspiration | Optional. With none, the item belongs to Keep life running. |
 | From goal | Optional: the goal whose practice this continues, set when a reached goal is kept as a recurring item. |
-| Schedule kind | **Weekly on** a weekday, **monthly on** a day from the 1st to the 28th, or **flexible**. |
-| Weekday, day of month | For the two fixed kinds. |
+| Schedule kind | **Weekly on** one to seven weekdays, **monthly on** a day from the 1st to the 31st, or **flexible**. |
+| Weekdays, day of month | For the two fixed kinds. Each weekday is its own task that week (Monday and Thursday: two). A day of the month past a month's end is that month's last day, so the 31st is the last day of every month. |
 | Times, period | Flexible only: 1 to 6 times a week, once every two weeks, or once a month. |
 | Starts on | The first day it can be due; a fixed item is first due on its first matching day from here. Also anchors a two-week period. |
 | Active | One on/off state. Turned off by hand and paused by retiring its aspiration are the same state; the audit log holds which. Retiring its aspiration and keeping its work going, or turning it on after its aspiration was retired, leaves it with no aspiration. |
