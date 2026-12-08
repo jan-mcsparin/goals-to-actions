@@ -1,8 +1,8 @@
 # Later weeks, On a day and Coming up
 
-Flow 9 and `../briefs/scheduling-and-other-weeks.md`: On a day, ‹ › to later weeks, a week that hasn't opened, Move and Remove, Coming up, fullness. Looking back is in `11-needs-time.md`, since a fresh user has no past. A fresh user.
+Flow 9 and `../briefs/scheduling-and-other-weeks.md`: On a day, ‹ › to later weeks, a week that hasn't opened, Move and Remove, Coming up, fullness; then planning next week and wrapping this week up on any day (spec 118). Looking back is in `11-needs-time.md`, since a fresh user has no past. A fresh user.
 
-**Unit tests:** API `test_any_week`, `test_coming_up`, `test_fullness`, `test_task_moves`, `test_fixed_day_moves`; front end `screens/Week.test.tsx`, `screens/ComingUp.test.tsx`, `screens/Day.test.tsx`, `domain/comingUp.test.ts`, `domain/notOpenDay.test.ts`, `hooks/useComingUp.test.tsx`.
+**Unit tests:** API `test_any_week`, `test_coming_up`, `test_fullness`, `test_task_moves`, `test_fixed_day_moves`; front end `screens/Week.test.tsx`, `screens/ComingUp.test.tsx`, `screens/Day.test.tsx`, `domain/comingUp.test.ts`, `domain/notOpenDay.test.ts`, `hooks/useComingUp.test.tsx`, `hooks/useWeek.test.tsx`, `components/WrapUpSheet.test.tsx`, `screens/Settings.test.tsx`.
 
 **Setup:**
 - Aspiration "Be fit"; building goal "Be strong: bench 175" under it, 3 sessions, a deadline 30 days ahead, and a milestone "bench 160" dated 16 days ahead.
@@ -22,7 +22,7 @@ Flow 9 and `../briefs/scheduling-and-other-weeks.md`: On a day, ‹ › to later
 
 ### LATER-04 Step forward
 - **Do:** Week, tap ›.
-- **Expect:** "Next week" with its range (before Sunday 6 p.m. it hasn't opened). Again: "Week of <date>". **This week** under the title goes back. **Coming up ›** right-aligned.
+- **Expect:** This week's header reads **Plan next week ›** (next week isn't planned yet, LATER-18). Tapped: "Next week" with its range. Again: "Week of <date>". **This week** under the title goes back. **Coming up ›** right-aligned.
 
 ### LATER-05 How far
 - **Do:** tap › until it stops; then ‹ back to This week, and ‹ once more.
@@ -30,14 +30,14 @@ Flow 9 and `../briefs/scheduling-and-other-weeks.md`: On a day, ‹ › to later
 
 ### LATER-06 A week that hasn't opened
 - **Do:** step to the week holding "Dentist cleaning".
-- **Expect:** the note "Only what's set to a day shows here. Recurring work is placed when this week opens, on the Sunday evening before." No Progress, no bank, no day bars. Its days list what's known: "Dentist cleaning at 3 p.m." on its day, "Take out the trash" on Tuesday, "Check in: Be strong" if the milestone falls this week, "Deadline: Be strong" if the deadline does. Empty days read "Nothing set yet".
+- **Expect:** the note "Only what's set to a day shows here so far. Recurring work is placed when that week is planned, or when it starts." (next week's note is in LATER-18). The counts are labelled "Expected, from your goals and recurring items". No Progress, no bank, no day bars. Its days list what's known: "Dentist cleaning at 3 p.m." on its day, "Take out the trash" on Tuesday, "Check in: Be strong" if the milestone falls this week, "Deadline: Be strong" if the deadline does. Empty days read "Nothing set yet".
 
 ### LATER-07 Counts and the week bar
 - **Expect:** every week shows a counts line, "● <n> for 1 goal · ● <n> upkeep · ● <n> added", and a small bar. For a week not yet open the counts are expected ones: 3 sessions, the trash, 1 added in the dentist's week. Check-ins and deadlines aren't counted. The counts line doesn't wrap at 390 px.
 
 ### LATER-08 A day of a week not yet open
 - **Do:** open the dentist's day.
-- **Expect:** the note, short: "Only what's set to a day shows here. Recurring work is placed when this week opens."; "Dentist cleaning" with a dashed circle (it can't be ticked), its sheet offering **Day** (no In the bank), **Not doing it** and **Delete (made by mistake)**; then **Also that day**, read-only, when a fixed-day item, check-in or deadline falls that day (open Tuesday or the check-in's day to see it). No progress bar, no check-off, no Pull from bank, no Swap. The back link names the week ("‹ Next week", "‹ Week of <date>") and goes back to it.
+- **Expect:** the note, short: "Only what's set so far. Recurring work is placed when that week is planned, or when it starts." (on a day of next week: "…when you plan next week, or when it starts."); "Dentist cleaning" with a dashed circle (it can't be ticked), its sheet offering **Day** (no In the bank), **Not doing it** and **Delete (made by mistake)**; then **Also that day**, read-only, when a fixed-day item, check-in or deadline falls that day (open Tuesday or the check-in's day to see it). No progress bar, no check-off, no Pull from bank, no Swap. The back link names the week ("‹ Next week", "‹ Week of <date>") and goes back to it.
 
 ### LATER-09 Move a set task
 - **Do:** "Dentist cleaning"'s sheet → **Day**, a day in another later week, **Save**.
@@ -48,7 +48,7 @@ Flow 9 and `../briefs/scheduling-and-other-weeks.md`: On a day, ‹ › to later
 - **Expect:** asks once: "Not doing “Paint the fence”? It stays in your history, and nothing counts against you.", **Cancel** then **Not doing it**. Confirmed, it's gone from the week and Coming up.
 
 ### LATER-10a Swap from next week
-- **Do:** on Sunday evening, with next week open and a task you added in this week's bank: open a day of next week, a task's sheet → **Swap**.
+- **Do:** after LATER-18, with next week planned and a task you added in this week's bank: open a day of next week, a task's sheet → **Swap**.
 - **Expect:** the list has next week's bank first, then the tasks you added to this week's bank. Pick one from this week's: it's on that day of next week at once, and gone from this week's bank. A goal session or recurring task in this week's bank isn't offered.
 
 ### LATER-11 Coming up
@@ -78,3 +78,25 @@ Flow 9 and `../briefs/scheduling-and-other-weeks.md`: On a day, ‹ › to later
 ### LATER-17 Fullness is a guide
 - **Do:** set 8 tasks on one later day.
 - **Expect:** nothing is refused, warned about or moved. Its week's bar just fills; no red.
+
+## Planning next week and wrapping up (spec 118)
+
+Run these last, on any day before Sunday: a wrap-up can't be undone.
+
+### LATER-18 Plan next week
+- **Do:** Week, this week. Tap **Plan next week ›**. Go offline and tap **Plan next week**: "Planning next week needs a connection. Nothing changed.", and nothing changes. Back online, tap it again.
+- **Expect:** next week, with "Expected, from your goals and recurring items" over its counts and the note "Only what's set to a day shows here so far. Plan it whenever you like, today included; if you don't, it's planned when the week starts.", with a **Plan next week** button. Not on Today or Coming up. Tap it: next week shows its sessions and the trash placed, with day bars and Progress, and the note "Planned <today's weekday, Mon D>. Move anything you like. Anything you added that's still undone this week joins the bank when the week turns." This week's header now reads **Next week ›**, and this week is unchanged. A day of next week reads "Next week is planned. Move anything you like."; its tasks can be moved, not checked off.
+
+
+### LATER-19 The planning time
+- **Do:** Aspirations → gear → Settings.
+- **Expect:** under intensity, "Weeks start on Monday." as plain text; **If I haven't planned next week, plan it**, set to "When the week starts (Monday)", offering Sunday evening, 6 p.m., Saturday morning, 7 a.m. and Friday evening, 6 p.m.; "You can always plan it earlier yourself, from Week." Pick **Friday evening**: saved at once, kept after leaving and coming back. Set it back.
+
+### LATER-20 Wrap up mid-week
+- **Do:** with next week planned, Week, this week: scroll to the bottom.
+- **Expect:** a quiet **Wrap up this week** link with "Whenever you like. If you don't, it closes on its own when Sunday ends." Tap it: the sheet says "<n> of <m> done this week.", then how many unfinished things move to next week's bank (tasks you added and fixed-day items) and how many sessions and recurring tasks just lapse (or "Everything is done. Nothing to carry over."), and "Next week becomes this week. This can't be undone." **Not yet** closes it, nothing changed.
+
+### LATER-21 After a mid-week wrap-up
+- **Do:** **Wrap up this week**, and confirm.
+- **Expect:** This week is the week that was next, starting today: the range runs from today ("Nov 12–22"), today and the days left until Sunday come first, dated ("Thu 12"), and the days-left count includes them. Today shows today with Pull from bank and the new week's bank; check one off and add a task to today: both count for the new week. **Last week** is the week wrapped up, Monday to Sunday. A goal's page and Keep life running count the new week as this week; change a target: this week's count follows at once, and no "From next week" line shows anywhere. Close and reopen the app offline: Today opens on today, from the phone.
+

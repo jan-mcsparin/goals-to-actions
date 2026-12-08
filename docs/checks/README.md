@@ -16,7 +16,7 @@ Each file is one run: it starts with a fresh user, and its checks build on each 
 | [04-recurring.md](04-recurring.md) | Recurring items, Keep life running, editing an item | 3 |
 | [05-today.md](05-today.md) | Today: the day in order, check off, values, by goal, the task sheet | 4, 5 |
 | [06-week.md](06-week.md) | Week: progress, days, the bank, full, intensity | 3, 4, 8 |
-| [07-later-weeks.md](07-later-weeks.md) | On a day, any week ahead, move and remove, Coming up, fullness | 9 |
+| [07-later-weeks.md](07-later-weeks.md) | On a day, any week ahead, move and remove, Coming up, fullness, planning next week and wrapping up | 9 |
 | [08-quitting-and-one-off.md](08-quitting-and-one-off.md) | A quitting goal's days, a one-off goal's steps | 2 |
 | [09-deleting.md](09-deleting.md) | Delete on everything, and Remove | 7 |
 | [10-sign-in-and-offline.md](10-sign-in-and-offline.md) | Sign-in, session ended, sign out, the stored plan and the queue | 5, ADR-010, ADR-012 |

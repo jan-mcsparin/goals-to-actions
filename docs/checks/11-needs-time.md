@@ -8,22 +8,21 @@ These need the clock to reach a moment (Sunday 6 p.m., Monday, two weeks later) 
 
 **What would make them runnable on demand** (not built; for when the checks become automated tests): a development-only setting that shifts the API's clock, refused unless the app runs locally, plus the browser's clock set to match (Playwright can; the DevTools MCP can't easily). That's a decision for later.
 
-**Unit tests:** API `test_close_week`, `test_at_close`, `test_wrap_up`, `test_still_matters`, `test_open_week`, `test_weeks`, `test_time_zone`, `test_check_off` (late check-offs), `test_any_week`, `test_goals` (slipped deadlines); front end `components/WrapUpSheet.test.tsx`, `components/StillMattersCard.test.tsx`, `api/nextWeek.test.ts`, `screens/Day.test.tsx` (past days), `storage/stillMattersNotNow.test.ts`.
+**Unit tests:** API `test_close_week`, `test_at_close`, `test_wrap_up`, `test_still_matters`, `test_open_week`, `test_weeks`, `test_time_zone`, `test_check_off` (late check-offs), `test_any_week`, `test_goals` (slipped deadlines); front end `components/WrapUpSheet.test.tsx`, `components/StillMattersCard.test.tsx`, `api/nextWeek.test.ts`, `hooks/useWeek.test.tsx`, `screens/Day.test.tsx` (past days), `storage/stillMattersNotNow.test.ts`.
 
 ## Sunday evening (from 6 p.m.)
 
-### TIME-01 Next week opens
-- **Expect:** Week's › shows **Next week** as an open week: its days with recurring work placed, its bank, Progress. Its tasks can be placed, sent back and swapped, not checked off.
+Planning and wrapping up on any day are in `07-later-weeks.md` (LATER-18 to LATER-21). What needs the clock is the setting planning next week on its own.
 
-### TIME-02 Wrap up this week
-- **Expect:** **Wrap up this week** at the bottom of Next week, and nowhere else. It opens a sheet listing what **Carries over to next week** and what **Ends with this week** (an empty list left out). **Not yet** closes it. **Wrap up this week** confirms; next week becomes the current one. No undo. Nothing prompts it.
+### TIME-01 The setting plans next week
+- **Do:** set **If I haven't planned next week, plan it** to **Sunday evening, 6 p.m.** (or Friday evening, or Saturday morning, and run at that time). Don't plan next week by hand.
+- **Expect:** after 6 p.m., this week's header reads **Next week ›**, and next week shows its recurring work placed with "Planned Sunday, <Mon D>. …". Before that moment it read **Plan next week ›**. With the setting on When the week starts, nothing is planned until Monday.
 
-### TIME-03 After wrapping up
-- **Expect:** Today is still Sunday's date; a task added to today goes onto today and, like a check-off that night, counts towards the new week (API #76).
+### TIME-02 Wrap up on Sunday
+- **Expect:** **Wrap up this week** at the bottom of this week once next week is planned. Confirmed, next week becomes the current one, with no leftover days (Sunday is its last). No undo. Nothing prompts it.
 
-### TIME-04 A target change once next week is open
-- **Do:** change a goal's target.
-- **Expect:** this week's count changes to the new target, and next week's sessions follow (API #76: a target change no longer waits for next week).
+### TIME-03 After wrapping up on Sunday
+- **Expect:** Today is still Sunday's date and a day of the week wrapped up; a task added to today and a check-off that night count towards the new week (API #76).
 
 ## A week closing (Monday, or after wrapping up)
 
