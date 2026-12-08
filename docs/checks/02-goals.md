@@ -7,36 +7,36 @@ Flow 2 and the goal parts of flow 7: adding goals, the goal page, the weekly tar
 **Setup:** add the aspiration "Be fit".
 
 ### GOAL-01 The type comes first
-- **Do:** **+**, the **Goal** tab.
-- **Expect:** only the type choice (building, quitting, one-off) shows; nothing else until one is picked. Picking one shows its questions; it can be changed before saving.
+- **Do:** **+** from the Aspirations tab, the **Goal** tab.
+- **Expect:** "What kind of goal?" and three cards: Building "Get better at something, week by week: lift more, run faster, save more.", Quitting "Stop a habit and keep it stopped.", One-off "Finish something once: a trip, a project, a move." Nothing else until one is picked. Picking one keeps the type at the top as segments, with its description, and shows its questions; no keyboard comes up. It can be changed before saving.
 
-### GOAL-02 The sentence splits at the colon
-- **Do:** building. Type "Be strong: bench 175, squat 350".
-- **Expect:** the label "Be strong" and the line "bench 175, squat 350" show back as you type.
+### GOAL-02 Each type's own fields and examples
+- **Do:** pick Building, then Quitting, then One-off.
+- **Expect:** each shows **Goal** and its finish line from the start, with no "Label:" line. Building: examples "Run 10k in under 50 minutes" and "A 10k in under 50:00", **Where are you now? (optional)** ("10k in 58 minutes"), **How many a week** filled with 3 and **Of what** ("runs") side by side. Quitting: "No phone in bed", "A month of nights without it", **How often now? (optional)** ("Most nights"), a start date. One-off: **Done when** ("Home, with the photos"), no where-you-are-now, no target.
 
-### GOAL-03 No colon asks for the line
-- **Do:** clear it and type "Run more".
-- **Expect:** the sentence is the label, and the form asks "How will you know you've got there?". Save stays off until there's a line.
+### GOAL-03 The goal needs its finish line
+- **Do:** building. Type "Run more" as the goal only.
+- **Expect:** Save stays off until **How you'll know you've got there** is filled, and on a building goal until **Of what** is too.
 
 ### GOAL-04 A building goal with a count target
-- **Do:** "Be strong: bench 175, squat 350"; What's this for? "Be fit"; Where are you now? "bench 145, squat 275"; target **Count**, 3, "lifting sessions". Save.
+- **Do:** Goal "Be strong", How you'll know "bench 175, squat 350"; What's this for? the "Be fit" chip; Where are you now? "bench 145, squat 275"; How many a week left at 3, Of what "lifting sessions". Save.
 - **Expect:** the sheet closes and the goal's page opens: "Saved. Add milestones when you're ready." The page shows the label, the line, "Be fit ›", the type with **Edit**, "bench 145, squat 275" on the timeline's Start row (no "Started at" line), the target "3 lifting sessions", "This week: 0 of 3 lifting sessions", **Pause · End goal** and a quiet **Delete goal** last. (On Saturday or Sunday fewer than 3 fit, and it says so, as in GOAL-04b.)
 - **Then:** Week shows its sessions, each "Lifting session", placed on days, today included, at most one a day for the days left this week, spread evenly.
 
 ### GOAL-04b Started late in the week
-- **Do:** only if today is Friday, Saturday or Sunday: add "Swim: a mile without stopping", target **Count**, 5, "swims". Save.
+- **Do:** only if today is Friday, Saturday or Sunday: add "Swim", "a mile without stopping", How many a week 5, Of what "swims". Save.
 - **Expect:** the goal's page opens on "Saved. 3 of 5 fit in what's left of this week, one a day. All 5 start Monday. Add milestones when you're ready." (2 of 5 on Saturday, 1 of 5 on Sunday) and reads "This week: 0 of 5 swims · 3 fit in what's left" (… 2 fit, … 1 fits); read again later in the week, it still says so. Week shows one "Swim" session on each day from today to Sunday (3, 2 or 1), never two on a day, and none in the bank. "Be strong"'s sessions haven't moved.
 
 ### GOAL-05 A building goal with an amount target
-- **Do:** add "Run: 10k under 50 min", under "Be fit", baseline "5k", target **Amount**: 25 miles over 4 sessions.
-- **Expect:** the page reads "25 miles over 4 sessions" and "This week: 0 of 25 miles". Its sessions are called "Run: 10k under 50 min".
+- **Do:** add "Run", "10k under 50 min", under "Be fit", Where are you now? "5k", target **Amount**: 25 miles over 4 sessions.
+- **Expect:** the page reads "25 miles over 4 sessions" and "This week: 0 of 25 miles". Its sessions are called "Run".
 
 ### GOAL-06 No aspiration
-- **Do:** add a building goal "Read more: 20 books a year" with What's this for? left as none, 2 sessions.
+- **Do:** add a building goal "Read more", "20 books a year", with What's this for? left on None, 2 a week of "reading sessions".
 - **Expect:** it saves; the tab lists it under **Other goals**. Back from its page goes to the Aspirations tab.
 
 ### GOAL-07 A new aspiration from the goal form
-- **Do:** add a goal and pick a new aspiration under What's this for?, "Learn things".
+- **Do:** add a goal and pick **+ New aspiration** under What's this for?; name it "Learn things".
 - **Expect:** the aspiration is made with the goal, last in priority, and the goal sits under it.
 
 ### GOAL-08 An optional deadline
@@ -85,6 +85,6 @@ Flow 2 and the goal parts of flow 7: adding goals, the goal page, the weekly tar
 
 ### GOAL-18 Edit a goal
 - **Setup:** add the aspiration "Verification: Be calm".
-- **Do:** on "Be strong", tap **Edit** beside the type. Rename it "Be stronger", pick "Verification: Be calm" under What's this for?, change Where you started to "bench 150, squat 280". Save. Then tap the timeline's Start row, and Cancel; tap the Goal row.
+- **Do:** on "Be strong", tap **Edit** beside the type. Rename it "Be stronger", pick "Verification: Be calm" under What's this for?, change Where you started to "bench 150, squat 280". Save. (Emptied, Where you started shows the type's example, "10k in 58 minutes".) Then tap the timeline's Start row, and Cancel; tap the Goal row.
 - **Expect:** the sheet opens filled in, ends with "Building goal. To change the type, end this goal and start a new one; its history stays.", and offers no type. After Save the page reads "Be stronger", "Verification: Be calm ›" and the Start row "bench 150, squat 280"; its sessions on Week keep going. The Start and Goal rows each open the same sheet. A deadline before the latest milestone's date can't be picked.
 - **Then:** a one-off goal's sheet asks **Done when** and has no Where you started; a reached goal's page has Edit too.

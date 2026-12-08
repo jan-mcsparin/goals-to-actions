@@ -73,7 +73,11 @@ Flows 4 and 5 on the Today screen. A fresh user. Run it before about 9 p.m., so 
 
 ### TODAY-14 Add from Today
 - **Do:** **+** from Today, Task tab.
-- **Expect:** **When** is preselected to **On today**. Save "Water the plants": "Added to today." shows above the tab bar and clears after about 5 seconds (or when tapped).
+- **Expect:** **When** is preselected to **On today**, with one **Time (optional)** (by or at) and "It goes on today's list."; no due date. In the bank shows **Due by (optional)** and no time instead; On a day the Day with the Time beside it. Save "Water the plants": "Added to today." shows above the tab bar and clears after about 5 seconds (or when tapped).
+
+### TODAY-14b Add opens on what the page implies
+- **Do:** tap **+** over each of: Today; a past day and a future day (from Week); a goal's page ("Be strong") and a paused goal's page; an aspiration's page ("Be fit"); Week, the Aspirations tab and Keep life running. Close it each time.
+- **Expect:** Today and a past day: Task, On today. A future day: Task, On a day, that day's date. "Be strong": Task, In the bank, the "Be strong" chip selected; a paused goal: None. "Be fit": the Goal tab, and after a type "Be fit" is selected. Elsewhere: Task, In the bank. Never the tab used last. Goals that share a label show their measurable line on their chips.
 
 ### TODAY-15 Today only changes because of you
 - **Do:** note today's list. Add a recurring item (flexible, 3 times a week) and a new building goal (2 sessions). Look at Today.

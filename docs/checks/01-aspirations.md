@@ -10,11 +10,11 @@ Flow 1, and the Aspirations tab and aspiration page (`../screens/README.md`). A 
 
 ### ASP-02 Add an aspiration with a why
 - **Do:** tap **+**, the **Aspiration** tab. Name "Be fit", why "so I can keep skiing for decades". Save.
-- **Expect:** Save is off until the name is filled. After saving, the sheet stays open on "**Be fit** is saved." and "Next, a goal: something you can measure on the way there.", with **Done** and **Add a goal for this**. Done closes it, and the tab shows a "Be fit" card with its why.
+- **Expect:** under the fields: "Who you want to be, or what you want your life to have. You'll add goals under it next." Save is off until the name is filled. After saving, the sheet stays open on "**Be fit** is saved." and "Next, a goal: something you can measure on the way there.", with **Done** and **Add a goal for this**. Done closes it, and the tab shows a "Be fit" card with its why.
 
 ### ASP-03 Add a goal for this
 - **Do:** add an aspiration "Keep a calm home" with no why. On "**Keep a calm home** is saved.", tap **Add a goal for this**.
-- **Expect:** the sheet switches to the Goal tab, showing only the goal types. Pick **Building**: "Keep a calm home" is selected under What's this for?. Close it without saving.
+- **Expect:** the sheet switches to the Goal tab, showing only the three type cards. Pick **Building**: the "Keep a calm home" chip is selected under What's this for?. Close it without saving.
 
 ### ASP-04 Priority order
 - **Do:** look at the tab, then open "Keep a calm home".
@@ -33,7 +33,7 @@ Flow 1, and the Aspirations tab and aspiration page (`../screens/README.md`). A 
 - **Expect:** "‹ Aspirations", the name and why, **+ Add a goal for Be fit**, **+ Add recurring**, Priority, **Edit name and why** and **Retire**. No Review anywhere. The This week bar shows once the aspiration has a goal (ASP-08).
 
 ### ASP-08 Retire
-- **Do:** first add a building goal under "Be fit" (Add sheet, Goal tab: building, "Be strong: bench 175", baseline "bench 145", 3 sessions a week). Back on "Be fit", tap **Retire**.
+- **Do:** first add a building goal under "Be fit" (Add sheet, Goal tab: building, "Be strong", "bench 175", Where are you now? "bench 145", 3 a week of "lifting sessions"). Back on "Be fit", tap **Retire**.
 - **Expect:** the sheet leads with what the aspiration has seen (goals active, recurring items), then one choice, **Pause them** selected by default, or **Keep them going**. Confirm with Pause them. "Be fit" moves to **Retired (1)**, collapsed, on the tab. Nothing counts against anyone; no shame words.
 - **Then:** "Be strong" is paused, and its sessions are gone from this week's days and bank (Week).
 
@@ -57,7 +57,7 @@ Flow 1, and the Aspirations tab and aspiration page (`../screens/README.md`). A 
 ### ASP-13 A new account's first step
 - **Do:** as a fresh user, before anything else, open Today, Week and the Aspirations tab. On Today, tap **Name your first aspiration**; name it "Be fit"; tap **Done**. Look at the three screens again. Then from the card, **Add a goal**, and save a building goal.
 - **Expect:**
-  - **Before:** Today shows the "Start with what matters to you" card above "Nothing planned today. The day is yours.", with no "0 of 0 done" and no bar. The Aspirations tab shows the same card. Week shows "Your weeks fill from your goals." with **Name your first aspiration ›**, and no counts line or bar. The card's button opens Add on the Aspiration tab.
+  - **Before:** Today shows the "Start with what matters to you" card above "Nothing planned today. The day is yours.", with no "0 of 0 done" and no bar. The Aspirations tab shows the same card. Week shows "Your weeks fill from your goals." with **Name your first aspiration ›**, and no counts line or bar. The card's button opens Add on the Aspiration tab, and so does **+**.
   - **After the aspiration:** each reads "Next: a goal for Be fit" (Week: **Add a goal ›**), and **Add a goal** opens Add on the Goal tab with "Be fit" selected.
   - **After the goal:** no card or line anywhere; Week's counts line is back.
   - **Loading:** no screen opens blank; if a read is slow, the heading and "Loading…" show.

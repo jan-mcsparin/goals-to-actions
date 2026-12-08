@@ -6,7 +6,7 @@ Flow 2's branches: a quitting goal's daily answer and urge, and a one-off goal's
 
 ## Quitting
 
-**Setup:** aspiration "Be well"; a quitting goal "No sugar: don't want it anymore" under it (the colon splits it into the goal and its finish line), start date today, "Where are you now?" left empty.
+**Setup:** aspiration "Be well"; a quitting goal "No sugar" under it, How you'll know "don't want it anymore", start date today, "How often now?" left empty.
 
 ### QUIT-01 The form
 - **Do:** while adding it, look at the Goal tab with Quitting picked.
