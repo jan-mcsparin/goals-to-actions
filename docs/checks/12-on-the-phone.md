@@ -38,8 +38,8 @@ Open it, read the day, check things off. One tap each? Is the order right? Does 
 ### FEEL-02 Adding on the go
 Add a task in a few seconds, from wherever you are in the app. Does the line saying where it went tell you enough?
 
-### FEEL-03 Sunday evening
-Look at next week, place what's in the bank, wrap up. Is that a few taps, and does it feel optional?
+### FEEL-03 Planning next week
+On whatever day suits you, plan next week, place what's in the bank, wrap up. Is that a few taps, and does it feel optional? Does leaving it to the setting feel just as fine?
 
 ### FEEL-04 A week of real use
 Real goals, real recurring items. After a week: does the plan match your life? Anything placed where you didn't want it, or missing? Anything that felt like nagging?
