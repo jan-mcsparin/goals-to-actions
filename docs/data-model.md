@@ -55,7 +55,10 @@ A **week** is named by the date of its Monday.
 | Name | A short name (lowercase letters, digits and dashes, unique) that the sign-in command finds the user by. Only the command reads it. The founder's account is `founder`. |
 | Intensity | Going hard, normal (the default) or easing off. Sets the daily task cap (3, 4 or 6) that Week shows a day against. A guide, never enforced (ADR-013). |
 | Last-known time zone | A zone name (`America/Denver`), sent by the phone with each request. Not a setting; there's nothing to change when you travel. |
-| Planned through week | The latest week that has been opened: its bank filled and its recurring work placed. From 6 p.m. on Sunday this is next week (ADR-009). |
+| Planned through week | The latest week that has been opened: its bank filled and its recurring work placed. Once the person plans next week, or it opens at the time they chose, this is next week (ADR-009). |
+| Plan next week | When an unplanned next week opens on its own: when the week starts (the default), Sunday at 6 p.m., Saturday at 7 a.m. or Friday at 6 p.m., by the phone's clock. |
+| Next week opened on | The day next week was last opened ahead of its start, for Week's "Planned Tuesday." |
+| Wrapped up on | The day of the last wrap-up. The rest of that week's days belong to the week after (see the rules below). |
 | Closed through week | The latest week that has been closed. The current week is the one after it or the phone's week, whichever is later, so the week never goes backwards. |
 
 Sign-in is a passkey with a session in a cookie ([ADR-012](adr/0012-sign-in-with-a-passkey.md)). A user is added by a command run inside AWS, which also makes their first one-time code; there is no sign-up.
@@ -196,7 +199,7 @@ One row for each week a task is in play. This is the plan: there is no separate 
 | Field | Notes |
 | --- | --- |
 | Task, week | One row per task per week, among rows not deleted. |
-| Planned day | A day in that week. Empty means the task is in that week's bank. |
+| Planned day | A day in that week, or in the remaining days of the week before after a wrap-up. Empty means the task is in that week's bank. |
 | Placed by hand | Set when you put the task on a day yourself; cleared when it goes back to the bank. The planner never moves these. |
 | Outcome | Empty while the week is in play for the task. Then **done**, **rolled over**, **lapsed**, **dropped** or **set aside**. |
 
@@ -214,7 +217,7 @@ What the screens show comes from these rows:
 | A step sent Later | Its row in play is deleted, so the week never had it, and it waits on the goal again (`sendTaskLater`). Only a step that isn't done. |
 | A waiting step put on a day from the goal's page | A row on that day, in that day's week, placed by hand (`placeTask`), set aside if the goal isn't active. Any waiting task can be placed this way. |
 | Times carried over | The task's rows with the outcome rolled over. A flexible item carrying inside its period is rolled over too, which is why it is never asked "Still matter?". |
-| Next week, from Sunday evening | The next week's rows, made when it opens. They can be moved but not checked off until that week is the current one. |
+| Next week, once it's open | The next week's rows, made when it opens. They can be moved but not checked off until that week is the current one. |
 | Pinned to a later week | A row for that week with a planned day, placed by hand. Offered by the Add sheet's **On a day** (built in the API, the Add sheet to come; `briefs/scheduling-and-other-weeks.md`). A move to another week moves this row; set aside with its goal, it comes back on its day. |
 
 **How a week ends for an unfinished task:**
@@ -234,7 +237,7 @@ A lapse isn't final. A check-off can come late from a past day the person opens,
 
 A week ends when its Sunday is over, or when the person wraps it up (ADR-009). A week that was never opened is never filled after the fact. It can hold rows only for tasks pinned to a day in it; when it is skipped, those carry over like any unfinished hand-added task.
 
-**Set aside** is what happens to a goal's unfinished tasks when it's paused, ended or reached, to a recurring item's when it's turned off, and to both when an aspiration is retired with its work paused. It includes tasks placed by hand, and covers every open week: this one and, from Sunday evening, the next. The row keeps its planned day but no day shows it. A task added under a goal that isn't active (queued offline while another device paused it) is saved set aside too, and comes back with the goal: a create is never refused. Unchecking a task whose goal isn't active, or whose item is off, leaves it set aside too. (The first model called this "skipped", which read like "Back to bank". It isn't.)
+**Set aside** is what happens to a goal's unfinished tasks when it's paused, ended or reached, to a recurring item's when it's turned off, and to both when an aspiration is retired with its work paused. It includes tasks placed by hand, and covers every open week: this one and, once it's open, the next. The row keeps its planned day but no day shows it. A task added under a goal that isn't active (queued offline while another device paused it) is saved set aside too, and comes back with the goal: a create is never refused. Unchecking a task whose goal isn't active, or whose item is off, leaves it set aside too. (The first model called this "skipped", which read like "Back to bank". It isn't.)
 
 **Coming back** (resume, reopen, go again, turning an item on):
 
@@ -298,7 +301,7 @@ No screen reads it. It's for recovery, debugging, and questions nobody has asked
 - A generated task is unique for its goal or recurring item, its period and its number. A deleted one still counts, so a deleted session isn't made again.
 - A task has at most one row per week, and at most one row with no outcome.
 - A task's state and its rows agree: done, dropped and lapsed tasks have no row still in play, and a done task's last row is done.
-- A planned day falls inside its row's week. So when today is before the current week (after a wrap-up, or a flight west), nothing can be placed on today, and a task added to today is saved in the bank.
+- A planned day falls inside its row's week, with one exception: after a wrap-up, the rest of the closed week's days belong to the new current week (API #76). When today is before the current week (after a wrap-up, or a flight west), a task put on today or a later day of that week gets a row in the current week, and counts there. The database allows a day up to a week before the row's Monday.
 - Nothing is placed on a day before today. A fixed-day recurring task never goes to the bank and moves only to another day of its own week, placed by hand (so a change to its item leaves it there). One that carried over is placed like any task.
 - The planner places only recurring work: fixed-day tasks, goal sessions and flexible recurring tasks (ADR-013). It never writes to a row placed by hand. A week's first placement may use any day from today on; after it, the planner writes only to days after today. This is what keeps Today from changing on its own.
 - A milestone's date falls between its goal's start and deadline; a deadline is never before the start date.

@@ -42,7 +42,7 @@ Rare: a few times a year per aspiration. It defines concretely what reaching the
 4. **Baseline:** "Where are you now?" (bench 145, squat 275, deadlift 315), or "How often now?" for a quitting goal; a one-off has none. Realistic targets depend on this.
 5. **Milestones:** you add checkpoints, each with a measurable line and an optional date (week 8: bench 155, squat 300, deadlift 345). A date falls between the goal's start and its deadline. The goal itself is the final milestone. In the app the short Add form saves the goal first and opens its page: "Saved. Add milestones when you're ready." ("steps" for a one-off goal). Milestones are added there; a one-off goal has steps instead, which are tasks. Back from that page goes to the goal's aspiration, or to the Aspirations tab when it has none, whichever screen the + was tapped over. App suggestions come later.
 6. **Optional deadline** for the goal, whatever its type. Opt-in only, and never before the goal's start date.
-7. **Weekly target:** you enter it ("How many a week", starting at 3, "Of what"), and change it on the goal's page. It's either a count ("3 lifting sessions a week") or an amount over a number of sessions ("25 miles over 4 runs"). A count is met by tasks done; an amount by the values logged on them. A change takes effect this week, so "1 of 3" can become "1 of 4" midweek; earlier weeks keep the target they had. On Sunday evening, once next week is open, it takes effect from next week instead. A goal's sessions start in the week of its start date, and a goal made or brought back midweek gets at most one session for each day left in that week. App suggestions come later.
+7. **Weekly target:** you enter it ("How many a week", starting at 3, "Of what"), and change it on the goal's page. It's either a count ("3 lifting sessions a week") or an amount over a number of sessions ("25 miles over 4 runs"). A count is met by tasks done; an amount by the values logged on them. A change takes effect this week, so "1 of 3" can become "1 of 4" midweek; earlier weeks keep the target they had. Once next week is open, it follows too. A goal's sessions start in the week of its start date, and a goal made or brought back midweek gets at most one session for each day left in that week. App suggestions come later.
 8. The app puts this week's tasks for the goal into the bank (flow 3).
 
 Branches:
@@ -60,7 +60,7 @@ Branches:
 
 Mostly automatic, once a week. The bank holds everything to get done this week, before it's assigned to days.
 
-1. When a week opens, at 6 p.m. on the Sunday before it, the app fills its bank with:
+1. When a week opens (when you plan it from Week, on any day of the week before; otherwise when it starts, or at the time you chose in Settings), the app fills its bank with:
    - goal tasks from weekly targets (3 lifting sessions),
    - steps from one-off goals that are due this week (a step is a task, so it arrives like any task with a due date),
    - recurring maintenance due this week (laundry, rent),
@@ -76,18 +76,18 @@ Mostly automatic, once a week. The bank holds everything to get done this week, 
 
 Branches:
 
-- **Later weeks:** the app's plan exists for the current week and, from Sunday evening, the next one. Further out, a task waits in the upcoming list, or is pinned to a day with **On a day**: its row waits in that week, and the planner places recurring work around it when the week opens. A task set to a day can be moved to another day in any week, from its task sheet, or dropped if you're not doing it. If nobody opens that week, the task carries into the week the person comes back to, once.
+- **Later weeks:** the app's plan exists for the current week and, once it's planned, the next one. Further out, a task waits in the upcoming list, or is pinned to a day with **On a day**: its row waits in that week, and the planner places recurring work around it when the week opens. A task set to a day can be moved to another day in any week, from its task sheet, or dropped if you're not doing it. If nobody opens that week, the task carries into the week the person comes back to, once.
 - **A task with no goal:** fine. It's maintenance or a one-time life task ("fill out my ballot"), usually with a due date, and still part of the day. Things that come around once a year can be yearly recurring items instead, once those are offered.
 - **A full bank:** it's your list to place from, not a backlog. Nothing in it is late, and the app doesn't suggest what to push or drop.
 
 ## Flow 4: Plan today
 
-The heart of the app. The app places the recurring work, which has an obvious place; you place the rest, which only you know where it fits (ADR-013). Planning is a few taps on Sunday evening, or as the week goes.
+The heart of the app. The app places the recurring work, which has an obvious place; you place the rest, which only you know where it fits (ADR-013). Planning is a few taps whenever you plan next week, or as the week goes.
 
 1. **When the week opens:** the app places the week's recurring work, once.
    - **Fixed-day items** go on their day ("trash every Tuesday", "rent on the 1st").
    - **A goal's weekly sessions and flexible recurring items** are spread evenly across the week: 3 lifting sessions go on Monday, Wednesday and Friday. Where there's a choice, they go on the lighter days, maintenance first, then goals in the order of their aspirations.
-   - **Everything else waits in the bank:** tasks you added, a one-off goal's steps, tasks now due, and carry-overs. You put them on days yourself, on Next week from Sunday evening or any time during the week.
+   - **Everything else waits in the bank:** tasks you added, a one-off goal's steps, tasks now due, and carry-overs. You put them on days yourself, on Next week once it's planned or any time during the week.
    - **The cap is a guide** (flow 8). A day that reaches it shows as full; the app doesn't hold anything back or move anything because of it.
 2. **Throughout the week:** the plan is yours to change. You can look ahead at any day and adjust it, and there's no finalize step. Today's plan changes only because of something you did.
 3. **Whenever you open it** (often the next morning): today's plan is shown as the day in order: timed tasks at their times, then the rest, with done tasks sinking to the bottom, and free time after. Free time is the time tasks don't fill; it holds no tasks. **By goal** shows the same tasks grouped instead: keeping life running, then a card per goal.
@@ -148,7 +148,7 @@ Mostly automatic. The app asks short questions only when something suggests it s
 
 **Weekly rollover (end of each week):**
 
-The week closes when Sunday ends: on Monday, the first time the app is opened. Or sooner, if you choose. From Sunday evening the Week screen shows **Next week**, and on it **Wrap up this week**. A short sheet says what carries over and what ends with the week. Confirming closes the week then and makes next week the current one, so anything done later that night counts towards it. Until Monday, a new task goes to the bank, not onto today. There's no undo. It's never asked for: leave it, and the week closes by itself.
+The week closes when Sunday ends: on Monday, the first time the app is opened. Or sooner, if you choose. Once next week is open, on any day, Week shows **Wrap up this week**. A short sheet says what carries over and what ends with the week. Confirming closes the week then and makes next week the current one. The rest of the old week's days, today included, belong to the new week: a task put on one, or added to today, stays there and counts towards the new week, and so does anything done on them. The app doesn't place recurring work on them. There's no undo. It's never asked for: leave it, and the week closes by itself.
 
 1. Unfinished tasks you added yourself, a one-off goal's steps included, move into next week's bank, with no penalty. So do fixed-day recurring items: rent missed on the 1st still has to be paid.
 2. Unfinished weekly-target tasks lapse: a week of 1 of 3 is followed by a week of 3, not 5. A flexible recurring item lapses at the end of its period (laundry not done this week is replaced by next week's). Nothing counts against you, and the miss stays in your history.
@@ -232,7 +232,7 @@ Settled questions (kept so the reasoning isn't lost):
 - Decided: deleting an aspiration leaves its goals and items with none; deleting a recurring item keeps its done tasks; no undo (Nov 19).
 - Decided: a recurring item is on or off; paused by a retired aspiration and turned off by hand are the same state (Nov 13).
 - Decided: aspirations have no Review. Its choices repeated Edit, move up or down and Retire, which sit on the aspiration's page anyway.
-- Decided: a week opens at 6 p.m. on the Sunday before it, and closes when Sunday ends or when you wrap it up. There's no job, and a week nobody opened is skipped (Nov 16, ADR-009).
+- Decided: a week opens at 6 p.m. on the Sunday before it, and closes when Sunday ends or when you wrap it up. There's no job, and a week nobody opened is skipped (Nov 16, ADR-009). Changed Dec 4: next week opens when you plan it, on any day, or when it starts, or at the time you chose; wrap-up is allowed any day once next week is open (ADR-009 revisited, API #76).
 - Decided: the app places a week's recurring work once, then only places new recurring work as it arrives. "Back to bank" means the bank, and a freed slot isn't refilled (Nov 16, replacing "any change reflows the rest of the week's draft").
 - Decided: the cap is 3, 4 or 6 tasks a day and counts everything on the day. It's a guide shown on Week: the app never moves or refuses anything because of it (Nov 19, replacing "the planner never takes a day over the cap" from Nov 16).
 - Decided: a day is full once it reaches the cap (4 tasks on Normal), so the mark is consistent; some days just have to be busy, and nothing is capped or removed. The planner doesn't look at the cap when it places recurring work (Nov 19).
@@ -241,7 +241,7 @@ Settled questions (kept so the reasoning isn't lost):
 - Decided: wrapping up doesn't change what rolls over. Sessions still lapse; a week of 1 of 3 is followed by 3 (Nov 16).
 - Decided: ending or reaching a goal sets its unfinished tasks aside like a pause, and so does turning a recurring item off. Coming back makes the current week's sessions fresh (Nov 16, replacing "ending moves no tasks").
 - Decided: a recurring item under an aspiration is planned as goal work at that priority; one with none is maintenance (Nov 16).
-- Decided: once next week is open, a target change takes effect from next week. Every other change acts on both open weeks (Nov 16).
+- Decided: a target change takes effect this week, and in next week too once it's open, like every other change (Dec 4, replacing "from next week once it's open" from Nov 16, which would have frozen this week's target for days).
 - Decided: changing a recurring item moves this week's work, not only from its next period. Only tasks the app placed or in the bank move, to a new day from today on; a count change acts like a target change; carry-overs stay (Nov 20 and 25, API #49).
 - Decided: only tasks you added and fixed-day items are asked "Still matter?". A flexible item's period is whole weeks; a month is the weeks whose Monday falls in it (Nov 16).
 - Decided: a check-off that arrives late, dated inside a closed week, still counts: a lapse isn't final (Nov 16).

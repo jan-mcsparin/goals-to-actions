@@ -19,11 +19,11 @@ These need the clock to reach a moment (Sunday 6 p.m., Monday, two weeks later) 
 - **Expect:** **Wrap up this week** at the bottom of Next week, and nowhere else. It opens a sheet listing what **Carries over to next week** and what **Ends with this week** (an empty list left out). **Not yet** closes it. **Wrap up this week** confirms; next week becomes the current one. No undo. Nothing prompts it.
 
 ### TIME-03 After wrapping up
-- **Expect:** Today is still Sunday's date, but a task added now goes to the bank, not onto today; a check-off that night counts towards the new week.
+- **Expect:** Today is still Sunday's date; a task added to today goes onto today and, like a check-off that night, counts towards the new week (API #76).
 
-### TIME-04 A target change waits for next week
+### TIME-04 A target change once next week is open
 - **Do:** change a goal's target.
-- **Expect:** "From next week: <n> …"; this week's count is unchanged.
+- **Expect:** this week's count changes to the new target, and next week's sessions follow (API #76: a target change no longer waits for next week).
 
 ## A week closing (Monday, or after wrapping up)
 
