@@ -94,7 +94,7 @@ Run these last, on any day before Sunday: a wrap-up can't be undone.
 
 ### LATER-20 Wrap up mid-week
 - **Do:** with next week planned, Week, this week: scroll to the bottom.
-- **Expect:** a quiet **Wrap up this week** link with "Whenever you like. If you don't, it closes on its own when Sunday ends." Tap it: the sheet says "<n> of <m> done this week.", then how many things you added move to next week's bank and how many sessions and recurring tasks just lapse (or "Everything is done. Nothing to carry over."), and "Next week becomes this week. This can't be undone." **Not yet** closes it, nothing changed.
+- **Expect:** a quiet **Wrap up this week** link with "Whenever you like. If you don't, it closes on its own when Sunday ends." Tap it: the sheet says "<n> of <m> done this week.", then how many unfinished things move to next week's bank (tasks you added and fixed-day items) and how many sessions and recurring tasks just lapse (or "Everything is done. Nothing to carry over."), and "Next week becomes this week. This can't be undone." **Not yet** closes it, nothing changed.
 
 ### LATER-21 After a mid-week wrap-up
 - **Do:** **Wrap up this week**, and confirm.
