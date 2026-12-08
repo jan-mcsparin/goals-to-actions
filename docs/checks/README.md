@@ -22,6 +22,7 @@ Each file is one run: it starts with a fresh user, and its checks build on each 
 | [10-sign-in-and-offline.md](10-sign-in-and-offline.md) | Sign-in, session ended, sign out, the stored plan and the queue | 5, ADR-010, ADR-012 |
 | [11-needs-time.md](11-needs-time.md) | Checks that need a day or a week to pass: not runnable on demand yet | 7, 9 |
 | [12-on-the-phone.md](12-on-the-phone.md) | For Jan on the iPhone: install, instant open, how it feels | ADR-004 |
+| [13-labels.md](13-labels.md) | Every field named by its visible label, for screen readers | — |
 
 Check ids are the file's area and a number (`TODAY-04`). Keep an id when a check changes; give a new check the next number.
 
