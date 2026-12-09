@@ -117,3 +117,7 @@ Run these last, on any day before Sunday: a wrap-up can't be undone.
 ### LATER-25 Re-plan next week, and when it isn't offered
 - **Do:** with next week planned, open Next week and tap **Re-plan next week**. Then turn the connection off and re-plan this week.
 - **Expect:** "Re-plan next week?" (screen `e2`), with no From tomorrow / Include today, and **Re-plan** spreads next week's sessions as at opening; this week is unchanged. Offline: "Re-planning needs a connection. Nothing changed." No re-plan link shows on a past week, a later week, next week before it's planned, or a week where everything the app placed is behind today or placed by hand.
+
+### LATER-26 Re-plan after a mid-week wrap-up
+- **Do:** on a Thursday, with next week planned and a goal with sessions, **Wrap up this week** and confirm. On the new This week, tap **Re-plan the rest of this week**.
+- **Expect:** the link is there while the new week's sessions wait from Monday, and the sheet offers **From tomorrow** and **Include today**. **Re-plan** with From tomorrow spreads the sessions and flexible tasks over the days from tomorrow to next Sunday, at most one a day from each, so some land on the days before Monday; today is untouched. They show at once, the counts on Week read as before, and a tap on the toast puts them back. A new goal made afterwards still gets its sessions from Monday.
