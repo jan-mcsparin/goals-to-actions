@@ -44,7 +44,7 @@ Help a person keep moving their life forward and improving over years, while als
 - **Ask, don't direct.** The only unprompted questions: "Still matter?" (a task carried over for two weeks: keep, schedule, drop) and "This one slipped" (an opt-in deadline passed: push it back, or end the goal for now).
 - **Quitting goals never count silence against you.** A day with no answer is unknown, not a slip. The urge rating (low, some, strong) sits quietly beside the daily yes/no on some days and can be ignored; it isn't a prompt.
 - **No review prompts, and no Review.** A goal is changed (target, pause, end) from its page when the person wants.
-- **No pace prompts.** Intensity (Going hard / Normal / Easing off) is set by the person, defaults to Normal, and stays until changed.
+- **No pace prompts.** Intensity (Going hard / Normal / Easing off) is set by the person, defaults to Normal, and stays until changed. A plain status like "5 days left · on pace" is fine; asking or pushing the person to speed up is not.
 - **No shame.** Rollovers carry no penalty. Falling short is **"not yet"**: lead with progress since baseline, then offer keep / move / adjust.
 - When a goal is reached, lead with what was achieved, then ask what's next, and offer to keep the practice as a recurring item.
 - **Deadlines are opt-in.**

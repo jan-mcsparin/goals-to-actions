@@ -20,7 +20,7 @@ Flow 2 and the goal parts of flow 7: adding goals, the goal page, the weekly tar
 
 ### GOAL-04 A building goal with a count target
 - **Do:** Goal "Be strong", How you'll know "bench 175, squat 350"; What's this for? the "Be fit" chip; Where are you now? "bench 145, squat 275"; How many a week left at 3, Of what "lifting sessions". Save.
-- **Expect:** the sheet closes and the goal's page opens: "Saved. Add milestones when you're ready." The page shows the label, the line, "Be fit ›", the type with **Edit**, "bench 145, squat 275" on the timeline's Start row (no "Started at" line), the target "3 lifting sessions", "This week: 0 of 3 lifting sessions", **Pause · End goal** and a quiet **Delete goal** last. (On Saturday or Sunday fewer than 3 fit, and it says so, as in GOAL-04b.)
+- **Expect:** the sheet closes and the goal's page opens: "Saved. Add milestones when you're ready." The page shows the label, the line, "Be fit ›" (left out when back already goes there: opened from Add, back reads "‹ Be fit"), the type with **Edit**, "bench 145, squat 275" on the timeline's Start row (no "Started at" line), the target "3 lifting sessions", "This week: 0 of 3 lifting sessions", **Pause · End goal** and a quiet **Delete goal** last. (On Saturday or Sunday fewer than 3 fit, and it says so, as in GOAL-04b.)
 - **Then:** Week shows its sessions, each "Lifting session", placed on days, today included, at most one a day for the days left this week, spread evenly.
 
 ### GOAL-04b Started late in the week
@@ -47,13 +47,13 @@ Flow 2 and the goal parts of flow 7: adding goals, the goal page, the weekly tar
 - **Do:** on "Be strong", edit the target from 3 to 4.
 - **Expect:** "This week: 0 of 4"; Week gains one session on a day after today (if a day is left), and nothing already on a day moves. If the days left can't hold the fourth, it says "Saved. 3 of 4 fit in what's left of this week, one a day. All 4 start Monday." and the page adds "· 3 fit in what's left".
 
-### GOAL-09b A deleted session leaves the count
-- **Do:** on "Be strong" (3 sessions, all placed), open one session on Week and **Delete (made by mistake)**. Open the goal's page.
-- **Expect:** "This week: 0 of 3 lifting sessions · 2 fit in what's left": the deleted one is as if never made, and no session takes its place. Paused, the page never says what fits.
+### GOAL-09b A dropped session isn't replaced
+- **Do:** on "Be strong" (3 sessions, all placed), open one session on Week. Its sheet offers **Not this time** and no Delete (the app made it). **Not this time**, confirm. Open the goal's page.
+- **Expect:** "This week: 0 of 3 lifting sessions", with no "fit" line: a dropped session still counts as one that fit, and no session takes its place. Paused, the page never says what fits.
 
 ### GOAL-10 Pause and resume
 - **Do:** on "Be strong", **Pause**. Look at Today and Week. Then **Resume**.
-- **Expect:** paused, a line above the tab bar says what left: "Paused. Its <n> sessions left this week. Tap to undo." (n is its unfinished sessions this week; "Paused." alone with none). Its unfinished tasks leave the days and the bank (done ones stay), and it drops out of Week's progress. Pause again and tap the line: it's resumed, as with **Resume**; pause once more and leave it, and the line goes on its own after about 5 s. Resumed, its sessions come back on days after today (spread, at most one a day; the bank only if no days are left), and it's back in progress.
+- **Expect:** paused, a line above the tab bar says what left: "Paused. Its <n> sessions left this week. Tap to undo." (n is its unfinished sessions this week; "Paused." alone with none). Its unfinished tasks leave the days and the bank (done ones stay), and it drops out of Week's progress. Pause again and tap the line: it's resumed, as with **Resume**; pause once more and leave it, and the line goes on its own after about 5 s. Resumed, its sessions come back from today on (spread, at most one a day; the bank only if no days are left), and it's back in progress.
 
 ### GOAL-11 End it for now
 - **Do:** on "Read more", **End goal**.

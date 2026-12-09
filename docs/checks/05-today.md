@@ -81,7 +81,7 @@ Flows 4 and 5 on the Today screen. A fresh user. Run it before about 9 p.m., so 
 
 ### TODAY-15 Today only changes because of you
 - **Do:** note today's list. Add a recurring item (flexible, 3 times a week) and a new building goal (2 sessions). Look at Today.
-- **Expect:** new recurring work goes on days after today, not today; nothing already on today moved.
+- **Expect:** new recurring work is placed from today on (today included, since you just asked for it; product rule 4), at most one a day from each; nothing already on today moved.
 
 ### TODAY-16 The Coming up line
 - **Do:** add a task **On a day** 3 days ahead, at 4:30 p.m., "Haircut".

@@ -73,8 +73,8 @@ Flow 2's branches: a quitting goal's daily answer and urge, and a one-off goal's
 - **Expect:** "3 of 3 done", and nothing asks whether the goal is reached. Reaching it is End goal → I reached it.
 
 ### ONE-09 Read-only when not active
-- **Do:** pause the goal; tap a step.
-- **Expect:** steps read-only: no + Add step; the sheet offers no Save, When or Order; **Delete (made by mistake)** stays.
+- **Do:** pause the goal; tap a step that isn't done, then one that is.
+- **Expect:** steps read-only: no + Add step; the sheet offers no Save, When or Order; **Delete (made by mistake)** stays on the step not done. A done step's sheet offers only the circle, as any done task's does.
 
 ### ONE-10 A step in a later week
 - **Do:** resume; add a step and put it on a day in a later week.

@@ -25,7 +25,7 @@ Flows 3, 4 and 8 on the Week screen, and Settings. A fresh user. A few checks ne
 
 ### WEEK-06 Open a day
 - **Do:** tap that day.
-- **Expect:** it opens like Today, with every Today action, and "‹ This week" (or "‹ Week") back. **+** from here preselects **In the bank**, not On today, even if the day is today.
+- **Expect:** it opens like Today, with every Today action, and "‹ This week" (or "‹ Week") back. **+** from here preselects **On a day** with that day's date, not On today, even if the day is today (flows.md, flow 3).
 
 ### WEEK-07 A placed task stays
 - **Do:** add a new building goal with 4 sessions. Look at the day with "Fix the gate".
