@@ -105,3 +105,15 @@ Run these last, on any day before Sunday: a wrap-up can't be undone.
 ### LATER-22 Dates in another year
 - **Do:** in December, step Week forward past New Year; open a day there and a goal or step dated next year.
 - **Expect:** a date shows its year only when it isn't this year's: "Week of Jan 4, 2027", "Jan 4–10, 2027", the week across New Year as "Dec 28–Jan 3, 2027", "Monday · Jan 4, 2027" on the day; dates this year have no year.
+
+### LATER-23 Re-plan the rest of this week
+- **Do:** mid-week, on Week, put two sessions of one goal on the same later day by hand from their task sheets, then send one back to the bank. Find **Re-plan the rest of this week** under the days.
+- **Expect:** the link is there, and not on Today. Tap it: "Re-plan the rest of this week?" with the two lines from screen `e1`, **From tomorrow** chosen, **Include today**, **Re-plan** and **Cancel**. **Cancel** changes nothing. **Re-plan**: the session in the bank goes on a day from tomorrow on, and the one placed by hand stays where it is. Fixed-day items and done tasks don't move, and nothing goes before tomorrow. The toast reads "Re-planned: 1 task moved. Tap to undo." (the count is what moved).
+
+### LATER-24 Undo, and nothing to move
+- **Do:** right after LATER-23, tap the toast. Then **Re-plan the rest of this week** again, twice.
+- **Expect:** the tap puts the moved session back in the bank, with "Back as it was.". The first re-plan places it again; the second says "Nothing needed to move." and moves nothing. With **Include today**, an undone session the app put on today can move; with **From tomorrow**, today is untouched.
+
+### LATER-25 Re-plan next week, and when it isn't offered
+- **Do:** with next week planned, open Next week and tap **Re-plan next week**. Then turn the connection off and re-plan this week.
+- **Expect:** "Re-plan next week?" (screen `e2`), with no From tomorrow / Include today, and **Re-plan** spreads next week's sessions as at opening; this week is unchanged. Offline: "Re-planning needs a connection. Nothing changed." No re-plan link shows on a past week, a later week, next week before it's planned, or a week where everything the app placed is behind today or placed by hand.
