@@ -56,7 +56,7 @@ Flow 3, step 3, and the Keep life running page. A fresh user. Name today's weekd
 
 ### REC-12 Pause and resume an item
 - **Do:** on its edit sheet, **Pause** "Wash clothes".
-- **Expect:** it acts at once; the row reads "Paused" and stays listed; its open task leaves the week. **Resume**: the task comes back, on a day after today (a fixed-day item's on its day if that's still ahead), or in the bank if no days are left.
+- **Expect:** it acts at once; the row reads "Paused" and stays listed; its open task leaves the week. **Resume**: the task comes back, on a day from today on (a fixed-day item's on its day if that's today or still ahead), or in the bank if no days are left.
 
 ### REC-13 A failed save keeps what was typed
 - **Do:** with the browser offline (DevTools network emulation), edit a name and Save.

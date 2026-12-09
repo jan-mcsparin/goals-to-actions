@@ -50,3 +50,7 @@ From the brief [plan next week on any day](../briefs/plan-next-week-any-day.md) 
 
 - **A target change takes effect in the current week,** even once next week is open (Jan, 2026-12-04). The earlier rule, "so Sunday night's score doesn't move", would freeze this week's target for days.
 - **After a mid-week wrap-up, the new week reaches back** over the old week's remaining days (Jan, 2026-12-04): a task put on one of them belongs to the new current week and counts there. No action should leave the app unusable for a stretch of days. This changes the rule that a row's day is in its week (`data-model.md`); API #76's spec says how.
+
+## Revisited 2026-12-04: arrivals may use today
+
+Noted 2026-12-09. Since API #70, recurring work that arrives after a week's first draft is placed from today on, not only on days after today (ADR-008 and ADR-013 revisited). The rest of "Today stays still" holds: nothing placed by hand moves, and nothing already on today moves.

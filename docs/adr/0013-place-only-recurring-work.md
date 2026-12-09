@@ -38,3 +38,7 @@ Planning a week shouldn't be a one-time button. When plans change, the person ca
 - **How:** `place`, as a week's opening uses it, over the tasks as if lifted. A task already on a day the rule picks stays, so the moves are as few as the rule allows. Nothing goes to the bank: if a group's task on a day would find no day, the whole group stays as it is.
 - **Undo:** the answer lists the moves, and the phone sends them back while its toast shows. A row goes back only if it's still where the re-plan put it, open and not placed by hand. No table keeps re-plans.
 - The app still never re-plans on its own, and never suggests it.
+
+## Revisited 2026-12-04: new recurring work lands from today on
+
+Built with API #70 (design review round 1, C1), noted here 2026-12-09. ADR-008 was revisited then; this ADR still said "days after today". Recurring work that arrives after a week's opening (a new goal's sessions, a raised target, a new, changed or resumed recurring item) is placed from today on, today included, at most one a day from each: the person just asked for it, so it's a change they made (product rule 4). The planner still never writes to a task placed by hand, and never moves what's on today otherwise.

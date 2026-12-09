@@ -41,7 +41,7 @@ A fresh user starts with nothing: no aspirations, Normal intensity, and its firs
 
 ## Reporting
 
-One line per check: id, **pass**, **fail** or **blocked**, and for a fail what showed instead. Then anything else noticed (layout, wording, a console error), each with where it was. Copy that is wrong is a fail: the expected words are quoted exactly, and the tone rules (`../product-rules.md`, "Tone and prompts") apply everywhere: no "overdue", "missed", "behind" or "late", and nothing that nags.
+One line per check: id, **pass**, **fail** or **blocked**, and for a fail what showed instead. Then anything else noticed (layout, wording, a console error), each with where it was. Copy that is wrong is a fail: the expected words are quoted exactly, and the tone rules (`../product-rules.md`, "Tone and prompts") apply everywhere: no "overdue", "behind" or "late", and nothing that nags. "Missed" is fine where it states a fact ("Nothing missed is added back."), and so is a status like "on pace": the rule is no pace *prompts*.
 
 **Until a file has passed once,** a fail may be the checklist's mistake rather than the app's: these were written from the docs, and some expected wording is a best guess. Say which it looks like ("app" or "checklist?"); a checklist mistake is fixed here.
 
