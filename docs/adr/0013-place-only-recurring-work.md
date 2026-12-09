@@ -25,3 +25,16 @@ Some work has an obvious place, though. A fixed-day item has one right day. Repe
 - The rules that keep Today still are unchanged: the app never writes to a task placed by hand, and after a week's first placement it writes only to days after today.
 - "The bank holds more than the week can" is no longer worked out or suggested about. The bank is the person's list to place from, and nothing in it is late.
 - ADR-008 still holds: what the app does place, it places on the server.
+
+## Revisited 2026-12-09: re-plan on request
+
+Accepted and built 2026-12-09 (API #77, spec `replan`; front end #123). From [design review round 1](../briefs/design-review-round-1.md), part E.
+
+Planning a week shouldn't be a one-time button. When plans change, the person can ask the app to place its recurring work again. This is the first time the planner moves rows already on a day, and it does so only on request. It's the "something the person asks for" this ADR left room for. It adds no new placement rule.
+
+- **What moves:** the app's own open goal sessions and flexible recurring tasks, not placed by hand, not on a fixed day and never carried over. That covers the ones on days still ahead and the ones in the bank (Jan, 2026-12-09). The bank holds what the person means to do that week, so recurring work waiting there is placed too.
+- **What stays:** anything placed by hand, fixed-day tasks, done tasks, carry-overs, days already past, and everything else in the bank (tasks added by hand, a one-off goal's steps). Placing those would need a guess about their day, which is what this ADR set aside. It waits for smarter scheduling, if that's ever taken up.
+- **Which days:** the current week from tomorrow, or from today if the person asks (today changes only because of them). Next week once it's open, all of it. Never a leftover day after a wrap-up.
+- **How:** `place`, as a week's opening uses it, over the tasks as if lifted. A task already on a day the rule picks stays, so the moves are as few as the rule allows. Nothing goes to the bank: if a group's task on a day would find no day, the whole group stays as it is.
+- **Undo:** the answer lists the moves, and the phone sends them back while its toast shows. A row goes back only if it's still where the re-plan put it, open and not placed by hand. No table keeps re-plans.
+- The app still never re-plans on its own, and never suggests it.
