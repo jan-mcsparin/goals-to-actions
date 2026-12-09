@@ -6,6 +6,8 @@ Low-fidelity sketches from stage 3 (Nov 2, 2026). They settle layout and behavio
 
 **On every screen** (web-frontend #120): a date shows its year only when it isn't this year's ("Sep 15, 2025", "Week of Jan 4, 2027"; a range across New Year, "Dec 28–Jan 3, 2027"). A save's line above the tab bar goes after 5 s, or when tapped. One that names a day ("Moved to Thu, Dec 10.", "Set for Fri, Nov 13.", "Swapped: … is on …", "Added to today.") opens that day when tapped, unless it's the day on show; Pause's line undoes the pause when tapped. Either kind goes on its own after 5 s, so it can't be dismissed without acting.
 
+**Sheets** rise from the bottom and stop at 80% of the screen (less with the keyboard up), scrolling past that. Their **Cancel** and **Save**, with a save's message just above them, stay pinned to the bottom edge, so Save never needs a scroll (web-frontend #89).
+
 ## Today (home screen)
 
 ![Today: list view and by-goal view](today.png)
