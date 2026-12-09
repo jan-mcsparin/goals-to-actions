@@ -2,7 +2,7 @@
 
 Flow 3, step 3, and the Keep life running page. A fresh user. Name today's weekday **T**, and pick a weekday **L** later this week (skip the checks that need one if today is Sunday).
 
-**Unit tests:** API `test_recurring_items`, `test_recurring_items_table`, `test_item_tasks`, `test_item_edits`, `test_rework`, `test_fixed_day_moves`, `test_due`; front end `domain/recurring.test.ts`, `domain/upkeep.test.ts`, `screens/Upkeep.test.tsx`, `hooks/useRecurringEdit.test.tsx`.
+**Unit tests:** API `test_recurring_items`, `test_recurring_items_table`, `test_item_tasks`, `test_item_edits`, `test_rework`, `test_fixed_day_moves`, `test_fixed_schedule`, `test_due`; front end `domain/recurring.test.ts`, `domain/taskSheet.test.ts`, `domain/upkeep.test.ts`, `screens/Upkeep.test.tsx`, `hooks/useRecurringEdit.test.tsx`.
 
 **Setup:** aspiration "Be fit".
 
@@ -64,4 +64,8 @@ Flow 3, step 3, and the Keep life running page. A fresh user. Name today's weekd
 
 ### REC-14 Move a fixed-day task within its week
 - **Do:** on Week, open **L**'s day and tap "Take out the trash": its sheet opens.
-- **Expect:** "Keep life running · fixed day" at the top and "Moves this week only; it stays on <weekday>s."; **When** has no In the bank, and **Day** allows that week's days from today on only. No Swap; **Not this time**; no Delete. Moved, the task sits on the new day; the item keeps its day for later weeks.
+- **Expect:** "Keep life running · fixed day" at the top and "Moves this week only; it stays on <L>s." (the item's weekday, written out: "Thursdays"); **When** has no In the bank, and **Day** allows that week's days from today on only. No Swap; **Not this time**; no Delete. Moved, the task sits on the new day; the item keeps its day for later weeks. Open its sheet again on the new day: it still says "it stays on <L>s."
+
+### REC-15 A monthly item's task names its date
+- **Do:** "Check the smoke alarm", every month on today's date (the 9th on Dec 9; **Last day** if today is the month's last). On Today, tap it: its sheet opens.
+- **Expect:** "Moves this week only; it stays on the 9th." (today's date as an ordinal: "the 1st", "the 22nd"; "the last day" for **Last day**), never a weekday. Then delete the item (made by mistake).
