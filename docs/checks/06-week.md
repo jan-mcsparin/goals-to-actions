@@ -41,7 +41,7 @@ Flows 3, 4 and 8 on the Week screen, and Settings. A fresh user. A few checks ne
 
 ### WEEK-10 Intensity
 - **Do:** Aspirations → gear → Settings. Tap **Easing off**.
-- **Expect:** saves on tap, no Save button, no confirmation. "Sets how full days are and how much is free. A day reaches full at 3 things." On Week, a day with 3 tasks is now "Full", and nothing moved. Set **Going hard**: Full at 6. Set **Normal** again.
+- **Expect:** saves on tap, no Save button, no confirmation. "Sets how full days are and how much is free." Each choice says what it means: up to 3, 4 and 6 a day. On Week, a day with 3 tasks is now "Full", and nothing moved. Set **Going hard**: Full at 6. Set **Normal** again.
 
 ### WEEK-11 Settings shows the rest
 - **Expect:** "Weeks start on Monday." as plain text, and **If I haven't planned next week, plan it** (LATER-19); Notifications Off shown, not settable; **Export my data** answers "Coming later."; an Account section with **Sign out** at the bottom. The app asks for no notification permission. "‹ Aspirations" goes back, and the tab bar shows Aspirations as current.

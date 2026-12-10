@@ -19,7 +19,7 @@ Flows 2 (step 5) and 6: milestones, checking in, Not yet, moving dates, the time
 
 ### MS-04 A milestone row
 - **Do:** tap the "bench 155" row; **Cancel**; then the "bench 165" row; then the "bench 170" row.
-- **Expect:** "bench 155" (Next) opens "Milestone 1 of 4" with **Check in** first, its line and date, "Milestones run in date order.", **Delete milestone** and **Save**. "bench 165" has no Check in: only Next can be checked in. "bench 170" (no date) reads "No date: choose where it sits on the timeline." and shows **Order** "3rd of 3" with ↑ on and ↓ off.
+- **Expect:** "bench 155" (Next) opens "Milestone 1 of 4" with **Check in** first, its line and date, "Milestones run in date order.", **Delete milestone** and **Save**. "bench 165" has no Check in: only Next can be checked in. "bench 170" (no date) reads "No date: choose where it sits on the timeline." and shows **Order** "3rd of 4", counted as the heading is, with ↑ on and ↓ off.
 
 ### MS-05 Hit it
 - **Do:** Check in on "bench 155": "How did it go?", result "bench 157", **Hit it**.
