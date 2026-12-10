@@ -303,7 +303,7 @@ No screen reads it. It's for recovery, debugging, and questions nobody has asked
 - A task's state and its rows agree: done, dropped and lapsed tasks have no row still in play, and a done task's last row is done.
 - A planned day falls inside its row's week, with one exception: after a wrap-up, the rest of the closed week's days belong to the new current week (API #76). When today is before the current week (after a wrap-up, or a flight west), a task put on today or a later day of that week gets a row in the current week, and counts there. The database allows a day up to a week before the row's Monday.
 - Nothing is placed on a day before today. A fixed-day recurring task never goes to the bank and moves only to another day of its own week, placed by hand (so a change to its item leaves it there). One that carried over is placed like any task.
-- The planner places only recurring work: fixed-day tasks, goal sessions and flexible recurring tasks (ADR-013). It never writes to a row placed by hand. A week's first placement may use any day from today on; after it, the planner writes only to days after today. This is what keeps Today from changing on its own.
+- The planner places only recurring work: fixed-day tasks, goal sessions and flexible recurring tasks (ADR-013). It never writes to a row placed by hand. Every placement uses days from today on, never earlier ones. New recurring work can join today (at most one task from each new goal or item), but nothing already on a day moves, so Today changes only because of something the person did.
 - A milestone's date falls between its goal's start and deadline; a deadline is never before the start date.
 
 ## What the phone keeps
