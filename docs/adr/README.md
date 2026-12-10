@@ -22,3 +22,4 @@ Short records of decisions that shape what gets built: context, decision, and wh
 | [012](0012-sign-in-with-a-passkey.md) | Sign-in with a passkey; the session is a row in Postgres and a host-only cookie | Accepted |
 | [013](0013-place-only-recurring-work.md) | The app places only recurring work; the rest waits in the bank | Accepted |
 | [014](0014-local-sign-in-by-code.md) | Locally, a phone signs in with a one-time code alone, for 14 days | Accepted |
+| [015](0015-scripted-end-to-end-checks.md) | End-to-end checks are scripted with Playwright; agents explore | Accepted |
