@@ -23,6 +23,7 @@ Flows 4 and 5 on the Today screen. A fresh user. Run it before about 9 p.m., so 
 - **Expect:** "Book a gym class" shows "Be strong · Be fit"; "Call the bank" and "Fill out my ballot" show nothing. A "Lifting session" of "Be strong" shows "Be strong · Be fit"; on Week's bank too. A "Run: 10k" session, titled with its goal (an amount target), shows "Be fit" alone, not the goal again. A session of a goal with no aspiration shows the goal alone, or nothing when it's titled with the goal.
 
 ### TODAY-04 The header stays pinned
+- **Scripted:** `web-frontend/e2e/today.spec.ts` › "scrolled down, the heading, count and bar stay; the List / By goal toggle scrolls away"
 - **Do:** with enough tasks to scroll, scroll down.
 - **Expect:** the heading, count and bar stay; the List / By goal toggle scrolls away.
 
@@ -107,4 +108,5 @@ Flows 4 and 5 on the Today screen. A fresh user. Run it before about 9 p.m., so 
 - **Expect:** at the bottom of Today, "Coming up: Haircut · <weekday> at 4:30 p.m. ›" (with the date too when it's more than six days away). It opens Coming up. With nothing coming up, the line isn't there.
 
 ### TODAY-17 Tone
+- **Scripted:** `web-frontend/e2e/today.spec.ts` › "falling short reads as not yet: no overdue, missed, behind or late, and no prompt to review or plan" (Today, Week, a past day and last week, after a week left undone), and "the Re-plan sheet's words don't say missed" (expected to fail until web-frontend #172 rewords it). The tone beyond these words is still for an agent
 - **Expect:** throughout, no "overdue", "missed", "behind", "late", and no prompts to review or plan.
