@@ -2,7 +2,9 @@
 
 What the app should do, as scenarios to run in a browser against the local app and API. They confirm that what was built covers what was planned (`../flows.md`, `../product-rules.md`, `../screens/README.md`), find bugs, and guard refactoring: run them before and after.
 
-An agent runs them today, with the Chrome DevTools MCP. Each check is written so it can become an automated test later almost line for line: a starting state, steps, and what should show.
+Each check is written so it can become an automated test almost line for line: a starting state, steps, and what should show. Many already have (ADR-015): a check with a **Scripted:** line names the Playwright test in `web-frontend/e2e/` that runs it, and is checked by `npm run e2e` in `web-frontend/` (its README says how), on any day. The test is the source of truth for that check; when the check changes, change the test. A note after the test's name says what part is still for an agent.
+
+The rest are run by an agent with the Chrome DevTools MCP, as below. Agents also run any file for how the screens look and to explore, which scripts don't do.
 
 ## The areas
 
@@ -51,7 +53,7 @@ Findings become issues: small ones on web-frontend #89, bigger ones on their own
 
 The rules are well covered below the screens: the API has a pytest file for nearly every rule (planner, turnover, rollover and lapse, still matters, check-offs, fullness, any week, Coming up, deletes, sign-in), and the front end tests its screens, hooks and domain modules with Vitest. Each file here names the tests for its area.
 
-What nothing covers yet, and these checks do: **the real front end on the real API together**, in a browser. The front-end tests always run on mock data, and the API tests never see a screen.
+What only these checks cover: **the real front end on the real API together**, in a browser. The front-end unit tests always run on mock data, and the API tests never see a screen. The scripted ones run in WebKit, the iPhone's engine.
 
 ## Not covered here
 
