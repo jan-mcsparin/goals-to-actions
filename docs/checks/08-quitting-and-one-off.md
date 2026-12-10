@@ -42,7 +42,7 @@ Flow 2's branches: a quitting goal's daily answer and urge, and a one-off goal's
 **Setup:** a one-off goal "Clear the garage: car fits inside", no aspiration, deadline 30 days ahead.
 
 ### ONE-01 The page
-- **Expect:** **Steps**, "No steps yet" and **+ Add step**. No milestone timeline, no Next check-in and no Not yet card (a one-off goal has no check-ins).
+- **Expect:** **Steps**, "No steps yet" and **+ Add step**. No milestone timeline, no Next check-in and no Not yet card (a one-off goal has no check-ins). Its row under Other goals on the Aspirations tab also reads "No steps yet · by <date>", never "Step 0 of 0".
 
 ### ONE-02 Add steps, one after another
 - **Do:** + Add step. Type "Empty the left wall", Save; "Book a skip", Save; then choose **In the bank**, type "Sell the bike", Save. Close.
