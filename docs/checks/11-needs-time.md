@@ -6,7 +6,7 @@ These need the clock to reach a moment (Sunday 6 p.m., Monday, two weeks later) 
 - **On the right day.** The Sunday-evening checks run on a Sunday after 6 p.m.; the closing checks on the Monday after.
 - **With a user that has a past.** A long-lived user, `check-history`, made once and used for a few minutes on several days: on day one it sets up tasks; later runs check what became of them. Never delete it.
 
-**What would make them runnable on demand** (not built; for when the checks become automated tests): a development-only setting that shifts the API's clock, refused unless the app runs locally, plus the browser's clock set to match (Playwright can; the DevTools MCP can't easily). That's a decision for later.
+**Runnable on demand in the end-to-end tests** (ADR-015): with `E2E=1` the API takes each request's moment from `X-E2E-Now`, and Playwright sets the browser's clock to match. The checks marked **Scripted:** run that way on any day; the rest still need the right day or `check-history`.
 
 **Unit tests:** API `test_close_week`, `test_at_close`, `test_wrap_up`, `test_still_matters`, `test_open_week`, `test_weeks`, `test_time_zone`, `test_check_off` (late check-offs), `test_any_week`, `test_goals` (slipped deadlines); front end `components/WrapUpSheet.test.tsx`, `components/StillMattersCard.test.tsx`, `api/nextWeek.test.ts`, `hooks/useWeek.test.tsx`, `screens/Day.test.tsx` (past days), `storage/stillMattersNotNow.test.ts`.
 
@@ -27,6 +27,7 @@ Planning and wrapping up on any day are in `07-later-weeks.md` (LATER-18 to LATE
 ## A week closing (Monday, or after wrapping up)
 
 ### TIME-05 What rolls over and what lapses
+- **Scripted:** `web-frontend/e2e/needs-time.spec.ts` › "at the week turn, what you added carries over to the bank and sessions lapse"
 - **Setup (the week before):** leave unfinished a hand-added task, a one-off goal's step, a fixed-day item's task, a goal session and a flexible item's task.
 - **Expect:** the hand-added task, the step and the fixed-day task are in the new week's bank (carry-overs wait in the bank, not on days). The session and the flexible task lapsed: the new week has the usual 3 sessions, not 3 plus the missed ones. Nothing says "missed".
 
@@ -35,6 +36,7 @@ Planning and wrapping up on any day are in `07-later-weeks.md` (LATER-18 to LATE
 - **Expect:** the task carries once into the week the app is next opened in. A fixed-day item due in the gap doesn't appear.
 
 ### TIME-07 Still matter?
+- **Scripted:** `web-frontend/e2e/needs-time.spec.ts` › "Today asks if it still matters, without saying how long; Not now waits a day" and "Drop takes it off the plan" (not Keep or Reschedule: still for an agent)
 - **Setup:** a hand-added task left unfinished for two week closes.
 - **Expect:** a quiet card at the top of Today only: "Still matter?", the task's title, **Keep**, **Reschedule** (the day picker), **Drop**, and **Not now**. It never says how long. Not now hides it until tomorrow. Keep: asked again only after two more carry-overs. Drop: gone from the plan, kept in history. Only hand-added tasks and fixed-day items are asked.
 
@@ -65,5 +67,6 @@ Planning and wrapping up on any day are in `07-later-weeks.md` (LATER-18 to LATE
 - **Expect:** an opened past day shows the quitting row to fill in; the run ("<n> days held · <m> not answered") counts held days since the last slip, and unknown days don't break it.
 
 ### TIME-14 Today follows the date
+- **Scripted:** `web-frontend/e2e/needs-time.spec.ts` › "Today follows the date past midnight without a reload", marked expected to fail until web-frontend #8
 - **Do:** leave the app open past midnight.
 - **Expect:** Today shows the new day without a reload.

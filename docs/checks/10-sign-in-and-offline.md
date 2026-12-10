@@ -17,6 +17,7 @@ Going offline: Chrome DevTools network emulation ("Offline"), with the page alre
 - **Expect:** "That code didn't work. It may already have been used, or be more than ten minutes old. Ask for a new one." Calm, no error tone.
 
 ### SIGN-03 A good code and a passkey
+- **Scripted:** `web-frontend/e2e/sign-in.spec.ts` › "a good code, then a passkey, goes into the app on Today"
 - **Do:** the user's real code (`README.md`, "Running a file"), Continue.
 - **Expect:** "Code accepted", "Add a passkey to this device". **Add passkey** goes into the app, on Today.
 
@@ -25,6 +26,7 @@ Going offline: Chrome DevTools network emulation ("Offline"), with the page alre
 - **Expect:** "Sign-in didn't finish. Try again when you're ready." Then sign in again with a new code (`code <name>`) and add a passkey.
 
 ### SIGN-05 Sign in with the kept passkey
+- **Scripted:** `web-frontend/e2e/sign-in.spec.ts` › "signed out, the kept passkey signs straight back in"
 - **Do:** sign out, then **Sign in with Face ID**.
 - **Expect:** straight into the app.
 
@@ -38,6 +40,7 @@ Going offline: Chrome DevTools network emulation ("Offline"), with the page alre
 **Setup:** two tasks on today, "Call the bank" and "Water the plants"; a task "Fix the gate" in the bank; a building goal "Read more: 20 books" (2 sessions); a recurring item "Laundry", flexible once a week. Open the goal page and the Laundry edit sheet once while online, so they're stored.
 
 ### OFF-01 Today opens from what's stored
+- **Scripted:** `web-frontend/e2e/offline.spec.ts` › "Today draws from what's stored before the week's read answers"
 - **Do:** reload with the API reachable, watching the network.
 - **Expect:** Today draws before the week's response arrives (from IndexedDB), then refreshes. No spinner over an already-drawn plan.
 
@@ -46,6 +49,7 @@ Going offline: Chrome DevTools network emulation ("Offline"), with the page alre
 - **Expect:** each shows what the phone stored, with no "Couldn't load…" line. Coming up and a later week, which aren't stored, say they need a connection.
 
 ### OFF-02 Check off offline
+- **Scripted:** `web-frontend/e2e/offline.spec.ts` › "a check-off made offline shows at once, waits, and is sent back online"
 - **Do:** go offline. Check off "Call the bank".
 - **Expect:** done at once. If a send fails with changes waiting, one quiet line: "1 change waiting to send" (wording per ADR-010: "<n> changes waiting to send"). No error sheet.
 
@@ -58,10 +62,12 @@ Going offline: Chrome DevTools network emulation ("Offline"), with the page alre
 - **Expect:** each says it needs a connection or couldn't save, warmly ("Couldn't save that. Try again.", "Coming up needs a connection. It'll show once you're back online."); later weeks say so under the header. Nothing is lost from the screen.
 
 ### OFF-05 Back online, it sends
+- **Scripted:** `web-frontend/e2e/offline.spec.ts` › "a check-off made offline shows at once, waits, and is sent back online"
 - **Do:** go back online and wait, or reload.
 - **Expect:** the waiting line goes; after a reload everything done offline is there, as the server has it.
 
 ### OFF-06 A change that no longer applies
+- **Scripted:** `web-frontend/e2e/offline.spec.ts` › "a check-off for a task deleted elsewhere is dropped quietly"
 - **Do:** offline, check off "Buy stamps". In a second tab (online, same user) delete "Buy stamps". Back online in the first.
 - **Expect:** the check-off is dropped with no message; "Buy stamps" is gone.
 

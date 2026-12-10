@@ -10,10 +10,12 @@ Flows 4 and 5 on the Today screen. A fresh user. Run it before about 9 p.m., so 
 - Add "Return library book" to the bank (**In the bank**).
 
 ### TODAY-01 An empty Today
+- **Scripted:** `web-frontend/e2e/today.spec.ts` › "a fresh user sees a calm empty day"
 - **Do:** before the setup, open Today.
 - **Expect:** a calm empty day: "Nothing planned today. The day is yours." and **Pull from bank**, with no "0 of 0 done" and no bar. Above it, the start card ("Start with what matters to you"; see ASP-13); nothing else asks to set anything up. (Free time, "The rest is yours.", closes a day that has tasks.)
 
 ### TODAY-02 The day in order
+- **Scripted:** `web-frontend/e2e/today.spec.ts` › "timed tasks come first in time order, then the rest, then free time"
 - **Expect:** the header shows the day, "0 of N done" and a progress bar. Timed tasks first, in time order ("at <time>"), then the untimed ones; **Free time** closes the day.
 
 ### TODAY-03 Each task says what it serves
@@ -24,6 +26,7 @@ Flows 4 and 5 on the Today screen. A fresh user. Run it before about 9 p.m., so 
 - **Expect:** the heading, count and bar stay; the List / By goal toggle scrolls away.
 
 ### TODAY-05 Check off and undo
+- **Scripted:** `web-frontend/e2e/today.spec.ts` › "check off and undo"
 - **Do:** tap "Fill out my ballot"; then tap it again.
 - **Expect:** done at once: it sinks to the bottom, "1 of N done". Tapped again it goes back to its place. No animation, no confirmation.
 
@@ -44,14 +47,17 @@ Flows 4 and 5 on the Today screen. A fresh user. Run it before about 9 p.m., so 
 - **Expect:** By goal is still on. Switch back to List.
 
 ### TODAY-10 Pull from bank
+- **Scripted:** `web-frontend/e2e/today.spec.ts` › "a task pulled from the bank joins today"
 - **Do:** **Pull from bank**, pick "Return library book".
 - **Expect:** it joins today; it's gone from the bank on Week.
 
 ### TODAY-11 Back to bank
+- **Scripted:** `web-frontend/e2e/today.spec.ts` › "a task sent back to the bank leaves today, and nothing else moves"
 - **Do:** tap the name "Return library book": its sheet opens. **When** → **In the bank**, **Save**.
 - **Expect:** tapping the name never checks it off. It leaves today and is in the bank, and "In this week's bank." shows. Nothing else on the day moves, and the freed place isn't refilled.
 
 ### TODAY-12 Swap
+- **Scripted:** `web-frontend/e2e/today.spec.ts` › "a swap puts the bank task in its place and the other in the bank"
 - **Do:** a task's sheet → **Swap**, pick a bank task from the list.
 - **Expect:** it swaps at once, the sheet closes, and "Swapped: <task> is on <day>." shows. The bank task takes its place on today; the swapped one goes to the bank.
 
@@ -60,10 +66,12 @@ Flows 4 and 5 on the Today screen. A fresh user. Run it before about 9 p.m., so 
 - **Expect:** no ⋯ on any row. A session: "Goal session" at the top, "From Be strong's weekly target ›" (opens the goal page, with "‹ Today" back), **When**, **Swap**, **Not this time**, no Delete. "Call the bank": "Added by you", **Swap**, **Not doing it**, then **Delete (made by mistake)** last, in plain text. A done task: its circle to untick, nothing else. **Save** stays off until something changed.
 
 ### TODAY-13a Rename and set a time
+- **Scripted:** `web-frontend/e2e/today.spec.ts` › "a rename and a time show at once"
 - **Do:** "Fill out my ballot"'s sheet: rename it "Mail my ballot", set a time, choose **by**, **Save**.
 - **Expect:** the row shows the new name and its time at once, and "Saved." shows. Offline, the same shows at once and is sent when back.
 
 ### TODAY-13b Move to another day
+- **Scripted:** `web-frontend/e2e/today.spec.ts` › "a task moved three days ahead leaves today"
 - **Do:** "Call the bank"'s sheet: **Day** → three days ahead, **Save**.
 - **Expect:** it leaves today, and "Moved to <Day, Mon D>." shows; tapping it opens that day. Any day from today on, in any week, is allowed for a task you added; a goal session or recurring task can move within its week only.
 
@@ -80,6 +88,7 @@ Flows 4 and 5 on the Today screen. A fresh user. Run it before about 9 p.m., so 
 - **Expect:** Today and a past day: Task, On today. A future day: Task, On a day, that day's date. "Be strong": Task, In the bank, the "Be strong" chip selected; a paused goal: None. "Be fit": the Goal tab, and after a type "Be fit" is selected. Elsewhere: Task, In the bank. Never the tab used last. Goals that share a label show their measurable line on their chips.
 
 ### TODAY-15 Today only changes because of you
+- **Scripted:** `web-frontend/e2e/today.spec.ts` › "new recurring work is placed from today on, and nothing on today moves"
 - **Do:** note today's list. Add a recurring item (flexible, 3 times a week) and a new building goal (2 sessions). Look at Today.
 - **Expect:** new recurring work is placed from today on (today included, since you just asked for it; product rule 4), at most one a day from each; nothing already on today moved.
 
