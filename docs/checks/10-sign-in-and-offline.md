@@ -27,8 +27,8 @@ Going offline: Chrome DevTools network emulation ("Offline"), with the page alre
 
 ### SIGN-05 Sign in with the kept passkey
 - **Scripted:** `web-frontend/e2e/sign-in.spec.ts` › "signed out, the kept passkey signs straight back in"
-- **Do:** sign out, then **Sign in with Face ID**.
-- **Expect:** straight into the app.
+- **Do:** sign out (from Settings), then **Sign in with Face ID**.
+- **Expect:** straight into the app, on Today.
 
 ### SIGN-06 A code alone, where passkeys can't work (ADR-014)
 - **Setup:** the API started with `LOCAL_SIGN_IN_ORIGIN` (`../api` README, "Try it on your phone"). Without it, mark this blocked. Open the app at that `.local` address in a fresh browser context with passkeys removed (run `delete window.PublicKeyCredential` after each load), and sign out first if needed.
@@ -97,4 +97,4 @@ Going offline: Chrome DevTools network emulation ("Offline"), with the page alre
 
 ### OUT-03 What signing out clears
 - **Do:** after signing out and back in, look at Today and the view choice.
-- **Expect:** the week is read fresh; the open screen and the List / By goal choice are kept.
+- **Expect:** the week is read fresh; the app opens on Today, whatever screen was open; the List / By goal choice is kept.

@@ -32,7 +32,7 @@ Flows 3, 4 and 8 on the Week screen, and Settings. A fresh user. A few checks ne
 ### WEEK-07 A placed task stays
 - **Scripted:** `web-frontend/e2e/week.spec.ts` › "a task placed by hand stays when a new goal arrives"
 - **Do:** add a new building goal with 4 sessions. Look at the day with "Fix the gate".
-- **Expect:** "Fix the gate" hasn't moved. New sessions go on days after today, around what's there.
+- **Expect:** "Fix the gate" hasn't moved. New sessions go on days from today on, today included, around what's there.
 
 ### WEEK-08 Full
 - **Do:** put tasks on one later day until it holds 4 (Normal intensity).
