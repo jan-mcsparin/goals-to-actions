@@ -100,7 +100,7 @@ Run these last, on any day before Sunday: a wrap-up can't be undone.
 
 ### LATER-21 After a mid-week wrap-up
 - **Do:** **Wrap up this week**, and confirm.
-- **Expect:** This week is the week that was next, starting today: the range runs from today ("Nov 12–22"), today and the days left until Sunday come first, dated ("Thu 12"), and the days-left count includes them. Today shows today with Pull from bank and the new week's bank; check one off and add a task to today: both count for the new week. **Last week** is the week wrapped up, Monday to Sunday. A goal's page and Keep life running count the new week as this week; change a target: this week's count follows at once, and no "From next week" line shows anywhere. Close and reopen the app offline: Today opens on today, from the phone.
+- **Expect:** This week is the week that was next, starting today: the range runs from today ("Nov 12–22"), today and the days left until Sunday come first, dated ("Thu 12"), and the days-left count includes them. Today shows today with Pull from bank and the new week's bank; check one off and add a task to today: both count for the new week. **Last week** is the week wrapped up, Monday to Sunday: no day is marked today and every day reads as past, and its goals show no pacing line ("0 days left · …"), only "Done for the week" where the target was met. A goal's page and Keep life running count the new week as this week; change a target: this week's count follows at once, and no "From next week" line shows anywhere. Close and reopen the app offline: Today opens on today, from the phone.
 
 ### LATER-22 Dates in another year
 - **Do:** in December, step Week forward past New Year; open a day there and a goal or step dated next year.
@@ -121,3 +121,7 @@ Run these last, on any day before Sunday: a wrap-up can't be undone.
 ### LATER-26 Re-plan after a mid-week wrap-up
 - **Do:** on a Thursday, with next week planned and a goal with sessions, **Wrap up this week** and confirm. On the new This week, tap **Re-plan the rest of this week**.
 - **Expect:** the link is there while the new week's sessions wait from Monday, and the sheet offers **From tomorrow** and **Include today**. **Re-plan** with From tomorrow spreads the sessions and flexible tasks evenly from tomorrow to next Sunday, about every other day, goals and items taking turns, at most one a day from each: some land before Monday and some after, with no long empty stretch; today is untouched. With Include today, the spread can start today. After a wrap-up on Sunday night, From tomorrow starts on Monday and Sunday stays as it is. They show at once, the counts on Week read as before, and a tap on the toast puts them back. A new goal made afterwards still gets its sessions from Monday.
+
+### LATER-27 Nothing recurring on (web-frontend #147)
+- **Do:** a fresh account with an aspiration and one building goal. Pause the goal, with no recurring items. Open Week. Step to next week with ›.
+- **Expect:** no **Plan next week ›** in this week's header, and next week's note shows no **Plan next week** button. Resume the goal: both are back. Plan next week, then pause the goal again: the header still reads **Next week ›**.
