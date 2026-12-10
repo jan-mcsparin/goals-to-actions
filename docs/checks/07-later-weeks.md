@@ -65,30 +65,37 @@ Flow 9 and `../briefs/scheduling-and-other-weeks.md`: On a day, ‹ › to later
 - **Expect:** the list has next week's bank first, then the tasks you added to this week's bank. Pick one from this week's: it's on that day of next week at once, and gone from this week's bank. A goal session or recurring task in this week's bank isn't offered.
 
 ### LATER-11 Coming up
+- **Scripted:** `web-frontend/e2e/coming-up.spec.ts` › "Coming up lists the next 12 weeks, the first two open, with their markers" (not the ring's look: still for an agent)
 - **Do:** **Coming up ›** from Week.
 - **Expect:** "Coming up", "The next 12 weeks, starting next week". One row per week: the range in bold, a hollow ring with "1 check-in", "1 deadline" or both when it has them, the fullness bar, ▸ or ▾; then the counts line. The first two weeks start open, the rest closed. Back reads "‹ Week".
 
 ### LATER-12 Coming up lists dated things
+- **Scripted:** `web-frontend/e2e/coming-up.spec.ts` › "an open week lists what is set to a day, by day, and nothing recurring" (not the order of rows within a day: still for an agent)
 - **Do:** open the dentist's week and the milestone's and deadline's weeks.
 - **Expect:** by day, the date once ("Wed 25"), then each thing: "Dentist cleaning", "at 3 p.m."; the check-in with "Milestone 1 of 2 · …"; the deadline. Recurring work isn't listed. A week with none says "Nothing set to a day". Then **See the week ›**.
 
 ### LATER-13 Coming up taps
+- **Scripted:** `web-frontend/e2e/coming-up.spec.ts` › "a task opens its day and comes back; a check-in opens the goal"
 - **Do:** tap the dentist task; back; tap the check-in.
 - **Expect:** the task opens its day, and back returns to Coming up. The check-in opens the goal page.
 
 ### LATER-14 Open and close rows
+- **Scripted:** `web-frontend/e2e/coming-up.spec.ts` › "rows toggle, and the first two are open again on return"
 - **Do:** tap a closed row, then an open one. Leave and come back.
 - **Expect:** they toggle; on return, the first two are open again (not remembered).
 
 ### LATER-15 Due-date tasks on Coming up
+- **Scripted:** `web-frontend/e2e/coming-up.spec.ts` › "a bank task due in a later week is listed there as Due"
 - **Do:** add "Renew passport", In the bank, due 15 days ahead.
 - **Expect:** it's listed in its week on Coming up with "Due".
 
 ### LATER-16 Coming up from Today
+- **Scripted:** `web-frontend/e2e/coming-up.spec.ts` › "Today's Coming up line opens Coming up, with the way back to Today"
 - **Do:** Today's "Coming up: …" line.
 - **Expect:** opens Coming up with "‹ Today".
 
 ### LATER-17 Fullness is a guide
+- **Scripted:** `web-frontend/e2e/coming-up.spec.ts` › "eight tasks on one later day are all kept there, with no warning" (not the bar's colour: still for an agent)
 - **Do:** set 8 tasks on one later day.
 - **Expect:** nothing is refused, warned about or moved. Its week's bar just fills; no red.
 
@@ -103,6 +110,7 @@ Run these last, on any day before Sunday: a wrap-up can't be undone.
 
 
 ### LATER-19 The planning time
+- **Scripted:** `web-frontend/e2e/later-weeks.spec.ts` › "the planning time saves on choosing, and is kept" (not "Weeks start on Monday." as plain text: still for an agent)
 - **Do:** Aspirations → gear → Settings.
 - **Expect:** under intensity, "Weeks start on Monday." as plain text; **If I haven't planned next week, plan it**, set to "When the week starts (Monday)", offering Sunday evening, 6 p.m., Saturday morning, 7 a.m. and Friday evening, 6 p.m.; "You can always plan it earlier yourself, from Week." Pick **Friday evening**: saved at once, kept after leaving and coming back. Set it back.
 
@@ -112,10 +120,12 @@ Run these last, on any day before Sunday: a wrap-up can't be undone.
 - **Expect:** a quiet **Wrap up this week** link with "Whenever you like. If you don't, it closes on its own when Sunday ends." Tap it: the sheet says "<n> of <m> done this week.", then how many unfinished things move to next week's bank (tasks you added and fixed-day items) and how many sessions and recurring tasks just lapse (or "Everything is done. Nothing to carry over." only when nothing is left undone), and "Next week becomes this week. This can't be undone." **Not yet** closes it, nothing changed. On a Sunday evening with tasks undone it reads the same way, from the week as it is (L7).
 
 ### LATER-21 After a mid-week wrap-up
+- **Scripted:** `web-frontend/e2e/later-weeks.spec.ts` › "the week that was next starts today, and last week is the one wrapped up" (not the days-left count, checking one off on the new Today, "Done for the week", a goal's page, Keep life running or a target change: still for an agent)
 - **Do:** **Wrap up this week**, and confirm.
 - **Expect:** This week is the week that was next, starting today: the range runs from today ("Nov 12–22"), today and the days left until Sunday come first, dated ("Thu 12"), and the days-left count includes them. Today shows today with Pull from bank and the new week's bank; check one off and add a task to today: both count for the new week. **Last week** is the week wrapped up, Monday to Sunday: no day is marked today and every day reads as past, and its goals show no pacing line ("0 days left · …"), only "Done for the week" where the target was met. A goal's page and Keep life running count the new week as this week; change a target: this week's count follows at once, and no "From next week" line shows anywhere. Close and reopen the app offline: Today opens on today, from the phone.
 
 ### LATER-22 Dates in another year
+- **Scripted:** `web-frontend/e2e/later-weeks.spec.ts` › "a date shows its year only when it is not this year" (not a goal or step dated next year: still for an agent)
 - **Do:** in December, step Week forward past New Year; open a day there and a goal or step dated next year.
 - **Expect:** a date shows its year only when it isn't this year's: "Week of Jan 4, 2027", "Jan 4–10, 2027", the week across New Year as "Dec 28–Jan 3, 2027", "Monday · Jan 4, 2027" on the day; dates this year have no year.
 
@@ -135,9 +145,11 @@ Run these last, on any day before Sunday: a wrap-up can't be undone.
 - **Expect:** "Re-plan next week?" (screen `e2`), with no From tomorrow / Include today, and **Re-plan** spreads next week's sessions as at opening; this week is unchanged. Offline: "Re-planning needs a connection. Nothing changed." No re-plan link shows on a past week, a later week, next week before it's planned, or a week where everything the app placed is behind today or placed by hand.
 
 ### LATER-26 Re-plan after a mid-week wrap-up
+- **Scripted:** `web-frontend/e2e/later-weeks.spec.ts` › "re-plan spreads the new week's sessions from tomorrow, across Monday, and undo puts them back" (not Include today, a Sunday-night wrap-up, flexible tasks taking turns, or a goal made afterwards: still for an agent)
 - **Do:** on a Thursday, with next week planned and a goal with sessions, **Wrap up this week** and confirm. On the new This week, tap **Re-plan the rest of this week**.
 - **Expect:** the link is there while the new week's sessions wait from Monday, and the sheet offers **From tomorrow** and **Include today**. **Re-plan** with From tomorrow spreads the sessions and flexible tasks evenly from tomorrow to next Sunday, about every other day, goals and items taking turns, at most one a day from each: some land before Monday and some after, with no long empty stretch; today is untouched. With Include today, the spread can start today. After a wrap-up on Sunday night, From tomorrow starts on Monday and Sunday stays as it is. They show at once, the counts on Week read as before, and a tap on the toast puts them back. A new goal made afterwards still gets its sessions from Monday.
 
 ### LATER-27 Nothing recurring on (web-frontend #147)
+- **Scripted:** `web-frontend/e2e/later-weeks.spec.ts` › "with nothing recurring on, next week offers no planning until something is"
 - **Do:** a fresh account with an aspiration and one building goal. Pause the goal, with no recurring items. Open Week. Step to next week with ›.
 - **Expect:** no **Plan next week ›** in this week's header, and next week's note shows no **Plan next week** button. Resume the goal: both are back. Plan next week, then pause the goal again: the header still reads **Next week ›**.
