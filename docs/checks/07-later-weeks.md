@@ -9,47 +9,58 @@ Flow 9 and `../briefs/scheduling-and-other-weeks.md`: On a day, ‹ › to later
 - Recurring "Take out the trash", every Tuesday, no aspiration.
 
 ### LATER-01 On a day in the Add sheet
+- **Scripted:** `web-frontend/e2e/later-weeks.spec.ts` › "the Add sheet offers On a day, with a day from today and a time, and no due date"
 - **Do:** **+**, Task. Set **When** to **On a day**.
 - **Expect:** **When** offers **On today · In the bank · On a day**. On a day shows **Day** (today or later only) and "Time (optional)"; the due date field is gone. Goal is below.
 
 ### LATER-02 Set a task on a later day
+- **Scripted:** `web-frontend/e2e/later-weeks.spec.ts` › "a task set on a later day says so, and the message opens that day"
 - **Do:** "Dentist cleaning", On a day 9 days ahead, at 3 p.m.
 - **Expect:** "Set for <Wkd, Mon D>." Tapping it opens that day, where it shows; it also shows there when the week is stepped to.
 
 ### LATER-03 On a day for today
+- **Scripted:** `web-frontend/e2e/later-weeks.spec.ts` › "On a day for today adds it to today, and from Week the message opens Today"
 - **Do:** "Post the letter", On a day, today.
 - **Expect:** "Added to today." and it's on Today. Added from Week, tapping that line opens Today.
 
 ### LATER-04 Step forward
+- **Scripted:** `web-frontend/e2e/later-weeks.spec.ts` › "stepping forward names next week, then the week of its date, and This week comes back"
 - **Do:** Week, tap ›.
 - **Expect:** This week's header reads **Plan next week ›** (next week isn't planned yet, LATER-18). Tapped: "Next week" with its range. Again: "Week of <date>". **This week** under the title goes back. **Coming up ›** right-aligned.
 
 ### LATER-05 How far
+- **Scripted:** `web-frontend/e2e/later-weeks.spec.ts` › "Week steps 12 weeks ahead at most, and not before this week for a fresh user"
 - **Do:** tap › until it stops; then ‹ back to This week, and ‹ once more.
 - **Expect:** 12 weeks ahead at most; the stopped arrow is dimmed. Back: a fresh user has nothing before this week, so ‹ is dimmed on This week.
 
 ### LATER-06 A week that hasn't opened
+- **Scripted:** `web-frontend/e2e/later-weeks.spec.ts` › "a week not yet open shows only what's known, with expected counts" (on the week after next, with the dentist there: next week's note is LATER-18's)
 - **Do:** step to the week holding "Dentist cleaning".
 - **Expect:** the note "Only what's set to a day shows here so far. Recurring work is placed when that week is planned, or when it starts." (next week's note is in LATER-18). The counts are labelled "Expected, from your goals and recurring items". No Progress, no bank, no day bars. Its days list what's known: "Dentist cleaning at 3 p.m." on its day, "Take out the trash" on Tuesday, "Check in: Be strong" if the milestone falls this week, "Deadline: Be strong" if the deadline does. Empty days read "Nothing set yet".
 
 ### LATER-07 Counts and the week bar
+- **Scripted:** `web-frontend/e2e/later-weeks.spec.ts` › "every week has a counts line and a bar; a not-yet-open week counts what it expects" and "a recurring item under an aspiration counts with the goals, on this week and a later one" (not the line staying on one line at 390 px: still for an agent)
 - **Expect:** every week shows a counts line, "● <n> for 1 goal · ● <n> upkeep · ● <n> added", and a small bar. For a week not yet open the counts are expected ones: 3 sessions, the trash, 1 added in the dentist's week. Check-ins and deadlines aren't counted. The counts line doesn't wrap at 390 px.
 - **Then:** add recurring "Stretch", weekly on a weekday still ahead this week, under Be fit (API #74).
 - **Expect:** on this week and on a week not yet open, the first count goes up by 1 and upkeep doesn't. Then delete "Stretch" (made by mistake) so the later steps read as written.
 
 ### LATER-08 A day of a week not yet open
+- **Scripted:** `web-frontend/e2e/later-weeks.spec.ts` › "a day of a week not yet open shows what is set, read-only, and goes back to its week" (not next week's shorter note, nor Also that day on a check-in's day: still for an agent)
 - **Do:** open the dentist's day.
 - **Expect:** the note, short: "Only what's set so far. Recurring work is placed when that week is planned, or when it starts." (on a day of next week: "…when you plan next week, or when it starts."); "Dentist cleaning" with a dashed circle (it can't be ticked), its sheet offering **Day** (no In the bank), **Not doing it** and **Delete (made by mistake)**; then **Also that day**, read-only, when a fixed-day item, check-in or deadline falls that day (open Tuesday or the check-in's day to see it). No progress bar, no check-off, no Pull from bank, no Swap. The back link names the week ("‹ Next week", "‹ Week of <date>") and goes back to it.
 
 ### LATER-09 Move a set task
+- **Scripted:** `web-frontend/e2e/later-weeks.spec.ts` › "a set task moves to a day in another later week, and stays"
 - **Do:** "Dentist cleaning"'s sheet → **Day**, a day in another later week, **Save**.
 - **Expect:** any day from today on, in any week. It moves there and stays.
 
 ### LATER-10 Not doing it
+- **Scripted:** `web-frontend/e2e/later-weeks.spec.ts` › "Not doing it asks once, then takes a set task off its week and Coming up"
 - **Do:** add "Paint the fence" On a day 20 days ahead. Its sheet → **Not doing it**.
 - **Expect:** asks once: "Not doing “Paint the fence”? It stays in your history, and nothing counts against you.", **Cancel** then **Not doing it**. Confirmed, it's gone from the week and Coming up.
 
 ### LATER-10a Swap from next week
+- **Scripted:** `web-frontend/e2e/later-weeks.spec.ts` › "a swap on next week can take a task you added to this week's bank" (not the list's order, nor that sessions in this week's bank aren't offered: still for an agent)
 - **Do:** after LATER-18, with next week planned and a task you added in this week's bank: open a day of next week, a task's sheet → **Swap**.
 - **Expect:** the list has next week's bank first, then the tasks you added to this week's bank. Pick one from this week's: it's on that day of next week at once, and gone from this week's bank. A goal session or recurring task in this week's bank isn't offered.
 
