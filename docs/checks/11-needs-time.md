@@ -67,6 +67,6 @@ Planning and wrapping up on any day are in `07-later-weeks.md` (LATER-18 to LATE
 - **Expect:** an opened past day shows the quitting row to fill in; the run ("<n> days held · <m> not answered") counts held days since the last slip, and unknown days don't break it.
 
 ### TIME-14 Today follows the date
-- **Scripted:** `web-frontend/e2e/needs-time.spec.ts` › "Today follows the date past midnight without a reload", marked expected to fail until web-frontend #8
+- **Scripted:** `web-frontend/e2e/needs-time.spec.ts` › "Today follows the date past midnight without a reload" (the app going to the background and coming back; left on screen, it checks once a minute)
 - **Do:** leave the app open past midnight.
 - **Expect:** Today shows the new day without a reload.
