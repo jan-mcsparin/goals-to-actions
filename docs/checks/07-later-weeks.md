@@ -86,6 +86,7 @@ Flow 9 and `../briefs/scheduling-and-other-weeks.md`: On a day, ‹ › to later
 Run these last, on any day before Sunday: a wrap-up can't be undone.
 
 ### LATER-18 Plan next week
+- **Scripted:** `web-frontend/e2e/later-weeks.spec.ts` › "next week is planned when asked, and needs a connection"
 - **Do:** Week, this week. Tap **Plan next week ›**. Go offline and tap **Plan next week**: "Planning next week needs a connection. Nothing changed.", and nothing changes. Back online, tap it again.
 - **Expect:** next week, with "Expected, from your goals and recurring items" over its counts and the note "Only what's set to a day shows here so far. Plan it whenever you like, today included; if you don't, it's planned when the week starts.", with a **Plan next week** button. Not on Today or Coming up. Tap it: next week shows its sessions and the trash placed, with day bars and Progress, and the note "Planned <today's weekday, Mon D>. Move anything you like. Anything you added that's still undone this week joins the bank when the week turns." This week's header now reads **Next week ›**, and this week is unchanged. A day of next week reads "Next week is planned. Move anything you like."; its tasks can be moved, not checked off.
 
@@ -95,6 +96,7 @@ Run these last, on any day before Sunday: a wrap-up can't be undone.
 - **Expect:** under intensity, "Weeks start on Monday." as plain text; **If I haven't planned next week, plan it**, set to "When the week starts (Monday)", offering Sunday evening, 6 p.m., Saturday morning, 7 a.m. and Friday evening, 6 p.m.; "You can always plan it earlier yourself, from Week." Pick **Friday evening**: saved at once, kept after leaving and coming back. Set it back.
 
 ### LATER-20 Wrap up mid-week
+- **Scripted:** `web-frontend/e2e/later-weeks.spec.ts` › "the wrap-up sheet says what happens, and Not yet changes nothing"
 - **Do:** with next week planned, Week, this week: scroll to the bottom.
 - **Expect:** a quiet **Wrap up this week** link with "Whenever you like. If you don't, it closes on its own when Sunday ends." Tap it: the sheet says "<n> of <m> done this week.", then how many unfinished things move to next week's bank (tasks you added and fixed-day items) and how many sessions and recurring tasks just lapse (or "Everything is done. Nothing to carry over." only when nothing is left undone), and "Next week becomes this week. This can't be undone." **Not yet** closes it, nothing changed. On a Sunday evening with tasks undone it reads the same way, from the week as it is (L7).
 
@@ -107,14 +109,17 @@ Run these last, on any day before Sunday: a wrap-up can't be undone.
 - **Expect:** a date shows its year only when it isn't this year's: "Week of Jan 4, 2027", "Jan 4–10, 2027", the week across New Year as "Dec 28–Jan 3, 2027", "Monday · Jan 4, 2027" on the day; dates this year have no year.
 
 ### LATER-23 Re-plan the rest of this week
+- **Scripted:** `web-frontend/e2e/later-weeks.spec.ts` › "re-plan places the banked session from tomorrow on, and leaves the rest"
 - **Do:** mid-week, on Week, put two sessions of one goal on the same later day by hand from their task sheets, then send one back to the bank. Find **Re-plan the rest of this week** under the days.
 - **Expect:** the link is there, and not on Today. Tap it: "Re-plan the rest of this week?" with the two lines from screen `e1`, **From tomorrow** chosen, **Include today**, **Re-plan** and **Cancel**. **Cancel** changes nothing. **Re-plan**: the session in the bank goes on a day from tomorrow on, and the one placed by hand stays where it is. Fixed-day items and done tasks don't move, and nothing goes before tomorrow. The toast reads "Re-planned: 1 task moved. Tap to undo." (the count is what moved).
 
 ### LATER-24 Undo, and nothing to move
+- **Scripted:** `web-frontend/e2e/later-weeks.spec.ts` › "undo puts it back; a second re-plan has nothing to move" (not **Include today**: still for an agent)
 - **Do:** right after LATER-23, tap the toast. Then **Re-plan the rest of this week** again, twice.
 - **Expect:** the tap puts the moved session back in the bank, with "Back as it was.". The first re-plan places it again; the second says "Nothing needed to move." and moves nothing. With **Include today**, an undone session the app put on today can move; with **From tomorrow**, today is untouched.
 
 ### LATER-25 Re-plan next week, and when it isn't offered
+- **Scripted:** `web-frontend/e2e/later-weeks.spec.ts` › "next week re-plans whole, offline it needs a connection, and later weeks offer nothing"
 - **Do:** with next week planned, open Next week and tap **Re-plan next week**. Then turn the connection off and re-plan this week.
 - **Expect:** "Re-plan next week?" (screen `e2`), with no From tomorrow / Include today, and **Re-plan** spreads next week's sessions as at opening; this week is unchanged. Offline: "Re-planning needs a connection. Nothing changed." No re-plan link shows on a past week, a later week, next week before it's planned, or a week where everything the app placed is behind today or placed by hand.
 

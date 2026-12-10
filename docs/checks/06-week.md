@@ -14,12 +14,14 @@ Flows 3, 4 and 8 on the Week screen, and Settings. A fresh user. A few checks ne
 - **Expect:** "Be strong" "0 of 3" and a pacing line; nothing else, never a warning.
 
 ### WEEK-03 Sessions are spread
+- **Scripted:** `web-frontend/e2e/week.spec.ts` › "a goal's sessions are spread one a day from today on"
 - **Expect:** "Be strong"'s sessions sit on different days from today on (new work can arrive on today), at most one a day, spread across the days left. With fewer days left than sessions, one a day and no more: none in the bank.
 
 ### WEEK-04 The bank
 - **Expect:** "Bank · 2 not on a day" (or the count there is), with "Fix the gate" and "Buy stamps" as chips.
 
 ### WEEK-05 Place from the bank
+- **Scripted:** `web-frontend/e2e/week.spec.ts` › "a bank task placed on a day leaves the bank"
 - **Do:** tap "Fix the gate": its task sheet opens. **When** → **On a day**, a day after today, **Save**.
 - **Expect:** the same sheet as on Today, with no Swap and no tick; the day allows today on; **Not doing it**, then **Delete (made by mistake)** last. Saved, it shows on that day, leaves the bank, and "Moved to <Day, Mon D>." shows.
 
@@ -28,6 +30,7 @@ Flows 3, 4 and 8 on the Week screen, and Settings. A fresh user. A few checks ne
 - **Expect:** it opens like Today, with every Today action, and "‹ This week" (or "‹ Week") back. **+** from here preselects **On a day** with that day's date, not On today, even if the day is today (flows.md, flow 3).
 
 ### WEEK-07 A placed task stays
+- **Scripted:** `web-frontend/e2e/week.spec.ts` › "a task placed by hand stays when a new goal arrives"
 - **Do:** add a new building goal with 4 sessions. Look at the day with "Fix the gate".
 - **Expect:** "Fix the gate" hasn't moved. New sessions go on days after today, around what's there.
 
