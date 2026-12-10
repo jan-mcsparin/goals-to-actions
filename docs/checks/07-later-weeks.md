@@ -86,7 +86,7 @@ Flow 9 and `../briefs/scheduling-and-other-weeks.md`: On a day, ‹ › to later
 Run these last, on any day before Sunday: a wrap-up can't be undone.
 
 ### LATER-18 Plan next week
-- **Scripted:** `web-frontend/e2e/later-weeks.spec.ts` › "next week is planned when asked, and needs a connection"
+- **Scripted:** `web-frontend/e2e/later-weeks.spec.ts` › "next week is planned when asked, and needs a connection" and "next week's expected note shows only on next week, not on Today or Coming up"
 - **Do:** Week, this week. Tap **Plan next week ›**. Go offline and tap **Plan next week**: "Planning next week needs a connection. Nothing changed.", and nothing changes. Back online, tap it again.
 - **Expect:** next week, with "Expected, from your goals and recurring items" over its counts and the note "Only what's set to a day shows here so far. Plan it whenever you like, today included; if you don't, it's planned when the week starts.", with a **Plan next week** button. Not on Today or Coming up. Tap it: next week shows its sessions and the trash placed, with day bars and Progress, and the note "Planned <today's weekday, Mon D>. Move anything you like. Anything you added that's still undone this week joins the bank when the week turns." This week's header now reads **Next week ›**, and this week is unchanged. A day of next week reads "Next week is planned. Move anything you like."; its tasks can be moved, not checked off.
 
