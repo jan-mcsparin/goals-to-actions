@@ -19,6 +19,8 @@ Close it from the app switcher and reopen. Today shows at once, before the netwo
 Airplane mode, reopen. The app opens on what's stored; check off a task, and it sends when you're back.
 
 ### PHONE-05 Comes back where it was
+**Scripted:** `web-frontend/e2e/today.spec.ts` › "reopened, the app comes back on the day, the goal page and the view it was left on" (a new page in the same browser; a real restart is still for an agent)
+
 Leave it on an opened day, a goal page and By goal; close it from the switcher; restart the phone; reopen. Each time it's where you left it.
 
 ### PHONE-06 Stays signed in
