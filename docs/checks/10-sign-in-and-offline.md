@@ -17,6 +17,7 @@ Going offline: Chrome DevTools network emulation ("Offline"), with the page alre
 - **Expect:** "That code didn't work. It may already have been used, or be more than ten minutes old. Ask for a new one." Calm, no error tone.
 
 ### SIGN-03 A good code and a passkey
+- **Scripted:** `web-frontend/e2e/sign-in.spec.ts` › "a good code, then a passkey, goes into the app on Today"
 - **Do:** the user's real code (`README.md`, "Running a file"), Continue.
 - **Expect:** "Code accepted", "Add a passkey to this device". **Add passkey** goes into the app, on Today.
 
@@ -25,6 +26,7 @@ Going offline: Chrome DevTools network emulation ("Offline"), with the page alre
 - **Expect:** "Sign-in didn't finish. Try again when you're ready." Then sign in again with a new code (`code <name>`) and add a passkey.
 
 ### SIGN-05 Sign in with the kept passkey
+- **Scripted:** `web-frontend/e2e/sign-in.spec.ts` › "signed out, the kept passkey signs straight back in"
 - **Do:** sign out, then **Sign in with Face ID**.
 - **Expect:** straight into the app.
 
