@@ -49,7 +49,7 @@ Flows 3, 4 and 8 on the Week screen, and Settings. A fresh user. A few checks ne
 - **Expect:** the day reads "done" instead of Full.
 
 ### WEEK-10 Intensity
-- **Scripted:** `web-frontend/e2e/week.spec.ts` › "intensity saves on tap and moves where Full falls, never the tasks"; and "a choice made while Settings is still reading stays chosen", marked expected to fail until web-frontend #160
+- **Scripted:** `web-frontend/e2e/week.spec.ts` › "intensity saves on tap and moves where Full falls, never the tasks"; and "a choice made while Settings is still reading stays chosen"
 - **Do:** Aspirations → gear → Settings. Tap **Easing off**.
 - **Expect:** saves on tap, no Save button, no confirmation. "Sets how full days are and how much is free." Each choice says what it means: up to 3, 4 and 6 a day. On Week, a day with 3 tasks is now "Full", and nothing moved. Set **Going hard**: Full at 6. Set **Normal** again.
 
